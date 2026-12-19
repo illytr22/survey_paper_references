@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Star Map of References — Multi-Sensor Counter-UAV Detection Survey</title>
+<meta name="description" content="Interactive star map of the 273 references of the survey “Multi-Sensor Counter-UAV Detection Toward Edge Deployment”.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to controls</a>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Reference Star Map</h1>
+    <p class="subtitle">Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey <span class="draft">draft</span></p>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" id="toggle-controls" class="btn only-mobile" aria-controls="controls" aria-expanded="false">Filters</button>
+    <button type="button" id="open-about" class="btn">About</button>
+  </div>
+</header>
+
+<main id="map" aria-label="Star map of the paper's references">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg id="graph" role="group" aria-label="Reference graph. Use Tab to move between stars, Enter to open details."></svg>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="status" class="status" aria-live="polite"></div>
+</main>
+
+<aside id="controls" class="controls" aria-label="Map controls">
+  <div class="ctl">
+    <label for="search">Search</label>
+    <input id="search" type="search" placeholder="Title, author or [n]" autocomplete="off" spellcheck="false">
+    <p class="hint" id="search-count"></p>
+  </div>
+
+  <fieldset class="ctl">
+    <legend>Edges</legend>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="edges" value="cites" checked> cites</label>
+      <label><input type="radio" name="edges" value="cosection"> co-section</label>
+      <label><input type="radio" name="edges" value="both"> both</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="ctl">
+    <legend>Year <output id="year-out"></output></legend>
+    <div class="range2">
+      <label class="sr-only" for="year-min">Earliest year</label>
+      <input id="year-min" type="range">
+      <label class="sr-only" for="year-max">Latest year</label>
+      <input id="year-max" type="range">
+    </div>
+  </fieldset>
+
+  <fieldset class="ctl">
+    <legend>Galaxy (group)</legend>
+    <div id="group-filters" class="checks"></div>
+  </fieldset>
+
+  <fieldset class="ctl">
+    <legend>Modality</legend>
+    <div id="modality-filters" class="checks"></div>
+  </fieldset>
+
+  <div class="ctl row">
+    <button type="button" id="reset" class="btn">Reset view</button>
+  </div>
+
+  <section class="legend" aria-label="Legend">
+    <h2>Legend</h2>
+    <ul id="legend-groups"></ul>
+    <ul class="legend-misc">
+      <li><svg width="34" height="14" aria-hidden="true"><circle cx="5" cy="7" r="2.5" fill="#ddd"/><circle cx="22" cy="7" r="6" fill="#ddd"/></svg> size = OpenAlex citations (log)</li>
+      <li><svg width="34" height="14" aria-hidden="true"><circle cx="17" cy="7" r="2" fill="#bbb" opacity=".4"/></svg> news item (dim)</li>
+      <li><svg width="34" height="14" aria-hidden="true"><defs><marker id="lg-arrow" viewBox="0 -4 8 8" refX="7" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,-4L8,0L0,4" fill="#9fb3d9"/></marker></defs><line x1="2" y1="7" x2="30" y2="7" stroke="#9fb3d9" marker-end="url(#lg-arrow)"/></svg> A cites B</li>
+      <li><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" stroke="#c9b8ff" stroke-opacity=".5" stroke-width="2"/></svg> cited in the same sections</li>
+    </ul>
+  </section>
+</aside>
+
+<aside id="panel" class="panel" aria-label="Reference details" hidden tabindex="-1">
+  <button type="button" class="close" id="panel-close" aria-label="Close details">×</button>
+  <div id="panel-body"></div>
+</aside>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog">
+    <button class="close" aria-label="Close">×</button>
+  </form>
+  <h2 id="about-title">About this map</h2>
+  <p>Each star is one of the <strong id="about-n">273</strong> references of the survey
+    <em>Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey</em>.
+    The paper is a <strong>draft (v18), not yet published</strong>; reference numbers [n] follow that draft and may change.</p>
+  <h3>Galaxies and colours</h3>
+  <p>A reference belongs to the top-level section that cites it most often (ties go to the earlier section).
+    Section III is split into its sensing modalities; Sections I, II and IX share the intro/method galaxy.
+    Modality tags come from every section that cites a reference.</p>
+  <h3>Edges</h3>
+  <ul>
+    <li><strong>cites</strong> — an arrow from A to B means that, according to OpenAlex, paper A lists paper B in its own reference list. Only links between references of this survey are drawn.</li>
+    <li><strong>co-section</strong> — A and B are cited in the same section(s) of the survey. Weight = number of shared section codes. To keep the map readable, only links of weight ≥ 2 and each reference’s 3 strongest links are kept.</li>
+  </ul>
+  <h3>Data</h3>
+  <p>Metadata, citation counts and reference lists come from <a href="https://openalex.org" rel="noopener">OpenAlex</a> (CC0), retrieved on <strong id="about-date">—</strong>.
+    Citation counts change over time and differ between databases; treat them as indicative.
+    <span id="about-unresolved"></span> references (mostly news articles) could not be matched in OpenAlex and are shown without citation data; no match was guessed.</p>
+  <p>This page loads only D3 from cdn.jsdelivr.net. It has no tracking, no cookies and makes no other network calls.</p>
+</dialog>
+
+<noscript><p class="noscript">This map needs JavaScript. The underlying data is in <a href="data/graph.json">data/graph.json</a>.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,35 @@
+name: Deploy star map to GitHub Pages
+
+# Publishes the committed site/ folder as-is. The OpenAlex fetch is NOT run in
+# CI: rebuild site/data/graph.json locally with scripts/build_graph.py and commit it.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that graph.json is present and valid
+        run: python3 -c "import json; g=json.load(open('site/data/graph.json')); print(len(g['nodes']), 'nodes, run date', g['meta']['run_date'])"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

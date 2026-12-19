@@ -1,0 +1,3740 @@
+{
+ "paper": "Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey (draft v18)",
+ "sections": {
+  "I": "Introduction",
+  "II": "Review Method",
+  "III": "Single-Modality Sensing",
+  "III-A": "Visible, Thermal, and Event Cameras",
+  "III-B": "Acoustic",
+  "III-C": "Radio Frequency",
+  "III-D": "Radar and LiDAR",
+  "III-E": "Integrated Sensing and Communication",
+  "III-F": "From Detection to Tracking",
+  "IV": "Multi-Sensor Fusion",
+  "IV-A": "Decision-Level Fusion",
+  "IV-B": "Feature-Level Fusion",
+  "IV-C": "Reliability- and Missing-Modality-Aware Fusion",
+  "IV-D": "Cascaded and Staged Fusion",
+  "IV-E": "Temporal Misalignment in Heterogeneous Sensor Fusion",
+  "V": "Edge Deployment",
+  "V-A": "Platforms",
+  "V-B": "Model Compression",
+  "V-C": "System-Level Design",
+  "V-D": "Evaluation Metrics",
+  "V-E": "Reporting Practices and Methodological Caveats",
+  "VI": "Datasets And Benchmarks",
+  "VII": "Research Gaps",
+  "VII-A": "Gap 1: Rigid Fusion Versus Sensor Jitter",
+  "VII-B": "Gap 2: Disconnection Between Fusion and Edge Deployment",
+  "VII-C": "Gap 3: Unmeasured Energy and Sensing Cost",
+  "VII-D": "Gap 4: Low-Slow-Small Targets and Swarms",
+  "VII-E": "Gap 5: Open-World Generalization and Comparable Evaluation",
+  "VIII": "Operational Insights From Recent High-Intensity Conflicts: The Russia–Ukraine Case Study",
+  "IX": "Research Directions And Conclusion"
+ },
+ "references": [
+  {
+   "id": 1,
+   "title": "Unmanned aerial vehicles (UAVs): practical aspects, applications, open challenges, security issues, and future trends",
+   "year": 2023,
+   "doi": "10.1007/s11370-022-00452-4",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "VIII"
+   ],
+   "citation": "S. A. H. Mohsan, N. Q. H. Othman, Y. Li, M. H. Alsharif, and M. A. Khan, “Unmanned aerial vehicles (UAVs): practical aspects, applications, open challenges, security issues, and future trends,” Intelligent Service Robotics, vol. 16, no. 1, pp. 109–137, 2023, doi: 10.1007/s11370-022-00452-4."
+  },
+  {
+   "id": 2,
+   "title": "On the Detection of Unauthorized Drones - Techniques and Future Perspectives: A Review",
+   "year": 2022,
+   "doi": "10.1109/JSEN.2022.3171293",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "VIII"
+   ],
+   "citation": "M. A. Khan, H. Menouar, A. Eldeeb, A. Abu-Dayya, and F. D. Salim, “On the Detection of Unauthorized Drones - Techniques and Future Perspectives: A Review,” IEEE Sens. J., vol. 22, no. 12, pp. 11439–11455, 2022, doi: 10.1109/JSEN.2022.3171293."
+  },
+  {
+   "id": 3,
+   "title": "A Review of Security Incidents and Defence Techniques Relating to the Malicious Use of Small Unmanned Aerial Systems",
+   "year": 2022,
+   "doi": "10.1109/MAES.2022.3151308",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "C. J. Swinney and J. C. Woods, “A Review of Security Incidents and Defence Techniques Relating to the Malicious Use of Small Unmanned Aerial Systems,” IEEE Aerosp. Electron. Syst. Mag., vol. 37, no. 5, pp. 14–28, 2022, doi: 10.1109/MAES.2022.3151308."
+  },
+  {
+   "id": 4,
+   "title": "Deep learning on multi sensor data for counter UAV applications—a systematic review",
+   "year": 2019,
+   "doi": "10.3390/s19224837",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "II"
+   ],
+   "citation": "S. Samaras et al., “Deep learning on multi sensor data for counter UAV applications—a systematic review,” Sensors, vol. 19, no. 22, Art. no. 4837, 2019, doi: 10.3390/s19224837."
+  },
+  {
+   "id": 5,
+   "title": "Machine Learning-Based Drone Detection and Classification: State-of-the-Art in Research",
+   "year": 2019,
+   "doi": "10.1109/ACCESS.2019.2942944",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "B. Taha and A. Shoufan, “Machine Learning-Based Drone Detection and Classification: State-of-the-Art in Research,” IEEE Access, vol. 7, pp. 138669–138682, 2019, doi: 10.1109/ACCESS.2019.2942944."
+  },
+  {
+   "id": 6,
+   "title": "Survey on Anti-Drone Systems: Components, Designs, and Challenges",
+   "year": 2021,
+   "doi": "10.1109/ACCESS.2021.3065926",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "S. Park, H. T. Kim, S. Lee, H. Joo, and H. Kim, “Survey on Anti-Drone Systems: Components, Designs, and Challenges,” IEEE Access, vol. 9, pp. 42635–42659, 2021, doi: 10.1109/ACCESS.2021.3065926."
+  },
+  {
+   "id": 7,
+   "title": "Protect your sky: A survey of counter unmanned aerial vehicle systems",
+   "year": 2020,
+   "doi": "10.1109/ACCESS.2020.3023473",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "H. Kang, J. Joung, J. Kim, J. Kang, and Y. S. Cho, “Protect your sky: A survey of counter unmanned aerial vehicle systems,” IEEE Access, vol. 8, pp. 168671–168710, 2020, doi: 10.1109/ACCESS.2020.3023473."
+  },
+  {
+   "id": 8,
+   "title": "Drone Detection and Defense Systems: Survey and a Software‐Defined Radio‐Based Solution",
+   "year": 2022,
+   "doi": "10.3390/s22041453",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "F.-L. Chiper, A. Martian, C. Vladeanu, I. Marghescu, R. Craciunescu, and O. Fratu, “Drone Detection and Defense Systems: Survey and a Software‐Defined Radio‐Based Solution,” Sensors, vol. 22, no. 4, Art. no. 1453, 2022, doi: 10.3390/s22041453."
+  },
+  {
+   "id": 9,
+   "title": "A Review of Counter-UAS Technologies for Cooperative Defensive Teams of Drones",
+   "year": 2022,
+   "doi": "10.3390/drones6030065",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "V. U. Castrillo, A. Manco, D. Pascarella, and G. Gigante, “A Review of Counter-UAS Technologies for Cooperative Defensive Teams of Drones,” Drones, vol. 6, no. 3, Art. no. 65, 2022, doi: 10.3390/drones6030065."
+  },
+  {
+   "id": 10,
+   "title": "Deep learning for unmanned aerial vehicles detection: A review",
+   "year": 2023,
+   "doi": "10.1016/j.cosrev.2023.100614",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "N. Al-lQubaydhi et al., “Deep learning for unmanned aerial vehicles detection: A review,” Computer Science Review, vol. 51, Art. no. 100614, 2024, doi: 10.1016/j.cosrev.2023.100614."
+  },
+  {
+   "id": 11,
+   "title": "A Comprehensive Survey of Unmanned Aerial Vehicles Detection and Classification Using Machine Learning Approach: Challenges, Solutions, and Future Directions",
+   "year": 2024,
+   "doi": "10.3390/rs16050879",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "M. H. Rahman, M. A. S. Sejan, M. A. Aziz, R. Tabassum, J.-I. Baik, and H.-K. Song, “A Comprehensive Survey of Unmanned Aerial Vehicles Detection and Classification Using Machine Learning Approach: Challenges, Solutions, and Future Directions,” Remote Sens., vol. 16, no. 5, Art. no. 879, 2024, doi: 10.3390/rs16050879."
+  },
+  {
+   "id": 12,
+   "title": "Nation’s Defense: A Comprehensive Review of Anti-Drone Systems and Strategies",
+   "year": 2025,
+   "doi": "10.1109/ACCESS.2025.3550338",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "D. Chauhan, H. Kagathara, H. Mewada, S. Patel, S. Kavaiya, and G. Barb, “Nation’s Defense: A Comprehensive Review of Anti-Drone Systems and Strategies,” IEEE Access, vol. 13, pp. 53476–53505, 2025, doi: 10.1109/ACCESS.2025.3550338."
+  },
+  {
+   "id": 13,
+   "title": "Advances and Challenges in Drone Detection and Classification Techniques: A State-of-the-Art Review",
+   "year": 2024,
+   "doi": "10.3390/s24010125",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "II"
+   ],
+   "citation": "U. Seidaliyeva, L. Ilipbayeva, K. Taissariyeva, N. Smailov, and E. T. Matson, “Advances and Challenges in Drone Detection and Classification Techniques: A State-of-the-Art Review,” Sensors, vol. 24, no. 1, Art. no. 125, 2024, doi: 10.3390/s24010125."
+  },
+  {
+   "id": 14,
+   "title": "Deep Learning Techniques for Advanced Drone Detection Systems: A Comprehensive Review of Techniques, Challenges and Future Directions",
+   "year": 2024,
+   "doi": "10.52549/ijeei.v12i4.6028",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "F. N. M. Zamri, T. S. Gunawan, M. Kartiwi, A. Pratondo, S. H. Yusoff, and Y. M. Mustafah, “Deep Learning Techniques for Advanced Drone Detection Systems: A Comprehensive Review of Techniques, Challenges and Future Directions,” Indonesian J. Electr. Eng. Informat., vol. 12, no. 4, pp. 818–857, 2024, doi: 10.52549/ijeei.v12i4.6028."
+  },
+  {
+   "id": 15,
+   "title": "Securing the Skies: a Comprehensive Survey on Anti-UAV Methods, Benchmarking, and Future Directions",
+   "year": 2025,
+   "doi": "10.1109/CVPRW67362.2025.00663",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "II"
+   ],
+   "citation": "Y. Dong et al., “Securing the Skies: a Comprehensive Survey on Anti-UAV Methods, Benchmarking, and Future Directions,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. Workshops (CVPRW), 2025, pp. 6661–6675, doi: 10.1109/CVPRW67362.2025.00663."
+  },
+  {
+   "id": 16,
+   "title": "Advances in UAV detection: integrating multi-sensor systems and AI for enhanced accuracy and efficiency",
+   "year": 2025,
+   "doi": "10.1016/j.ijcip.2025.100744",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "V. Semenyuk, I. Kurmashev, A. Lupidi, D. Alyoshin, L. Kurmasheva, and A. Cantelli-Forti, “Advances in UAV detection: integrating multi-sensor systems and AI for enhanced accuracy and efficiency,” Int. J. Crit. Infrastruct. Prot., vol. 49, Art. no. 100744, 2025, doi: 10.1016/j.ijcip.2025.100744."
+  },
+  {
+   "id": 17,
+   "title": "A Systematic Literature Review on Drone Detection Using Artificial Intelligence and Heterogeneous Data",
+   "year": 2026,
+   "doi": "10.1109/ACCESS.2026.3707958",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "M. Larrat and C. De Souza De Sales Junior, “A Systematic Literature Review on Drone Detection Using Artificial Intelligence and Heterogeneous Data,” IEEE Access, vol. 14, pp. 101916–101941, 2026, doi: 10.1109/ACCESS.2026.3707958."
+  },
+  {
+   "id": 18,
+   "title": "A Survey on Vision-Based Anti Unmanned Aerial Vehicles Methods",
+   "year": 2024,
+   "doi": "10.3390/drones8090518",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "B. Wang et al., “A Survey on Vision-Based Anti Unmanned Aerial Vehicles Methods,” Drones, vol. 8, no. 9, Art. no. 518, 2024, doi: 10.3390/drones8090518."
+  },
+  {
+   "id": 19,
+   "title": "Vision-Based Drone Detection in Complex Environments: A Survey",
+   "year": 2024,
+   "doi": "10.3390/drones8110643",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "Z. Liu, P. An, Y. Yang, S. Qiu, Q. Liu, and X. Xu, “Vision-Based Drone Detection in Complex Environments: A Survey,” Drones, vol. 8, no. 11, Art. no. 643, 2024, doi: 10.3390/drones8110643."
+  },
+  {
+   "id": 20,
+   "title": "Review of radar classification and RCS characterisation techniques for small UAVs or drones",
+   "year": 2018,
+   "doi": "10.1049/iet-rsn.2018.0020",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "J. S. Patel, F. Fioranelli, and D. Anderson, “Review of radar classification and RCS characterisation techniques for small UAVs or drones,” IET Radar Sonar Navig., vol. 12, no. 9, pp. 911–919, 2018, doi: 10.1049/iet-rsn.2018.0020."
+  },
+  {
+   "id": 21,
+   "title": "Frequency-Modulated Continuous-Wave Radar Perspectives on Unmanned Aerial Vehicle Detection and Classification: A Primer for Researchers with Comprehensive Machine Learning Review and Emphasis on Full-Wave Electromagnetic Computer-Aided Design Tools",
+   "year": 2024,
+   "doi": "10.3390/drones8080370",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "A. N. Sayed, O. M. Ramahi, and G. Shaker, “Frequency-Modulated Continuous-Wave Radar Perspectives on Unmanned Aerial Vehicle Detection and Classification: A Primer for Researchers with Comprehensive Machine Learning Review and Emphasis on Full-Wave Electromagnetic Computer-Aided Design Tools,” Drones, vol. 8, no. 8, Art. no. 370, 2024, doi: 10.3390/drones8080370."
+  },
+  {
+   "id": 22,
+   "title": "UAV Detection with Passive Radar: Algorithms, Applications, and Challenges",
+   "year": 2025,
+   "doi": "10.3390/drones9010076",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "Z. Tang, H. Ma, Y. Qu, and X. Mao, “UAV Detection with Passive Radar: Algorithms, Applications, and Challenges,” Drones, vol. 9, no. 1, Art. no. 76, 2025, doi: 10.3390/drones9010076."
+  },
+  {
+   "id": 23,
+   "title": "RF/WiFi-based UAV surveillance systems: A systematic literature review",
+   "year": 2024,
+   "doi": "10.1016/j.iot.2024.101201",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "I. Bisio, C. Garibotto, H. Haleem, F. Lavagetto, and A. Sciarrone, “RF/WiFi-based UAV surveillance systems: A systematic literature review,” Internet of Things (Netherlands), vol. 26, Art. no. 101201, 2024, doi: 10.1016/j.iot.2024.101201."
+  },
+  {
+   "id": 24,
+   "title": "From classical approaches to recent advancements: A holistic review of acoustic detection for unmanned aerial vehicles",
+   "year": 2025,
+   "doi": "10.1063/5.0304975",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "III-B"
+   ],
+   "citation": "C. Kang, Q. Huang, F. Sun, X. Liang, and L. Xu, “From classical approaches to recent advancements: A holistic review of acoustic detection for unmanned aerial vehicles,” AIP Advances, vol. 15, no. 12, Art. no. 120701, 2025, doi: 10.1063/5.0304975."
+  },
+  {
+   "id": 25,
+   "title": "LiDAR Technology for UAV Detection: From Fundamentals and Operational Principles to Advanced Detection and Classification Techniques",
+   "year": 2025,
+   "doi": "10.3390/s25092757",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "III-D"
+   ],
+   "citation": "U. Seidaliyeva et al., “LiDAR Technology for UAV Detection: From Fundamentals and Operational Principles to Advanced Detection and Classification Techniques,” Sensors, vol. 25, no. 9, Art. no. 2757, 2025, doi: 10.3390/s25092757."
+  },
+  {
+   "id": 26,
+   "title": "UAV Detection and Tracking in Urban Environments Using Passive Sensors: A Survey",
+   "year": 2023,
+   "doi": "10.3390/app132011320",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "X. Yan et al., “UAV Detection and Tracking in Urban Environments Using Passive Sensors: A Survey,” Appl. Sci., vol. 13, no. 20, Art. no. 11320, 2023, doi: 10.3390/app132011320."
+  },
+  {
+   "id": 27,
+   "title": "Unmanned Aerial Vehicles’ Remote Identification: A Tutorial and Survey",
+   "year": 2022,
+   "doi": "10.1109/ACCESS.2022.3199909",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "III-C"
+   ],
+   "citation": "K. Belwafi, R. Alkadi, S. A. Alameri, H. A. Hamadi, and A. Shoufan, “Unmanned Aerial Vehicles’ Remote Identification: A Tutorial and Survey,” IEEE Access, vol. 10, pp. 87577–87601, 2022, doi: 10.1109/ACCESS.2022.3199909."
+  },
+  {
+   "id": 28,
+   "title": "Review of UAV Detection Technology Based on Multimodal Information Fusion",
+   "year": 2026,
+   "doi": "10.12466/xhcl.2026.05.005",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "H. Wu et al., “Review of UAV Detection Technology Based on Multimodal Information Fusion,” Journal of Signal Processing, vol. 42, no. 5, pp. 667–685, 2026, doi: 10.12466/xhcl.2026.05.005."
+  },
+  {
+   "id": 29,
+   "title": "Toward resilient multi-modal drone detection in cluttered environments: A systems survey of EO/IR, radar, acoustic, LiDAR and RF modalities",
+   "year": 2026,
+   "doi": "10.1016/j.ijcip.2026.100870",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "S. L. Johnson, H. D. Moore, and M. D. Porter, “Toward resilient multi-modal drone detection in cluttered environments: A systems survey of EO/IR, radar, acoustic, LiDAR and RF modalities,” Int. J. Crit. Infrastruct. Prot., vol. 54, Art. no. 100870, 2026, doi: 10.1016/j.ijcip.2026.100870."
+  },
+  {
+   "id": 30,
+   "title": "Ground-Based UAV Detection on Edge Platforms: A Survey of Architectures, Datasets, and Hardware for Deployment",
+   "year": 2026,
+   "doi": "10.1109/ACCESS.2026.3737863",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "II",
+    "V-E"
+   ],
+   "citation": "R. Ramachander and A. Challa, “Ground-Based UAV Detection on Edge Platforms: A Survey of Architectures, Datasets, and Hardware for Deployment,” IEEE Access, vol. 14, pp. 151050–151071, 2026, doi: 10.1109/ACCESS.2026.3737863."
+  },
+  {
+   "id": 31,
+   "title": "Counter-Unmanned Aircraft System(s) (C-UAS): State of the Art, Challenges, and Future Trends",
+   "year": 2020,
+   "doi": "10.1109/MAES.2020.3015537",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "J. Wang, Y. Liu, and H. Song, “Counter-Unmanned Aircraft System(s) (C-UAS): State of the Art, Challenges, and Future Trends,” IEEE Aerosp. Electron. Syst. Mag., vol. 36, no. 3, pp. 4–29, 2021, doi: 10.1109/MAES.2020.3015537."
+  },
+  {
+   "id": 32,
+   "title": "Detection of anomalous unmanned aerial vehicles: A systematic study, challenges, and future trends",
+   "year": 2022,
+   "doi": "10.1109/CCiCT56684.2022.00089",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I"
+   ],
+   "citation": "Geeta, “Detection of anomalous unmanned aerial vehicles: A systematic study, challenges, and future trends,” in Proc. Fifth International Conference on Computational Intelligence and Communication Technologies (CCICT), 2022, pp. 467–473, doi: 10.1109/CCiCT56684.2022.00089."
+  },
+  {
+   "id": 33,
+   "title": "A Survey on Detection, Classification, and Tracking of AAVs Using Radar and Communications Systems",
+   "year": 2025,
+   "doi": "10.1109/COMST.2025.3554613",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "I",
+    "III-E"
+   ],
+   "citation": "W. Khawaja, M. Ezuma, V. Semkin, F. Erden, O. Ozdemir, and I. Guvenc, “A Survey on Detection, Classification, and Tracking of AAVs Using Radar and Communications Systems,” IEEE Commun. Surveys Tuts., vol. 28, pp. 3272–3310, 2026, doi: 10.1109/COMST.2025.3554613."
+  },
+  {
+   "id": 34,
+   "title": "Real-time drone detection and tracking with visible, thermal and acoustic sensors",
+   "year": 2021,
+   "doi": "10.1109/ICPR48806.2021.9413241",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "II",
+    "IV",
+    "IV-A"
+   ],
+   "citation": "F. Svanström, C. Englund, and F. Alonso-Fernandez, “Real-time drone detection and tracking with visible, thermal and acoustic sensors,” in Proc. 25th Int. Conf. Pattern Recognit. (ICPR), 2020, pp. 7265–7272, doi: 10.1109/ICPR48806.2021.9413241."
+  },
+  {
+   "id": 35,
+   "title": "Drone Detection and Tracking in Real-Time by Fusion of Different Sensing Modalities",
+   "year": 2022,
+   "doi": "10.3390/drones6110317",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "II",
+    "IV",
+    "VI"
+   ],
+   "citation": "F. Svanström, F. Alonso-Fernandez, and C. Englund, “Drone Detection and Tracking in Real-Time by Fusion of Different Sensing Modalities,” Drones, vol. 6, no. 11, Art. no. 317, 2022, doi: 10.3390/drones6110317."
+  },
+  {
+   "id": 36,
+   "title": "MMAUD: A Comprehensive Multi-Modal Anti-UAV Dataset for Modern Miniature Drone Threats",
+   "year": 2024,
+   "doi": "10.1109/ICRA57147.2024.10610957",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "II",
+    "IV-E",
+    "VI"
+   ],
+   "citation": "S. Yuan et al., “MMAUD: A Comprehensive Multi-Modal Anti-UAV Dataset for Modern Miniature Drone Threats,” in Proc. IEEE Int. Conf. Robot. Autom. (ICRA), 2024, pp. 2745–2751, doi: 10.1109/ICRA57147.2024.10610957."
+  },
+  {
+   "id": 37,
+   "title": "Vision-Based Detection and Distance Estimation of Micro Unmanned Aerial Vehicles",
+   "year": 2015,
+   "doi": "10.3390/s150923805",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "F. Gökçe, G. Üçoluk, E. Şahin, and S. Kalkan, “Vision-Based Detection and Distance Estimation of Micro Unmanned Aerial Vehicles,” Sensors, vol. 15, no. 9, pp. 23805–23846, 2015, doi: 10.3390/s150923805."
+  },
+  {
+   "id": 38,
+   "title": "Using deep networks for drone detection",
+   "year": 2017,
+   "doi": "10.1109/AVSS.2017.8078539",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "C. Aker and S. Kalkan, “Using deep networks for drone detection,” in Proc. 2017 14th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2017, 2017, doi: 10.1109/AVSS.2017.8078539."
+  },
+  {
+   "id": 39,
+   "title": "A deep learning approach to drone monitoring",
+   "year": 2017,
+   "doi": "10.1109/APSIPA.2017.8282120",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "Y. Chen, P. Aggarwal, J. Choi, and C.-C. Jay, “A deep learning approach to drone monitoring,” in Proc. 9th Asia-Pacific Signal and Information Processing Association Annual Summit and Conference, APSIPA ASC 2017, 2017, pp. 686–691, doi: 10.1109/APSIPA.2017.8282120."
+  },
+  {
+   "id": 40,
+   "title": "Drone detection in long-range surveillance videos",
+   "year": 2019,
+   "doi": "10.1109/AVSS.2019.8909830",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "M. Nalamati, A. Kapoor, M. Saqib, N. Sharma, and M. Blumenstein, “Drone detection in long-range surveillance videos,” in Proc. 2019 16th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2019, 2019, doi: 10.1109/AVSS.2019.8909830."
+  },
+  {
+   "id": 41,
+   "title": "Automated drone detection using YOLOv4",
+   "year": 2021,
+   "doi": "10.3390/drones5030095",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "S. Singha and B. Aydin, “Automated drone detection using YOLOv4,” Drones, vol. 5, no. 3, Art. no. 95, 2021, doi: 10.3390/drones5030095."
+  },
+  {
+   "id": 42,
+   "title": "Single-Stage UAV Detection and Classification with YOLOV5: Mosaic Data Augmentation and PANet",
+   "year": 2021,
+   "doi": "10.1109/AVSS52988.2021.9663841",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "F. Dadboud, V. Patel, V. Mehta, M. Bolic, and I. Mantegh, “Single-Stage UAV Detection and Classification with YOLOV5: Mosaic Data Augmentation and PANet,” in Proc. AVSS 2021 - 17th IEEE International Conference on Advanced Video and Signal-Based Surveillance, 2021, doi: 10.1109/AVSS52988.2021.9663841."
+  },
+  {
+   "id": 43,
+   "title": "TIB-Net: Drone Detection Network with Tiny Iterative Backbone",
+   "year": 2020,
+   "doi": "10.1109/ACCESS.2020.3009518",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "H. Sun, J. Yang, J. Shen, D. Liang, L. Ning-Zhong, and H. Zhou, “TIB-Net: Drone Detection Network with Tiny Iterative Backbone,” IEEE Access, vol. 8, pp. 130697–130707, 2020, doi: 10.1109/ACCESS.2020.3009518."
+  },
+  {
+   "id": 44,
+   "title": "BRA-YOLOv10: UAV Small Target Detection Based on YOLOv10",
+   "year": 2025,
+   "doi": "10.3390/drones9030159",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "Q. Zhang et al., “BRA-YOLOv10: UAV Small Target Detection Based on YOLOv10,” Drones, vol. 9, no. 3, Art. no. 159, 2025, doi: 10.3390/drones9030159."
+  },
+  {
+   "id": 45,
+   "title": "Precise small unmanned aerial vehicle target detection model ATU-Net",
+   "year": 2026,
+   "doi": "10.1007/s11554-026-01976-z",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "V",
+    "V-A",
+    "V-E"
+   ],
+   "citation": "J. Yang, T. Guo, J. Han, Z. Wang, F. Li, and D. Li, “Precise small unmanned aerial vehicle target detection model ATU-Net,” J. Real-Time Image Process., vol. 23, no. 5, Art. no. 175, 2026, doi: 10.1007/s11554-026-01976-z."
+  },
+  {
+   "id": 46,
+   "title": "Drone-vs-Bird detection challenge at IEEE AVSS2017",
+   "year": 2017,
+   "doi": "10.1109/AVSS.2017.8078464",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "A. Coluccia et al., “Drone-vs-Bird detection challenge at IEEE AVSS2017,” in Proc. 2017 14th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2017, 2017, doi: 10.1109/AVSS.2017.8078464."
+  },
+  {
+   "id": 47,
+   "title": "The Drone-vs-Bird Detection Grand Challenge at ICASSP 2023: A Review of Methods and Results",
+   "year": 2024,
+   "doi": "10.1109/OJSP.2024.3379073",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "VI"
+   ],
+   "citation": "A. Coluccia, A. Fascista, L. Sommer, A. Schumann, A. Dimou, and D. Zarpalas, “The Drone-vs-Bird Detection Grand Challenge at ICASSP 2023: A Review of Methods and Results,” IEEE Open Journal of Signal Processing, vol. 5, pp. 766–779, 2024, doi: 10.1109/OJSP.2024.3379073."
+  },
+  {
+   "id": 48,
+   "title": "Spatio-temporal semantic segmentation for drone detection",
+   "year": 2019,
+   "doi": "10.1109/AVSS.2019.8909854",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "C. Craye and S. Ardjoune, “Spatio-temporal semantic segmentation for drone detection,” in Proc. 2019 16th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2019, 2019, doi: 10.1109/AVSS.2019.8909854."
+  },
+  {
+   "id": 49,
+   "title": "Global-Local MAV Detection Under Challenging Conditions Based on Appearance and Motion",
+   "year": 2024,
+   "doi": "10.1109/TITS.2024.3381174",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "H. Guo, Y. Zheng, Y. Zhang, Z. Gao, and S. Zhao, “Global-Local MAV Detection Under Challenging Conditions Based on Appearance and Motion,” IEEE Trans. Intell. Transp. Syst., vol. 25, no. 9, pp. 12005–12017, 2024, doi: 10.1109/TITS.2024.3381174."
+  },
+  {
+   "id": 50,
+   "title": "TransVisDrone: Spatio-Temporal Transformer for Vision-based Drone-to-Drone Detection in Aerial Videos",
+   "year": 2023,
+   "doi": "10.1109/ICRA48891.2023.10161433",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "T. Sangam, I. R. Dave, W. Sultani, and M. Shah, “TransVisDrone: Spatio-Temporal Transformer for Vision-based Drone-to-Drone Detection in Aerial Videos,” in Proc. IEEE International Conference on Robotics and Automation, 2023, pp. 6006–6013, doi: 10.1109/ICRA48891.2023.10161433."
+  },
+  {
+   "id": 51,
+   "title": "Does deep super-resolution enhance UAV detection?",
+   "year": 2019,
+   "doi": "10.1109/AVSS.2019.8909865",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "V. Magoulianitis, D. Ataloglou, A. Dimou, D. Zarpalas, and P. Daras, “Does deep super-resolution enhance UAV detection?,” in Proc. 2019 16th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2019, 2019, doi: 10.1109/AVSS.2019.8909865."
+  },
+  {
+   "id": 52,
+   "title": "Impact of Adverse Weather and Image Distortions on Vision-Based UAV Detection: A Performance Evaluation of Deep Learning Models",
+   "year": 2024,
+   "doi": "10.3390/drones8110638",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "VII-E"
+   ],
+   "citation": "A. Munir, A. J. Siddiqui, S. Anwar, A. El-Maleh, A. H. Khan, and A. Rehman, “Impact of Adverse Weather and Image Distortions on Vision-Based UAV Detection: A Performance Evaluation of Deep Learning Models,” Drones, vol. 8, no. 11, Art. no. 638, 2024, doi: 10.3390/drones8110638."
+  },
+  {
+   "id": 53,
+   "title": "Evaluating Electro-Optical and Infrared Thermal Modalities for Counter-UAV Detection Under Daytime and Nighttime Conditions",
+   "year": 2026,
+   "doi": "10.23919/SpliTech70133.2026.11685530",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "O. Buyukdagli, K. Karaduzovic-Hadziabdic, A. A. Almisreb, E. Yaman, and A. Cantelli-Forti, “Evaluating Electro-Optical and Infrared Thermal Modalities for Counter-UAV Detection Under Daytime and Nighttime Conditions,” in Proc. 2026 11th International Conference on Smart and Sustainable Technologies, SpliTech 2026, 2026, doi: 10.23919/SpliTech70133.2026.11685530."
+  },
+  {
+   "id": 54,
+   "title": "Deep learning-based drone detection in infrared imagery with limited training data",
+   "year": 2020,
+   "doi": "10.1117/12.2574171",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "L. Sommer and A. Schumann, “Deep learning-based drone detection in infrared imagery with limited training data,” in Proc. SPIE - The International Society for Optical Engineering, 2020, doi: 10.1117/12.2574171."
+  },
+  {
+   "id": 55,
+   "title": "SCINet: Spatial and Contrast Interactive Super-Resolution Assisted Infrared UAV Target Detection",
+   "year": 2024,
+   "doi": "10.1109/TGRS.2024.3471786",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "H. Fang et al., “SCINet: Spatial and Contrast Interactive Super-Resolution Assisted Infrared UAV Target Detection,” IEEE Trans. Geosci. Remote Sens., vol. 62, Art. no. 5006722, 2024, doi: 10.1109/TGRS.2024.3471786."
+  },
+  {
+   "id": 56,
+   "title": "Robust UAV detection based on saliency cues and magnified features on thermal images",
+   "year": 2023,
+   "doi": "10.1007/s11042-022-14271-3",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "N. E.-D. Mebtouche and N. Baha, “Robust UAV detection based on saliency cues and magnified features on thermal images,” Multimedia Tools and Applications, vol. 82, no. 13, pp. 20039–20058, 2023, doi: 10.1007/s11042-022-14271-3."
+  },
+  {
+   "id": 57,
+   "title": "Detection-Friendly Nonuniformity Correction: A Union Framework for Infrared UAV Target Detection",
+   "year": 2025,
+   "doi": "10.1109/CVPR52734.2025.01111",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "H. Fang et al., “Detection-Friendly Nonuniformity Correction: A Union Framework for Infrared UAV Target Detection,” in Proc. IEEE Computer Society Conference on Computer Vision and Pattern Recognition, 2025, pp. 11898–11907, doi: 10.1109/CVPR52734.2025.01111."
+  },
+  {
+   "id": 58,
+   "title": "Robust Infrared UAV Detection Method Based on Spatiotemporal Transformer in Thermal Crossover Dynamic Scenarios",
+   "year": 2025,
+   "doi": "10.1109/JSEN.2025.3648169",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "H. Hu, T. Li, B. Liu, and H. Zeng, “Robust Infrared UAV Detection Method Based on Spatiotemporal Transformer in Thermal Crossover Dynamic Scenarios,” IEEE Sens. J., vol. 26, no. 4, pp. 5805–5817, 2026, doi: 10.1109/JSEN.2025.3648169."
+  },
+  {
+   "id": 59,
+   "title": "What Limits Thermal Infrared Drone Detection? A Cross-Dataset Benchmark Analysis",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2611.16724",
+   "url": "https://arxiv.org/abs/2611.16724",
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "T. R. Lenhard, J. Kels, and T. Koch, “What Limits Thermal Infrared Drone Detection? A Cross-Dataset Benchmark Analysis,” arXiv preprint arXiv:2611.16724, 2026. [Online]. Available: https://arxiv.org/abs/2611.16724"
+  },
+  {
+   "id": 60,
+   "title": "Detecting infrared UAVs on edge devices through lightweight instance segmentation",
+   "year": 2025,
+   "doi": "10.1371/journal.pone.0330074",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "V",
+    "V-B",
+    "V-E"
+   ],
+   "citation": "Y. Chen, H. Sun, L. Tian, Y. Yang, S. Wang, and T. Wang, “Detecting infrared UAVs on edge devices through lightweight instance segmentation,” PLOS ONE, vol. 20, Art. no. e0330074, 2025, doi: 10.1371/journal.pone.0330074."
+  },
+  {
+   "id": 61,
+   "title": "Towards Real-Time Fast Unmanned Aerial Vehicle Detection Using Dynamic Vision Sensors",
+   "year": 2024,
+   "doi": "10.1109/I2MTC60896.2024.10561168",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "V",
+    "V-E"
+   ],
+   "citation": "J. Mandula, J. Kühne, L. Pascarella, and M. Magno, “Towards Real-Time Fast Unmanned Aerial Vehicle Detection Using Dynamic Vision Sensors,” in Proc. IEEE Int. Instrum. Meas. Technol. Conf. (I2MTC), 2024, doi: 10.1109/I2MTC60896.2024.10561168."
+  },
+  {
+   "id": 62,
+   "title": "Drone Detection Using a Low-Power Neuromorphic Virtual Tripwire",
+   "year": 2025,
+   "doi": "10.1007/978-3-031-92460-6_7",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "V",
+    "V-A",
+    "V-E",
+    "VII-C"
+   ],
+   "citation": "A. E. Lundin, R. Winzell, H. Hamrell, D. Gustafsson, and H. Ovrén, “Drone Detection Using a Low-Power Neuromorphic Virtual Tripwire,” in Lecture Notes in Computer Science, vol. 15646. Cham, Switzerland: Springer, 2025, pp. 105–120, doi: 10.1007/978-3-031-92460-6_7."
+  },
+  {
+   "id": 63,
+   "title": "Neuromorphic Drone Detection: An Event-RGB Multimodal Approach",
+   "year": 2025,
+   "doi": "10.1007/978-3-031-92460-6_16",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A",
+    "VI"
+   ],
+   "citation": "G. Magrini, F. Becattini, P. Pala, A. Del Bimbo, and A. Porta, “Neuromorphic Drone Detection: An Event-RGB Multimodal Approach,” in Lecture Notes in Computer Science, vol. 15646. Cham, Switzerland: Springer, 2025, pp. 259–275, doi: 10.1007/978-3-031-92460-6_16."
+  },
+  {
+   "id": 64,
+   "title": "ODD-SEC: Onboard Drone Detection with a Spinning Event Camera",
+   "year": 2026,
+   "doi": "10.1109/WRCSARA71458.2026.11732533",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "K. Dai, H. Zhang, S. Zhong, and Y. Zhou, “ODD-SEC: Onboard Drone Detection with a Spinning Event Camera,” in Proceeding of the WRC Symposium on Advanced Robotics and Automation, WRC SARA, 2026, pp. 33–40, doi: 10.1109/WRCSARA71458.2026.11732533."
+  },
+  {
+   "id": 65,
+   "title": "AE-UAV: An Air-to-Air Event Camera Dataset for UAV Detection and Tracking with Continuous-Time Annotations",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2607.14726",
+   "url": "https://arxiv.org/abs/2607.14726",
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "Z. Jiang, B. He, C. Xiong, Z. Wang, X. Zhao, and L. Pei, “AE-UAV: An Air-to-Air Event Camera Dataset for UAV Detection and Tracking with Continuous-Time Annotations,” arXiv preprint arXiv:2607.14726, 2026. [Online]. Available: https://arxiv.org/abs/2607.14726"
+  },
+  {
+   "id": 66,
+   "title": "Deep cross-domain flying object classification for robust UAV detection",
+   "year": 2017,
+   "doi": "10.1109/AVSS.2017.8078558",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-A"
+   ],
+   "citation": "A. Schumann, L. Sommer, J. Klatte, T. Schuchert, and J. Beyerer, “Deep cross-domain flying object classification for robust UAV detection,” in Proc. 2017 14th IEEE International Conference on Advanced Video and Signal Based Surveillance, AVSS 2017, 2017, doi: 10.1109/AVSS.2017.8078558."
+  },
+  {
+   "id": 67,
+   "title": "Performance of Lightweight Learning Models for Acoustic-Based Drone Detection",
+   "year": 2025,
+   "doi": "10.1109/ASPCON66877.2025.11389436",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "S. Pavan Kumar, J. Younus, H. Younes, and M. J. Shundi, “Performance of Lightweight Learning Models for Acoustic-Based Drone Detection,” in Proc. IEEE 4th Conf. Appl. Signal Process. (ASPCON), 2025, pp. 137–141, doi: 10.1109/ASPCON66877.2025.11389436."
+  },
+  {
+   "id": 68,
+   "title": "Ensemble learning models for micro-drone detection using integrated acoustic signatures",
+   "year": 2026,
+   "doi": "10.1007/s44163-026-00869-1",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "P. K. Sesham, S. Sesham, and M. Ndiaye, “Ensemble learning models for micro-drone detection using integrated acoustic signatures,” Discov. Artif. Intell., vol. 6, no. 1, Art. no. 179, 2026, doi: 10.1007/s44163-026-00869-1."
+  },
+  {
+   "id": 69,
+   "title": "Machine Learning Inspired Sound-Based Amateur Drone Detection for Public Safety Applications",
+   "year": 2019,
+   "doi": "10.1109/TVT.2019.2893615",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "M. Z. Anwar, Z. Kaleem, and A. Jamalipour, “Machine Learning Inspired Sound-Based Amateur Drone Detection for Public Safety Applications,” IEEE Trans. Veh. Technol., vol. 68, no. 3, pp. 2526–2534, 2019, doi: 10.1109/TVT.2019.2893615."
+  },
+  {
+   "id": 70,
+   "title": "Machine Learning Inspired Efficient Audio Drone Detection using Acoustic Features",
+   "year": 2021,
+   "doi": "10.1109/IBCAST51254.2021.9393232",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "S. Salman, J. Mir, M. T. Farooq, A. N. Malik, and R. Haleemdeen, “Machine Learning Inspired Efficient Audio Drone Detection using Acoustic Features,” in Proc. 18th International Bhurban Conference on Applied Sciences and Technologies, IBCAST 2021, 2021, pp. 335–339, doi: 10.1109/IBCAST51254.2021.9393232."
+  },
+  {
+   "id": 71,
+   "title": "Drone sound detection by correlation",
+   "year": 2016,
+   "doi": "10.1109/SACI.2016.7507430",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "J. Mezei and A. Molnar, “Drone sound detection by correlation,” in Proc. SACI 2016 - 11th IEEE International Symposium on Applied Computational Intelligence and Informatics, Proceedings, 2016, pp. 509–518, doi: 10.1109/SACI.2016.7507430."
+  },
+  {
+   "id": 72,
+   "title": "Drone detection by acoustic signature identification",
+   "year": 2017,
+   "doi": "10.2352/ISSN.2470-1173.2017.10.IMAWM-168",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "A. Bernardini, F. Mangiatordi, E. Pallotti, and L. Capodiferro, “Drone detection by acoustic signature identification,” in Proc. IS and T International Symposium on Electronic Imaging Science and Technology, 2017, pp. 60–64, doi: 10.2352/ISSN.2470-1173.2017.10.IMAWM-168."
+  },
+  {
+   "id": 73,
+   "title": "Real-time UAV sound detection and analysis system",
+   "year": 2017,
+   "doi": "10.1109/SAS.2017.7894058",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "J. Kim, C. Park, J. Ahn, Y. Ko, J. Park, and J. C. Gallagher, “Real-time UAV sound detection and analysis system,” in Proc. SAS 2017 - 2017 IEEE Sensors Applications Symposium, Proceedings, 2017, doi: 10.1109/SAS.2017.7894058."
+  },
+  {
+   "id": 74,
+   "title": "Acoustic Drone Detection on Resource-Constrained Edge Devices: A Deployment-Oriented Comparison",
+   "year": 2026,
+   "doi": "10.1109/BEC70082.2026.11761869",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B",
+    "V",
+    "V-A",
+    "V-B",
+    "V-E"
+   ],
+   "citation": "S. N. Randil Alagiyadura Fernando, L. Korgmaa, Y. Le Moullec, H. Flores, and A. Kuusik, “Acoustic Drone Detection on Resource-Constrained Edge Devices: A Deployment-Oriented Comparison,” in Proc. Biennial Baltic Electron. Conf. (BEC), 2026, doi: 10.1109/BEC70082.2026.11761869."
+  },
+  {
+   "id": 75,
+   "title": "Robust drone detection for acoustic monitoring applications",
+   "year": 2020,
+   "doi": "10.23919/Eusipco47968.2020.9287433",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "M. Ohlenbusch, A. Ahrens, C. Rollwage, and J. Bitzer, “Robust drone detection for acoustic monitoring applications,” in Proc. European Signal Processing Conference, 2021, pp. 6–10, doi: 10.23919/Eusipco47968.2020.9287433."
+  },
+  {
+   "id": 76,
+   "title": "Audio based drone detection and identification using deep learning",
+   "year": 2019,
+   "doi": "10.1109/IWCMC.2019.8766732",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "S. Al-Emadi, A. Al-Ali, A. Mohammad, and A. Al-Ali, “Audio based drone detection and identification using deep learning,” in Proc. 2019 15th International Wireless Communications and Mobile Computing Conference, IWCMC 2019, 2019, pp. 459–464, doi: 10.1109/IWCMC.2019.8766732."
+  },
+  {
+   "id": 77,
+   "title": "DronePrint: Acoustic Signatures for Open-set Drone Detection and Identification with Online Data",
+   "year": 2021,
+   "doi": "10.1145/3448115",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B",
+    "VII-E"
+   ],
+   "citation": "H. Kolamunna et al., “DronePrint: Acoustic Signatures for Open-set Drone Detection and Identification with Online Data,” Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, vol. 5, no. 1, Art. no. 3448115, 2021, doi: 10.1145/3448115."
+  },
+  {
+   "id": 78,
+   "title": "Self-Supervised Drone Detection Using Acoustic Data",
+   "year": 2023,
+   "doi": "10.1109/IRC59093.2023.00018",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "J. Kim, M. Y. Wang, and E. T. Matson, “Self-Supervised Drone Detection Using Acoustic Data,” in Proc. 2023 17th IEEE International Conference on Robotic Computing, IRC 2023, 2023, pp. 67–70, doi: 10.1109/IRC59093.2023.00018."
+  },
+  {
+   "id": 79,
+   "title": "TAME: Temporal Audio-based Mamba for Enhanced Drone Trajectory Estimation and Classification",
+   "year": 2025,
+   "doi": "10.1109/ICASSP49660.2025.10888776",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "Z. Xiao, H. Hu, G. Xu, and J. He, “TAME: Temporal Audio-based Mamba for Enhanced Drone Trajectory Estimation and Classification,” in Proc. ICASSP, IEEE International Conference on Acoustics, Speech and Signal Processing, 2025, doi: 10.1109/ICASSP49660.2025.10888776."
+  },
+  {
+   "id": 80,
+   "title": "Acoustic-Based Detection of UAVs Using Machine Learning: Analysis of Distance and Environmental Effects",
+   "year": 2023,
+   "doi": "10.1109/SAS58821.2023.10254127",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B",
+    "III-F"
+   ],
+   "citation": "D. Tejera-Berengue, F. Zhu-Zhou, M. Utrilla-Manso, R. Gil-Pita, and M. Rosa-Zurera, “Acoustic-Based Detection of UAVs Using Machine Learning: Analysis of Distance and Environmental Effects,” in Proc. 2023 IEEE Sensors Applications Symposium, SAS 2023, 2023, doi: 10.1109/SAS58821.2023.10254127."
+  },
+  {
+   "id": 81,
+   "title": "Acoustic UAV Detection in Battlefield Scenarios: Handling Noise, Domain Shift, and Weak Labels",
+   "year": 2026,
+   "doi": "10.1109/ICMCIS70639.2026.11771500",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B",
+    "VII-E"
+   ],
+   "citation": "V. Vilhurin, V. Sydorskyi, and A. Shevtsov, “Acoustic UAV Detection in Battlefield Scenarios: Handling Noise, Domain Shift, and Weak Labels,” in Proc. International Conference on Military Communication and Information Systems (ICMCIS), 2026, pp. 1–10, doi: 10.1109/ICMCIS70639.2026.11771500."
+  },
+  {
+   "id": 82,
+   "title": "Sound Source Localization for Unmanned Aerial Vehicles in Low Signal-to-Noise Ratio Environments",
+   "year": 2024,
+   "doi": "10.3390/rs16111847",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "S. Wu, Y. Zheng, K. Ye, H. Cao, X. Zhang, and H. Sun, “Sound Source Localization for Unmanned Aerial Vehicles in Low Signal-to-Noise Ratio Environments,” Remote Sens., vol. 16, no. 11, Art. no. 1847, 2024, doi: 10.3390/rs16111847."
+  },
+  {
+   "id": 83,
+   "title": "Genetic Algorithm-Based Acoustic Array Optimization for Estimating UAV DOA Using Beamforming",
+   "year": 2025,
+   "doi": "10.3390/drones9020149",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B",
+    "III-F"
+   ],
+   "citation": "N. Itare, J.-H. Thomas, and K. Raoof, “Genetic Algorithm-Based Acoustic Array Optimization for Estimating UAV DOA Using Beamforming,” Drones, vol. 9, no. 2, Art. no. 149, 2025, doi: 10.3390/drones9020149."
+  },
+  {
+   "id": 84,
+   "title": "Drone Detection and Localization Using Enhanced Fiber-Optic Acoustic Sensor and Distributed Acoustic Sensing Technology",
+   "year": 2022,
+   "doi": "10.1109/JLT.2022.3208451",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "J. Fang, Y. Li, P. N. Ji, and T. Wang, “Drone Detection and Localization Using Enhanced Fiber-Optic Acoustic Sensor and Distributed Acoustic Sensing Technology,” Journal of Lightwave Technology, vol. 41, no. 3, pp. 822–831, 2023, doi: 10.1109/JLT.2022.3208451."
+  },
+  {
+   "id": 85,
+   "title": "Detection of Multiple Drones in a Time-Varying Scenario Using Acoustic Signals",
+   "year": 2022,
+   "doi": "10.3390/su14074041",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-B"
+   ],
+   "citation": "Z. Uddin, A. Qamar, A. G. Alharbi, F. A. Orakzai, and A. Ahmad, “Detection of Multiple Drones in a Time-Varying Scenario Using Acoustic Signals,” Sustainability (Switzerland), vol. 14, no. 7, Art. no. 4041, 2022, doi: 10.3390/su14074041."
+  },
+  {
+   "id": 86,
+   "title": "Machine Learning Framework for RF-Based Drone Detection and Identification System",
+   "year": 2021,
+   "doi": "10.1109/ICON-SONICS53103.2021.9617168",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "O. O. Medaiyese, A. Syed, and A. P. Lauf, “Machine Learning Framework for RF-Based Drone Detection and Identification System,” in Proc. 2nd 2021 International Conference on Smart Cities, Automation and Intelligent Computing Systems, ICON-SONICS 2021, 2021, pp. 58–64, doi: 10.1109/ICON-SONICS53103.2021.9617168."
+  },
+  {
+   "id": 87,
+   "title": "Drone Detection Approach Based on Radio-Frequency Using Convolutional Neural Network",
+   "year": 2020,
+   "doi": "10.1109/ICIoT48696.2020.9089489",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "S. Al-Emadi and F. Al-Senaid, “Drone Detection Approach Based on Radio-Frequency Using Convolutional Neural Network,” in Proc. 2020 IEEE International Conference on Informatics, IoT, and Enabling Technologies, ICIoT 2020, 2020, pp. 29–34, doi: 10.1109/ICIoT48696.2020.9089489."
+  },
+  {
+   "id": 88,
+   "title": "Detection and classification of UAVs using RF Fingerprints in the Presence of Wi-Fi and bluetooth interference",
+   "year": 2019,
+   "doi": "10.1109/OJCOMS.2019.2955889",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "M. Ezuma, F. Erden, C. K. Anjinappa, O. Ozdemir, and I. Guvenc, “Detection and classification of UAVs using RF Fingerprints in the Presence of Wi-Fi and bluetooth interference,” IEEE Open J. Commun. Soc., vol. 1, pp. 60–76, 2020, doi: 10.1109/OJCOMS.2019.2955889."
+  },
+  {
+   "id": 89,
+   "title": "Incremental Learning-Based Open-Set Classification of Unknown UAVs via RF Signal Semantics",
+   "year": 2026,
+   "doi": "10.1109/ICCWorkshops63917.2026.11586670",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "VII-E"
+   ],
+   "citation": "J. Liu, I. A. Meer, C. Cavdar, and M. Ozger, “Incremental Learning-Based Open-Set Classification of Unknown UAVs via RF Signal Semantics,” in Proc. 2026 IEEE International Conference on Communications Workshops, ICC Workshops 2026, 2026, doi: 10.1109/ICCWorkshops63917.2026.11586670."
+  },
+  {
+   "id": 90,
+   "title": "Direction-finding for unmanned aerial vehicles using radio frequency methods",
+   "year": 2024,
+   "doi": "10.1016/j.measurement.2024.114883",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "A. Martian, C. Paleacu, I.-M. Marcu, and C. Vladeanu, “Direction-finding for unmanned aerial vehicles using radio frequency methods,” Measurement, vol. 235, Art. no. 114883, 2024, doi: 10.1016/j.measurement.2024.114883."
+  },
+  {
+   "id": 91,
+   "title": "Drone Detection and Tracking Using RF Identification Signals",
+   "year": 2023,
+   "doi": "10.3390/s23177650",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "III-F"
+   ],
+   "citation": "D. Aouladhadj, E. Kpre, V. Deniau, A. Kharchouf, C. Gransart, and C. Gaquière, “Drone Detection and Tracking Using RF Identification Signals,” Sensors, vol. 23, no. 17, Art. no. 7650, 2023, doi: 10.3390/s23177650."
+  },
+  {
+   "id": 92,
+   "title": "DroneRF dataset: A dataset of drones for RF-based detection, classification and identification",
+   "year": 2019,
+   "doi": "10.1016/j.dib.2019.104313",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "VI"
+   ],
+   "citation": "M. S. Allahham, M. F. Al-Sa’d, A. Al-Ali, A. Mohamed, T. Khattab, and A. Erbad, “DroneRF dataset: A dataset of drones for RF-based detection, classification and identification,” Data Brief, vol. 26, Art. no. 104313, 2019, doi: 10.1016/j.dib.2019.104313."
+  },
+  {
+   "id": 93,
+   "title": "RF-based drone detection and identification using deep learning approaches: An initiative towards a large open source drone database",
+   "year": 2019,
+   "doi": "10.1016/j.future.2019.05.007",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "VI"
+   ],
+   "citation": "M. F. Al-Sa’d, A. Al-Ali, A. Mohamed, T. Khattab, and A. Erbad, “RF-based drone detection and identification using deep learning approaches: An initiative towards a large open source drone database,” Future Generation Computer Systems, vol. 100, pp. 86–97, 2019, doi: 10.1016/j.future.2019.05.007."
+  },
+  {
+   "id": 94,
+   "title": "Deep Learning for RF-Based Drone Detection and Identification: A Multi-Channel 1-D Convolutional Neural Networks Approach",
+   "year": 2020,
+   "doi": "10.1109/ICIoT48696.2020.9089657",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "M. S. Allahham, T. Khattab, and A. Mohamed, “Deep Learning for RF-Based Drone Detection and Identification: A Multi-Channel 1-D Convolutional Neural Networks Approach,” in Proc. 2020 IEEE International Conference on Informatics, IoT, and Enabling Technologies, ICIoT 2020, 2020, pp. 112–117, doi: 10.1109/ICIoT48696.2020.9089657."
+  },
+  {
+   "id": 95,
+   "title": "Rf-based UAV detection and identification using hierarchical learning approach",
+   "year": 2021,
+   "doi": "10.3390/s21061947",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "I. Nemer, T. Sheltami, I. Ahmad, A. U.-H. Yasar, and M. A. R. Abdeen, “Rf-based UAV detection and identification using hierarchical learning approach,” Sensors, vol. 21, no. 6, pp. 1–23, 2021, doi: 10.3390/s21061947."
+  },
+  {
+   "id": 96,
+   "title": "Time-Frequency Multiscale Convolutional Neural Network for RF-Based Drone Detection and Identification",
+   "year": 2023,
+   "doi": "10.1109/LSENS.2023.3289145",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "S. Mandal and U. Satija, “Time-Frequency Multiscale Convolutional Neural Network for RF-Based Drone Detection and Identification,” IEEE Sensors Letters, vol. 7, no. 7, Art. no. 7003304, 2023, doi: 10.1109/LSENS.2023.3289145."
+  },
+  {
+   "id": 97,
+   "title": "Deep Learning Approach to UAV Detection and Classification by Using Compressively Sensed RF Signal",
+   "year": 2022,
+   "doi": "10.3390/s22083072",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "Y. Mo, J. Huang, and G. Qian, “Deep Learning Approach to UAV Detection and Classification by Using Compressively Sensed RF Signal,” Sensors, vol. 22, no. 8, Art. no. 3072, 2022, doi: 10.3390/s22083072."
+  },
+  {
+   "id": 98,
+   "title": "Drone classification using RF signal based spectral features",
+   "year": 2021,
+   "doi": "10.1016/j.jestch.2021.06.008",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "R. Kılıç, N. Kumbasar, E. A. Oral, and I. Y. Ozbek, “Drone classification using RF signal based spectral features,” Eng. Sci. Technol. Int. J., vol. 28, Art. no. 101028, 2022, doi: 10.1016/j.jestch.2021.06.008."
+  },
+  {
+   "id": 99,
+   "title": "CageDroneRF: A Large-Scale RF Benchmark and Toolkit for Drone Perception",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2601.03302",
+   "url": "https://arxiv.org/abs/2601.03302",
+   "type": null,
+   "sections": [
+    "III-C",
+    "VI"
+   ],
+   "citation": "M. Rostami et al., “CageDroneRF: A Large-Scale RF Benchmark and Toolkit for Drone Perception,” arXiv preprint arXiv:2601.03302, 2026. [Online]. Available: https://arxiv.org/abs/2601.03302"
+  },
+  {
+   "id": 100,
+   "title": "Real-World Adversarial Attacks on RF-Based Drone Detectors",
+   "year": 2026,
+   "doi": "10.1109/icassp55912.2026.11465078",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "O. Gazit, Y. Itzhakev, Y. Elovici, and A. Shabtai, “Real-World Adversarial Attacks on RF-Based Drone Detectors,” in Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2026, pp. 5346–5350, doi: 10.1109/icassp55912.2026.11465078."
+  },
+  {
+   "id": 101,
+   "title": "WiFi CSI Based Energy-Efficient Drone Detection",
+   "year": 2025,
+   "doi": "10.1109/GLOBECOM59602.2025.11432735",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "Q. Chen, C. Yu, L. Xiao, J. Li, Y. Zhu, and L. Ye, “WiFi CSI Based Energy-Efficient Drone Detection,” in Proc. IEEE Global Communications Conference, GLOBECOM, 2025, pp. 2258–2263, doi: 10.1109/GLOBECOM59602.2025.11432735."
+  },
+  {
+   "id": 102,
+   "title": "FPGA-Accelerated RF Fingerprinting for Real-Time Drone Detection Using LH-CAM",
+   "year": 2026,
+   "doi": "10.1109/LES.2026.3671791",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "V",
+    "V-A",
+    "V-E",
+    "VII-C"
+   ],
+   "citation": "W. Arshad, Z. Ullah, and S. Qayyum, “FPGA-Accelerated RF Fingerprinting for Real-Time Drone Detection Using LH-CAM,” IEEE Embedded Syst. Lett., early access, 2026, doi: 10.1109/LES.2026.3671791."
+  },
+  {
+   "id": 103,
+   "title": "SpikeRF-YOLO for drone radio frequency signal detection",
+   "year": 2025,
+   "doi": "10.1117/12.3067066",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-C",
+    "V-B"
+   ],
+   "citation": "J. Liu, C. Liu, Z. Si, and Y. Zhou, “SpikeRF-YOLO for drone radio frequency signal detection,” in Proc. SPIE, vol. 13574, 2025, Art. no. 135740V, doi: 10.1117/12.3067066."
+  },
+  {
+   "id": 104,
+   "title": "DJI drone IDs are not encrypted",
+   "year": 2022,
+   "doi": null,
+   "arxiv": "2207.10795",
+   "url": "https://arxiv.org/abs/2207.10795",
+   "type": null,
+   "sections": [
+    "III-C"
+   ],
+   "citation": "C. Bender, “DJI drone IDs are not encrypted,” arXiv preprint arXiv:2207.10795, 2022. [Online]. Available: https://arxiv.org/abs/2207.10795"
+  },
+  {
+   "id": 105,
+   "title": "Interference of radar detection of drones by birds",
+   "year": 2019,
+   "doi": "10.2528/pierm19020505",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "J. Gong, J. Yan, D. Li, D. Kong, and H. Hu, “Interference of radar detection of drones by birds,” Progress In Electromagnetics Research M, vol. 81, pp. 1–11, 2019, doi: 10.2528/pierm19020505."
+  },
+  {
+   "id": 106,
+   "title": "Micro-Doppler analysis of small UAVs",
+   "year": 2012,
+   "doi": null,
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "J. J. M. De Wit, R. I. A. Harmanny, and G. Prémel-Cabic, “Micro-Doppler analysis of small UAVs,” in Proc. European Microwave Week 2012: “Space for Microwaves”, EuMW 2012, Conference Proceedings - 9th European Radar Conference, EuRAD 2012, 2012, pp. 210–213."
+  },
+  {
+   "id": 107,
+   "title": "Classification of small UAVs and birds by micro-Doppler signatures",
+   "year": 2014,
+   "doi": "10.1017/S1759078714000282",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D",
+    "VII-D"
+   ],
+   "citation": "P. Molchanov, R. I. A. Harmanny, J. J. M. De Wit, K. Egiazarian, and J. Astola, “Classification of small UAVs and birds by micro-Doppler signatures,” International Journal of Microwave and Wireless Technologies, vol. 6, pp. 435–444, 2014, doi: 10.1017/S1759078714000282."
+  },
+  {
+   "id": 108,
+   "title": "Micro-Doppler analysis and classification of UAVs at Ka band",
+   "year": 2017,
+   "doi": "10.23919/IRS.2017.8008142",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "L. Fuhrmann, O. Biallawons, J. Klare, R. Panhuber, R. Klenke, and J. Ender, “Micro-Doppler analysis and classification of UAVs at Ka band,” in Proc. 18th Int. Radar Symp. (IRS), 2017, pp. 1–9, doi: 10.23919/IRS.2017.8008142."
+  },
+  {
+   "id": 109,
+   "title": "Radar micro-Doppler signatures of drones and birds at K-band and W-band",
+   "year": 2018,
+   "doi": "10.1038/s41598-018-35880-9",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "S. Rahman and D. A. Robertson, “Radar micro-Doppler signatures of drones and birds at K-band and W-band,” Scientific Reports, vol. 8, no. 1, Art. no. 17396, 2018, doi: 10.1038/s41598-018-35880-9."
+  },
+  {
+   "id": 110,
+   "title": "Classification of drones based on micro-doppler signatures with dual-band radar sensors",
+   "year": 2017,
+   "doi": "10.1109/PIERS-FALL.2017.8293214",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "P. Zhang, L. Yang, G. Chen, and G. Li, “Classification of drones based on micro-doppler signatures with dual-band radar sensors,” in Proc. Progress in Electromagnetics Research Symposium, 2017, pp. 638–643, doi: 10.1109/PIERS-FALL.2017.8293214."
+  },
+  {
+   "id": 111,
+   "title": "Micro-drone RCS analysis",
+   "year": 2015,
+   "doi": "10.1109/RadarConf.2015.7411926",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "M. Ritchie, F. Fioranelli, H. Griffiths, and B. Torvik, “Micro-drone RCS analysis,” in Proc. 2015 IEEE Radar Conference, 2015, pp. 452–456, doi: 10.1109/RadarConf.2015.7411926."
+  },
+  {
+   "id": 112,
+   "title": "Deep Learning-Based Drone Classification Using Radar Cross Section Signatures at mmWave Frequencies",
+   "year": 2021,
+   "doi": "10.1109/ACCESS.2021.3115805",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "R. Fu, M. A. Al-Absi, K.-H. Kim, Y.-S. Lee, A. A. Al-Absi, and H.-J. Lee, “Deep Learning-Based Drone Classification Using Radar Cross Section Signatures at mmWave Frequencies,” IEEE Access, vol. 9, pp. 161431–161444, 2021, doi: 10.1109/ACCESS.2021.3115805."
+  },
+  {
+   "id": 113,
+   "title": "Classification of Birds and UAVs Based on Radar Polarimetry",
+   "year": 2016,
+   "doi": "10.1109/LGRS.2016.2582538",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "B. Torvik, K. E. Olsen, and H. Griffiths, “Classification of Birds and UAVs Based on Radar Polarimetry,” IEEE Geosci. Remote Sens. Lett., vol. 13, no. 9, pp. 1305–1309, 2016, doi: 10.1109/LGRS.2016.2582538."
+  },
+  {
+   "id": 114,
+   "title": "Micro-Doppler based detection and tracking of UAVs with multistatic radar",
+   "year": 2016,
+   "doi": "10.1109/RADAR.2016.7485236",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "F. Hoffmann, M. Ritchie, F. Fioranelli, A. Charlish, and H. Griffiths, “Micro-Doppler based detection and tracking of UAVs with multistatic radar,” in Proc. 2016 IEEE Radar Conference, RadarConf 2016, 2016, doi: 10.1109/RADAR.2016.7485236."
+  },
+  {
+   "id": 115,
+   "title": "Improved Radar Detection of Small Drones Using Doppler Signal-to-Clutter Ratio (DSCR) Detector",
+   "year": 2023,
+   "doi": "10.3390/drones7050316",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "J. Gong, J. Yan, H. Hu, D. Kong, and D. Li, “Improved Radar Detection of Small Drones Using Doppler Signal-to-Clutter Ratio (DSCR) Detector,” Drones, vol. 7, no. 5, Art. no. 316, 2023, doi: 10.3390/drones7050316."
+  },
+  {
+   "id": 116,
+   "title": "Deep learning based doppler radar for micro UAS detection and classification",
+   "year": 2016,
+   "doi": "10.1109/MILCOM.2016.7795448",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "G. J. Mendis, T. Randeny, J. Wei, and A. Madanayake, “Deep learning based doppler radar for micro UAS detection and classification,” in Proc. IEEE Military Communications Conference MILCOM, 2016, pp. 924–929, doi: 10.1109/MILCOM.2016.7795448."
+  },
+  {
+   "id": 117,
+   "title": "Deep Learning-Based UAV Detection in Pulse-Doppler Radar",
+   "year": 2021,
+   "doi": "10.1109/TGRS.2021.3104907",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "C. Wang, J. Tian, J. Cao, and X. Wang, “Deep Learning-Based UAV Detection in Pulse-Doppler Radar,” IEEE Trans. Geosci. Remote Sens., vol. 60, 2022, doi: 10.1109/TGRS.2021.3104907."
+  },
+  {
+   "id": 118,
+   "title": "Fully Convolutional Network-Based Fast UAV Detection in Pulse Doppler Radar",
+   "year": 2024,
+   "doi": "10.1109/TGRS.2024.3358956",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "J. Tian, C. Wang, J. Cao, and X. Wang, “Fully Convolutional Network-Based Fast UAV Detection in Pulse Doppler Radar,” IEEE Trans. Geosci. Remote Sens., vol. 62, pp. 1–12, 2024, doi: 10.1109/TGRS.2024.3358956."
+  },
+  {
+   "id": 119,
+   "title": "Echoformer: Transformer Architecture Based on Radar Echo Characteristics for UAV Detection",
+   "year": 2023,
+   "doi": "10.1109/JSEN.2023.3254525",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "Y. Yang, F. Yang, L. Sun, T. Xiang, and P. Lv, “Echoformer: Transformer Architecture Based on Radar Echo Characteristics for UAV Detection,” IEEE Sens. J., vol. 23, no. 8, pp. 8639–8653, 2023, doi: 10.1109/JSEN.2023.3254525."
+  },
+  {
+   "id": 120,
+   "title": "Digital television based passive bistatic radar system for drone detection",
+   "year": 2017,
+   "doi": "10.1109/RADAR.2017.7944443",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D",
+    "III-F"
+   ],
+   "citation": "Y. Liu, X. Wan, H. Tang, J. Yi, Y. Cheng, and X. Zhang, “Digital television based passive bistatic radar system for drone detection,” in Proc. 2017 IEEE Radar Conference, RadarConf 2017, 2017, pp. 1493–1497, doi: 10.1109/RADAR.2017.7944443."
+  },
+  {
+   "id": 121,
+   "title": "5G Network-Based Passive Radar for Drone Detection",
+   "year": 2023,
+   "doi": "10.23919/IRS57608.2023.10172437",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D",
+    "III-F"
+   ],
+   "citation": "R. Maksymiuk, M. Plotka, K. Abratkiewicz, and P. Samczynski, “5G Network-Based Passive Radar for Drone Detection,” in Proceedings International Radar Symposium, 2023, doi: 10.23919/IRS57608.2023.10172437."
+  },
+  {
+   "id": 122,
+   "title": "V-RBNN based small drone detection in augmented datasets for 3D LADAR system",
+   "year": 2018,
+   "doi": "10.3390/s18113825",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "B. H. Kim, D. Khan, C. Bohak, W. Choi, H. J. Lee, and M. Y. Kim, “V-RBNN based small drone detection in augmented datasets for 3D LADAR system,” Sensors, vol. 18, no. 11, Art. no. 3825, 2018, doi: 10.3390/s18113825."
+  },
+  {
+   "id": 123,
+   "title": "Detection and Tracking of MAVs Using a Rosette Scanning Pattern LiDAR",
+   "year": 2025,
+   "doi": "10.1109/ACCESS.2025.3596857",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "S. Gazdag, T. Möller, A. Keszler, and A. L. Majdik, “Detection and Tracking of MAVs Using a Rosette Scanning Pattern LiDAR,” IEEE Access, vol. 13, pp. 141651–141663, 2025, doi: 10.1109/ACCESS.2025.3596857."
+  },
+  {
+   "id": 124,
+   "title": "UAV Tracking with Solid-State Lidars: Dynamic Multi-Frequency Scan Integration",
+   "year": 2023,
+   "doi": "10.1109/ICAR58858.2023.10406884",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "I. Catalano, H. Sier, X. Yu, T. Westerlund, and J. P. Queralta, “UAV Tracking with Solid-State Lidars: Dynamic Multi-Frequency Scan Integration,” in Proc. 2023 21st International Conference on Advanced Robotics, ICAR 2023, 2023, pp. 417–424, doi: 10.1109/ICAR58858.2023.10406884."
+  },
+  {
+   "id": 125,
+   "title": "UAV Tracking with Lidar as a Camera Sensor in GNSS-Denied Environments",
+   "year": 2023,
+   "doi": "10.1109/ICL-GNSS57829.2023.10148919",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "H. Sier, X. Yu, I. Catalano, J. P. Queralta, Z. Zou, and T. Westerlund, “UAV Tracking with Lidar as a Camera Sensor in GNSS-Denied Environments,” in Proc. 2023 International Conference on Localization and GNSS, ICL-GNSS 2023, 2023, doi: 10.1109/ICL-GNSS57829.2023.10148919."
+  },
+  {
+   "id": 126,
+   "title": "Distinguishing drones from birds in a uav searching laser scanner based on echo depolarization measurement",
+   "year": 2021,
+   "doi": "10.3390/s21165597",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-D"
+   ],
+   "citation": "J. Wojtanowski, M. Zygmunt, T. Drozd, M. Jakubaszek, M. Życzkowski, and M. Muzal, “Distinguishing drones from birds in a uav searching laser scanner based on echo depolarization measurement,” Sensors, vol. 21, no. 16, Art. no. 5597, 2021, doi: 10.3390/s21165597."
+  },
+  {
+   "id": 127,
+   "title": "Reliable UAV Detection with ISAC",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2605.23561",
+   "url": "https://arxiv.org/abs/2605.23561",
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "S. Saur et al., “Reliable UAV Detection with ISAC,” arXiv preprint arXiv:2605.23561, 2026. [Online]. Available: https://arxiv.org/abs/2605.23561"
+  },
+  {
+   "id": 128,
+   "title": "Doppler-Based Multistatic Drone Tracking via Cellular Downlink Signals",
+   "year": 2025,
+   "doi": "10.1109/gcwkshps68340.2025.11591241",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "C. Ji et al., “Doppler-Based Multistatic Drone Tracking via Cellular Downlink Signals,” in Proc. IEEE Globecom Workshops (GC Wkshps), 2025, pp. 1723–1728, doi: 10.1109/gcwkshps68340.2025.11591241."
+  },
+  {
+   "id": 129,
+   "title": "An Experimental Study on Fine-Grained Bistatic Sensing of UAV Trajectory via Cellular Downlink Signals",
+   "year": 2026,
+   "doi": "10.1109/lwc.2026.3663501",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "C. Ji, J. Liu, Q. Liu, Y. Sun, C. Yu, and R. Wang, “An Experimental Study on Fine-Grained Bistatic Sensing of UAV Trajectory via Cellular Downlink Signals,” IEEE Wireless Commun. Lett., vol. 15, pp. 1807–1811, 2026, doi: 10.1109/lwc.2026.3663501."
+  },
+  {
+   "id": 130,
+   "title": "5G ISAC-Based UAV Detection and 3-D Tracking Using Uplink Sounding Reference Signals on an End-to-End O-RAN Simulation Testbed",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2608.05826",
+   "url": "https://arxiv.org/abs/2608.05826",
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "A. K. Gurung, S. K. Sathananthan, and S. R. Pokhrel, “5G ISAC-Based UAV Detection and 3-D Tracking Using Uplink Sounding Reference Signals on an End-to-End O-RAN Simulation Testbed,” arXiv preprint arXiv:2608.05826, 2026. [Online]. Available: https://arxiv.org/abs/2608.05826"
+  },
+  {
+   "id": 131,
+   "title": "Fuse-then-Detect for Passive UAV Localization Using Multi-UE 5G Uplink Signals",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2607.11955",
+   "url": "https://arxiv.org/abs/2607.11955",
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "W. Huang, N. González-Prelcic, V. Ratnam, M. Bayraktar, and C. J. Zhang, “Fuse-then-Detect for Passive UAV Localization Using Multi-UE 5G Uplink Signals,” arXiv preprint arXiv:2607.11955, 2026. [Online]. Available: https://arxiv.org/abs/2607.11955"
+  },
+  {
+   "id": 132,
+   "title": "Early UAV Detection Using 5G NR LEO Downlinks for Passive ISAC",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2611.20859",
+   "url": "https://arxiv.org/abs/2611.20859",
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "M. Hamad, N. Zorba, T. Khattab, H. Saeedi, and H. Yanikomeroglu, “Early UAV Detection Using 5G NR LEO Downlinks for Passive ISAC,” arXiv preprint arXiv:2611.20859, 2026. [Online]. Available: https://arxiv.org/abs/2611.20859"
+  },
+  {
+   "id": 133,
+   "title": "Matched Filtering Based OFDM-ISAC for Reduced-Complexity Collaborative UAV Detection",
+   "year": 2025,
+   "doi": "10.1109/GLOBECOM59602.2025.11431994",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "Y. Lei, S. Bi, Z. Xiao, X. -H. Lin, and Z. Quan, “Matched Filtering Based OFDM-ISAC for Reduced-Complexity Collaborative UAV Detection,” in Proc. IEEE Global Communications Conference, 2025, pp. 1901–1907, doi: 10.1109/GLOBECOM59602.2025.11431994."
+  },
+  {
+   "id": 134,
+   "title": "Distributed UAV Detection and Classification in Cell-Free ISAC With Real RCS Signatures",
+   "year": 2026,
+   "doi": "10.1109/MeditCom67211.2026.11641072",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "M. Da Silva Borges, R. B. Di Renna, and V. Fernandes, “Distributed UAV Detection and Classification in Cell-Free ISAC With Real RCS Signatures,” in Proc. IEEE International Mediterranean Conference on Communications and Networking (MeditCom), 2026, pp. 1–6, doi: 10.1109/MeditCom67211.2026.11641072."
+  },
+  {
+   "id": 135,
+   "title": "Cell-free ISAC for Drone Detection Considering Coverage and Age of Sensing",
+   "year": 2025,
+   "doi": "10.1109/ieeeconf67917.2025.11443754",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "Z. Behdad, O. A. Topal, and C. Cavdar, “Cell-free ISAC for Drone Detection Considering Coverage and Age of Sensing,” in Proc. 59th Asilomar Conference on Signals, Systems, and Computers, 2025, pp. 1644–1649, doi: 10.1109/ieeeconf67917.2025.11443754."
+  },
+  {
+   "id": 136,
+   "title": "A Two-Stage 5G NR ISAC Framework for Coarse-to-Fine UAV Detection and Tracking",
+   "year": 2026,
+   "doi": "10.1109/DySPAN69846.2026.11571167",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "W. Khawaja, A. M. Alam, and A. C. Gurbuz, “A Two-Stage 5G NR ISAC Framework for Coarse-to-Fine UAV Detection and Tracking,” in Proc. IEEE International Symposium on Spectrum Innovation (DySPAN), 2026, pp. 1–8, doi: 10.1109/DySPAN69846.2026.11571167."
+  },
+  {
+   "id": 137,
+   "title": "Adaptive 5G Resource Allocation for Multistatic ISAC-Based UAV Detection and Tracking",
+   "year": 2026,
+   "doi": "10.1109/DASC70579.2026.11788017",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "C. Dickerson, W. Khawaja, and I. Güvenç, “Adaptive 5G Resource Allocation for Multistatic ISAC-Based UAV Detection and Tracking,” in Proc. AIAA DATC/IEEE 45th Digital Avionics Systems Conference (DASC), 2026, pp. 1–10, doi: 10.1109/DASC70579.2026.11788017."
+  },
+  {
+   "id": 138,
+   "title": "Multi-Sensor Integrated Sensing and Communication for Critical Infrastructure Protection",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2606.29926",
+   "url": "https://arxiv.org/abs/2606.29926",
+   "type": null,
+   "sections": [
+    "III-E"
+   ],
+   "citation": "R. Thomä, G. Sommerkorn, C. Schneider, and T. Dallmann, “Multi-Sensor Integrated Sensing and Communication for Critical Infrastructure Protection,” arXiv preprint arXiv:2606.29926, 2026. [Online]. Available: https://arxiv.org/abs/2606.29926"
+  },
+  {
+   "id": 139,
+   "title": "Vision-Based Anti-UAV Detection and Tracking",
+   "year": 2022,
+   "doi": "10.1109/TITS.2022.3177627",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F",
+    "VI"
+   ],
+   "citation": "J. Zhao, J. Zhang, D. Li, and D. Wang, “Vision-Based Anti-UAV Detection and Tracking,” IEEE Trans. Intell. Transp. Syst., vol. 23, no. 12, pp. 25323–25334, 2022, doi: 10.1109/TITS.2022.3177627."
+  },
+  {
+   "id": 140,
+   "title": "Anti-UAV: A Large-Scale Benchmark for Vision-Based UAV Tracking",
+   "year": 2021,
+   "doi": "10.1109/TMM.2021.3128047",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F",
+    "VI"
+   ],
+   "citation": "N. Jiang et al., “Anti-UAV: A Large-Scale Benchmark for Vision-Based UAV Tracking,” IEEE Trans. Multimedia, vol. 25, pp. 486–500, 2023, doi: 10.1109/TMM.2021.3128047."
+  },
+  {
+   "id": 141,
+   "title": "Anti-UAV410: A Thermal Infrared Benchmark and Customized Scheme for Tracking Drones in the Wild",
+   "year": 2023,
+   "doi": "10.1109/TPAMI.2023.3335338",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F",
+    "VI"
+   ],
+   "citation": "B. Huang, J. Li, J. Chen, G. Wang, J. Zhao, and T. Xu, “Anti-UAV410: A Thermal Infrared Benchmark and Customized Scheme for Tracking Drones in the Wild,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 46, no. 5, pp. 2852–2865, 2024, doi: 10.1109/TPAMI.2023.3335338."
+  },
+  {
+   "id": 142,
+   "title": "SiamSTA: Spatio-Temporal Attention based Siamese Tracker for Tracking UAVs",
+   "year": 2021,
+   "doi": "10.1109/ICCVW54120.2021.00140",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F"
+   ],
+   "citation": "B. Huang et al., “SiamSTA: Spatio-Temporal Attention based Siamese Tracker for Tracking UAVs,” in Proc. IEEE International Conference on Computer Vision, 2021, pp. 1204–1212, doi: 10.1109/ICCVW54120.2021.00140."
+  },
+  {
+   "id": 143,
+   "title": "A Unified Transformer-based Tracker for Anti-UAV Tracking",
+   "year": 2023,
+   "doi": "10.1109/CVPRW59228.2023.00305",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F"
+   ],
+   "citation": "Q. Yu, Y. Ma, J. He, D. Yang, and T. Zhang, “A Unified Transformer-based Tracker for Anti-UAV Tracking,” in Proc. IEEE Computer Society Conference on Computer Vision and Pattern Recognition Workshops, 2023, pp. 3036–3046, doi: 10.1109/CVPRW59228.2023.00305."
+  },
+  {
+   "id": 144,
+   "title": "UAUTrack: Unified any-modality anti-UAV tracking with learnable prompts",
+   "year": 2026,
+   "doi": "10.1016/j.eswa.2026.135215",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F"
+   ],
+   "citation": "Q. Ren, C. Tian, G. Zhuge, D. Zhang, and D. Zhang, “UAUTrack: Unified any-modality anti-UAV tracking with learnable prompts,” Expert Syst. Appl., vol. 337, Art. no. 135215, 2027, doi: 10.1016/j.eswa.2026.135215."
+  },
+  {
+   "id": 145,
+   "title": "Fast and Robust UAV to UAV Detection and Tracking From Video",
+   "year": 2021,
+   "doi": "10.1109/TETC.2021.3104555",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F"
+   ],
+   "citation": "J. Li, D. H. Ye, M. Kolsch, J. P. Wachs, and C. A. Bouman, “Fast and Robust UAV to UAV Detection and Tracking From Video,” IEEE Transactions on Emerging Topics in Computing, vol. 10, no. 3, pp. 1519–1531, 2022, doi: 10.1109/TETC.2021.3104555."
+  },
+  {
+   "id": 146,
+   "title": "UAVSwarm Dataset: An Unmanned Aerial Vehicle Swarm Dataset for Multiple Object Tracking",
+   "year": 2022,
+   "doi": "10.3390/rs14112601",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F",
+    "VI",
+    "VII-D"
+   ],
+   "citation": "C. Wang, Y. Su, J. Wang, T. Wang, and Q. Gao, “UAVSwarm Dataset: An Unmanned Aerial Vehicle Swarm Dataset for Multiple Object Tracking,” Remote Sens., vol. 14, no. 11, Art. no. 2601, 2022, doi: 10.3390/rs14112601."
+  },
+  {
+   "id": 147,
+   "title": "EnBoT-SORT: Hierarchical fusion-association tracking with pseudo-sample generation for dense thermal infrared UAVs",
+   "year": 2025,
+   "doi": "10.1016/j.isprsjprs.2025.12.001",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F",
+    "VII-D"
+   ],
+   "citation": "J. Guo et al., “EnBoT-SORT: Hierarchical fusion-association tracking with pseudo-sample generation for dense thermal infrared UAVs,” ISPRS Journal of Photogrammetry and Remote Sensing, vol. 232, pp. 138–154, 2026, doi: 10.1016/j.isprsjprs.2025.12.001."
+  },
+  {
+   "id": 148,
+   "title": "Progress and Perspectives on UAV Visual Object Tracking",
+   "year": 2025,
+   "doi": "10.1109/JSTARS.2025.3593286",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "III-F"
+   ],
+   "citation": "Q. Wang et al., “Progress and Perspectives on UAV Visual Object Tracking,” IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, vol. 18, pp. 20214–20239, 2025, doi: 10.1109/JSTARS.2025.3593286."
+  },
+  {
+   "id": 149,
+   "title": "Radar-Audio UAV Classification Under Asymmetric Degradation Using Training-Inference Decoupled Gating",
+   "year": 2026,
+   "doi": "10.1109/ACCESS.2026.3724145",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-A",
+    "IV-C",
+    "IV-E",
+    "IX"
+   ],
+   "citation": "C. Zhang, X. Fang, J. Zhang, and B. Peng, “Radar-Audio UAV Classification Under Asymmetric Degradation Using Training-Inference Decoupled Gating,” IEEE Access, vol. 14, pp. 128046–128071, 2026, doi: 10.1109/ACCESS.2026.3724145."
+  },
+  {
+   "id": 150,
+   "title": "CNN-Based UAV Detection and Classification Using Sensor Fusion",
+   "year": 2023,
+   "doi": "10.1109/ACCESS.2023.3293124",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-A"
+   ],
+   "citation": "H. Lee et al., “CNN-Based UAV Detection and Classification Using Sensor Fusion,” IEEE Access, vol. 11, pp. 68791–68808, 2023, doi: 10.1109/ACCESS.2023.3293124."
+  },
+  {
+   "id": 151,
+   "title": "An Embedded IoT Node With Vision–Audio Sensor Fusion for Distributed UAV Detection",
+   "year": 2026,
+   "doi": "10.1109/JSEN.2026.3692704",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-A",
+    "IV-E",
+    "V",
+    "V-A",
+    "V-C",
+    "V-E",
+    "VII-B"
+   ],
+   "citation": "H.-C. Lee, L.-L. Wu, and J.-T. Hsu, “An Embedded IoT Node With Vision–Audio Sensor Fusion for Distributed UAV Detection,” IEEE Sens. J., vol. 26, no. 13, pp. 20340–20350, 2026, doi: 10.1109/JSEN.2026.3692704."
+  },
+  {
+   "id": 152,
+   "title": "Multi-Sensor Fusion for UAV Classification Based on Feature Maps of Image and Radar Data",
+   "year": 2026,
+   "doi": "10.1109/ISNCC70543.2026.11693863",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV"
+   ],
+   "citation": "N. Sakellariou, A. Lalas, K. Votis, and D. Tzovaras, “Multi-Sensor Fusion for UAV Classification Based on Feature Maps of Image and Radar Data,” in Proc. Int. Symp. Netw., Comput. Commun. (ISNCC), 2026, doi: 10.1109/ISNCC70543.2026.11693863."
+  },
+  {
+   "id": 153,
+   "title": "Attentional Fusion Enhanced Radar-Camera Multi-Modal Drone Detection",
+   "year": 2026,
+   "doi": "10.1109/ICSIPC69751.2026.11584104",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-B",
+    "IV-E"
+   ],
+   "citation": "W. Sun, Z. Han, P. Zhang, and C. Ma, “Attentional Fusion Enhanced Radar-Camera Multi-Modal Drone Detection,” in Proc. Int. Conf. Signal Image Process. Commun. (ICSIPC), 2026, pp. 402–407, doi: 10.1109/ICSIPC69751.2026.11584104."
+  },
+  {
+   "id": 154,
+   "title": "A Learnable Spatial Mapping-Based Approach of Multimodal Feature Fusion Detection for Small UAV Targets in Complex Low-Altitude Urban Background",
+   "year": 2026,
+   "doi": "10.1109/JSEN.2026.3735344",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "W. Jiang et al., “A Learnable Spatial Mapping-Based Approach of Multimodal Feature Fusion Detection for Small UAV Targets in Complex Low-Altitude Urban Background,” IEEE Sens. J., vol. 26, no. 21, pp. 33124–33143, 2026, doi: 10.1109/JSEN.2026.3735344."
+  },
+  {
+   "id": 155,
+   "title": "SP-Guided RF–RGB Fusion With Learnable Alignment for Long-Range Small-UAV Detection Under Cross-Modal Sensor Errors",
+   "year": 2026,
+   "doi": "10.1109/JIOT.2026.3745567",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "N. Wu, H. Hu, D. Zhang, F. Xu, and H. Chu, “SP-Guided RF–RGB Fusion With Learnable Alignment for Long-Range Small-UAV Detection Under Cross-Modal Sensor Errors,” IEEE Internet Things J., early access, 2026, doi: 10.1109/JIOT.2026.3745567."
+  },
+  {
+   "id": 156,
+   "title": "Robust Cross-Modal UAV Detection via Bidirectional Collaborative Energy Field under Weak Calibration",
+   "year": 2026,
+   "doi": "10.4271/2026-99-2992",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "C. Peng, P. Shao, Q. Ding, X. Chen, A. Han, and Y. Xu, “Robust Cross-Modal UAV Detection via Bidirectional Collaborative Energy Field under Weak Calibration,” SAE Tech. Paper 2026-99-2992, 2026, doi: 10.4271/2026-99-2992."
+  },
+  {
+   "id": 157,
+   "title": "UEDF: Uncertainty-Guided Energy-Based Dynamic Fusion for Robust Multimodal UAV Classification",
+   "year": 2026,
+   "doi": "10.1109/TCCN.2026.3736690",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-C",
+    "IV-E"
+   ],
+   "citation": "R. Wang, S. Lou, Z. Cai, T. Tang, Y. Lin, and G. Gui, “UEDF: Uncertainty-Guided Energy-Based Dynamic Fusion for Robust Multimodal UAV Classification,” IEEE Trans. Cogn. Commun. Netw., vol. 12, pp. 12375–12386, 2026, doi: 10.1109/TCCN.2026.3736690."
+  },
+  {
+   "id": 158,
+   "title": "Sequential Radar–Acoustic Drone Detection Using A Lightweight Deep Learning Framework for Edge-Based Sensor Networks",
+   "year": 2026,
+   "doi": "10.1007/s11220-026-00852-1",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "IV-D",
+    "IV-E",
+    "V-C",
+    "VII-C"
+   ],
+   "citation": "F. Mohd Amin Sharifuldin, N. E. Abdul Rashid, M. A. Md Ali, M. M. Awang Kechik, and K. K. Mohd Shariff, “Sequential Radar–Acoustic Drone Detection Using A Lightweight Deep Learning Framework for Edge-Based Sensor Networks,” Sens. Imaging, vol. 27, no. 1, Art. no. 162, 2026, doi: 10.1007/s11220-026-00852-1."
+  },
+  {
+   "id": 159,
+   "title": "Edge AI-Enabled Radar and Camera Integration for Real-Time Drone Detection and Classification",
+   "year": 2025,
+   "doi": "10.1109/DASC66011.2025.11257244",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV",
+    "V",
+    "V-A",
+    "V-C",
+    "V-E",
+    "VII-B"
+   ],
+   "citation": "V. Mehta, H. Azad, F. Dadboud, M. Bolic, and I. Mantegh, “Edge AI-Enabled Radar and Camera Integration for Real-Time Drone Detection and Classification,” in Proc. AIAA/IEEE 44th Digit. Avionics Syst. Conf. (DASC), 2025, doi: 10.1109/DASC66011.2025.11257244."
+  },
+  {
+   "id": 160,
+   "title": "Combination of radar and audio sensors for identification of rotor-type Unmanned Aerial Vehicles (UAVs)",
+   "year": 2015,
+   "doi": "10.1109/ICSENS.2015.7370533",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "S. Park et al., “Combination of radar and audio sensors for identification of rotor-type Unmanned Aerial Vehicles (UAVs),” in Proc. 2015 IEEE SENSORS, 2015, doi: 10.1109/ICSENS.2015.7370533."
+  },
+  {
+   "id": 161,
+   "title": "Drone net architecture for UAS traffic management multi-modal sensor networking experiments",
+   "year": 2018,
+   "doi": "10.1109/AERO.2018.8396716",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "S. Siewert, M. Andalibi, S. Bruder, I. Gentilini, and J. Buchholz, “Drone net architecture for UAS traffic management multi-modal sensor networking experiments,” in Proc. IEEE Aerospace Conference Proceedings, 2018, pp. 1–18, doi: 10.1109/AERO.2018.8396716."
+  },
+  {
+   "id": 162,
+   "title": "Acoustic-based UAV detection using late fusion of deep neural networks",
+   "year": 2021,
+   "doi": "10.3390/drones5030054",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "P. Casabianca and Y. Zhang, “Acoustic-based UAV detection using late fusion of deep neural networks,” Drones, vol. 5, no. 3, Art. no. 54, 2021, doi: 10.3390/drones5030054."
+  },
+  {
+   "id": 163,
+   "title": "A Reconfigurable Fuzzy-Logic Audio-Visual Fusion Implementation for Area Threat Identification",
+   "year": 2026,
+   "doi": "10.1109/ACCESS.2026.3670877",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "T. Srivastava, S. D. Bhuvana, P. Shenoy, and R. Ratnakumar, “A Reconfigurable Fuzzy-Logic Audio-Visual Fusion Implementation for Area Threat Identification,” IEEE Access, vol. 14, pp. 38144–38161, 2026, doi: 10.1109/ACCESS.2026.3670877."
+  },
+  {
+   "id": 164,
+   "title": "Intelligent Multimodal Multi-Sensor Fusion-Based UAV Identification, Localization, and Countermeasures for Safeguarding Low-Altitude Economy",
+   "year": 2025,
+   "doi": "10.23919/cje.2025.00.478",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "Y. Tao et al., “Intelligent Multimodal Multi-Sensor Fusion-Based UAV Identification, Localization, and Countermeasures for Safeguarding Low-Altitude Economy,” Chin. J. Electron., vol. 35, no. 6, pp. 2449–2461, 2026, doi: 10.23919/cje.2025.00.478."
+  },
+  {
+   "id": 165,
+   "title": "RF-IRSynNet: Cross-Modal Radio Frequency-Infrared Fusion for Robust UAV Recognition",
+   "year": 2026,
+   "doi": "10.23919/JSEE.2026.000066",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A"
+   ],
+   "citation": "Y. Duan, J. Zhang, L. Xue, and Y. Xu, “RF-IRSynNet: Cross-Modal Radio Frequency-Infrared Fusion for Robust UAV Recognition,” Journal of Systems Engineering and Electronics, vol. 37, no. 3, pp. 767–778, 2026, doi: 10.23919/JSEE.2026.000066."
+  },
+  {
+   "id": 166,
+   "title": "Confidence-Aware Evidential Fusion for Multi-modal Drone Detection",
+   "year": 2027,
+   "doi": "10.1007/978-3-032-41960-6_5",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-A",
+    "IV-C"
+   ],
+   "citation": "X. Xiao, C. Ma, and L. Jiao, “Confidence-Aware Evidential Fusion for Multi-modal Drone Detection,” in Lecture Notes in Computer Science, vol. 17186. Cham, Switzerland: Springer, 2027, pp. 39–47, doi: 10.1007/978-3-032-41960-6_5."
+  },
+  {
+   "id": 167,
+   "title": "Unified radar-prior-guided multimodal learning for ground-based small UAV detection",
+   "year": 2026,
+   "doi": "10.1007/s44443-026-01397-9",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "J. Mi, Y. Zhao, H. Zhang, Z. Zhang, X. Qiu, and X. Feng, “Unified radar-prior-guided multimodal learning for ground-based small UAV detection,” J. King Saud Univ. Comput. Inf. Sci., vol. 38, no. 9, Art. no. 957, 2026, doi: 10.1007/s44443-026-01397-9."
+  },
+  {
+   "id": 168,
+   "title": "DCAM-DETR: Dual Cross-Attention Mamba Detection Transformer for RGB–Infrared Anti-UAV Detection",
+   "year": 2026,
+   "doi": "10.3390/info17010103",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E"
+   ],
+   "citation": "Z. Qin and Y. Li, “DCAM-DETR: Dual Cross-Attention Mamba Detection Transformer for RGB–Infrared Anti-UAV Detection,” Information, vol. 17, no. 1, Art. no. 103, 2026, doi: 10.3390/info17010103."
+  },
+  {
+   "id": 169,
+   "title": "RF-Vision Fusion Non-Cooperative UAV Detection and Identification for Low-Altitude Security",
+   "year": 2026,
+   "doi": "10.1109/ICC59461.2026.11588137",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "Y. Wan, H. Liang, G. Wu, F. Zhou, B. Crispo, and Q. Wu, “RF-Vision Fusion Non-Cooperative UAV Detection and Identification for Low-Altitude Security,” in Proc. IEEE Int. Conf. Commun. (ICC), 2026, doi: 10.1109/ICC59461.2026.11588137."
+  },
+  {
+   "id": 170,
+   "title": "Registration-free visible-thermal fusion for UAV detection",
+   "year": 2026,
+   "doi": "10.1016/j.inffus.2026.104787",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "S. Huang et al., “Registration-free visible-thermal fusion for UAV detection,” Inf. Fusion, vol. 139, Art. no. 104787, 2027, doi: 10.1016/j.inffus.2026.104787."
+  },
+  {
+   "id": 171,
+   "title": "UAV Target Detection Based on Radar and Infrared Asynchronous Fusion",
+   "year": 2026,
+   "doi": "10.1109/CAIT70489.2026.11553893",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "Y. Cao, Y. Yi, T. Xie, B. Qi, and S. Fu, “UAV Target Detection Based on Radar and Infrared Asynchronous Fusion,” in Proc. China Aerospace Information Technology Conference (CAIT), 2026, pp. 1–4, doi: 10.1109/CAIT70489.2026.11553893."
+  },
+  {
+   "id": 172,
+   "title": "Alignment-Aware and Reliability-Gated Multimodal Fusion for Unmanned Aerial Vehicle Detection Across Heterogeneous Thermal-Visual Sensors",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2603.08208",
+   "url": "https://arxiv.org/abs/2603.08208",
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "I. Jahan et al., “Alignment-Aware and Reliability-Gated Multimodal Fusion for Unmanned Aerial Vehicle Detection Across Heterogeneous Thermal-Visual Sensors,” arXiv preprint arXiv:2603.08208, 2026. [Online]. Available: https://arxiv.org/abs/2603.08208"
+  },
+  {
+   "id": 173,
+   "title": "LER-YOLO: Reliability-Aware Expert Routing for Misaligned RGB-Infrared UAV Detection",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2605.20667",
+   "url": "https://arxiv.org/abs/2605.20667",
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E",
+    "VII-A"
+   ],
+   "citation": "L. Hou et al., “LER-YOLO: Reliability-Aware Expert Routing for Misaligned RGB-Infrared UAV Detection,” arXiv preprint arXiv:2605.20667, 2026. [Online]. Available: https://arxiv.org/abs/2605.20667"
+  },
+  {
+   "id": 174,
+   "title": "Early Versus Late RGB–Infrared Fusion for Counter-UAV Detection: A Comparative Study",
+   "year": 2026,
+   "doi": "10.1109/ACCESS.2026.3735919",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E"
+   ],
+   "citation": "A. de Zan, D. Tavaris, G. L. Foresti, and I. Scagnetto, “Early Versus Late RGB–Infrared Fusion for Counter-UAV Detection: A Comparative Study,” IEEE Access, vol. 14, pp. 149702–149712, 2026, doi: 10.1109/ACCESS.2026.3735919."
+  },
+  {
+   "id": 175,
+   "title": "CMF-DETR: Cross-modality mutual fusion transformer for small UAV detection in complex aerial scenes",
+   "year": 2026,
+   "doi": "10.1016/j.infrared.2026.106969",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "S. Duan et al., “CMF-DETR: Cross-modality mutual fusion transformer for small UAV detection in complex aerial scenes,” Infrared Phys. Technol., vol. 160, Art. no. 106969, 2027, doi: 10.1016/j.infrared.2026.106969."
+  },
+  {
+   "id": 176,
+   "title": "LiteFusion-DETR: Lightweight Dual-Branch DETR for Efficient Multi-modal UAV Detection",
+   "year": 2027,
+   "doi": "10.1007/978-3-032-31663-9_27",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B",
+    "IV-E",
+    "V-B",
+    "VII-B"
+   ],
+   "citation": "J. Ren et al., “LiteFusion-DETR: Lightweight Dual-Branch DETR for Efficient Multi-modal UAV Detection,” in Lecture Notes in Computer Science, vol. 16815. Cham, Switzerland: Springer, 2027, pp. 402–417, doi: 10.1007/978-3-032-31663-9_27."
+  },
+  {
+   "id": 177,
+   "title": "A Cross-Modal Registration Method for Visible and Infrared Images of Small UAV Targets",
+   "year": 2024,
+   "doi": "10.1109/IGARSS53475.2024.10642863",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "W. Jiang, Y. Wang, Y. Li, Y. Lin, and W. Shen, “A Cross-Modal Registration Method for Visible and Infrared Images of Small UAV Targets,” in Proc. International Geoscience and Remote Sensing Symposium (IGARSS), 2024, pp. 7812–7816, doi: 10.1109/IGARSS53475.2024.10642863."
+  },
+  {
+   "id": 178,
+   "title": "From Static Dense to Dynamic Sparse: Vision-Radar Fusion-Based UAV Detection",
+   "year": 2025,
+   "doi": "10.1109/TIFS.2025.3560551",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "Y. Wan, J. Ji, F. Zhou, Q. Wu, and T. Q. S. Quek, “From Static Dense to Dynamic Sparse: Vision-Radar Fusion-Based UAV Detection,” IEEE Transactions on Information Forensics and Security, vol. 20, pp. 4454–4468, 2025, doi: 10.1109/TIFS.2025.3560551."
+  },
+  {
+   "id": 179,
+   "title": "A Deep Learning Approach for Drone Detection and Classification Using Radar and Camera Sensor Fusion",
+   "year": 2023,
+   "doi": "10.1109/SAS58821.2023.10254123",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "V. Mehta, F. Dadboud, M. Bolic, and I. Mantegh, “A Deep Learning Approach for Drone Detection and Classification Using Radar and Camera Sensor Fusion,” in Proc. 2023 IEEE Sensors Applications Symposium, SAS 2023, 2023, doi: 10.1109/SAS58821.2023.10254123."
+  },
+  {
+   "id": 180,
+   "title": "A Vehicle-Mounted Radar-Vision System for Precisely Positioning Clustering UAVs",
+   "year": 2024,
+   "doi": "10.1109/JSAC.2024.3414610",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "G. Wu, F. Zhou, K. Kit Wong, and X.-Y. Li, “A Vehicle-Mounted Radar-Vision System for Precisely Positioning Clustering UAVs,” IEEE Journal on Selected Areas in Communications, vol. 42, no. 10, pp. 2688–2703, 2024, doi: 10.1109/JSAC.2024.3414610."
+  },
+  {
+   "id": 181,
+   "title": "SRCF-UAV: Sparse Radar-Camera Fusion for 3D UAV Detection",
+   "year": 2026,
+   "doi": "10.1109/ICRA57385.2026.11696672",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "Y. Zhao, Z. Gong, Y. Yang, and Y. Cui, “SRCF-UAV: Sparse Radar-Camera Fusion for 3D UAV Detection,” in Proc. IEEE International Conference on Robotics and Automation (ICRA), 2026, pp. 6510–6517, doi: 10.1109/ICRA57385.2026.11696672."
+  },
+  {
+   "id": 182,
+   "title": "From Sound to Sight: Audio-Visual Fusion and Deep Learning for Drone Detection",
+   "year": 2024,
+   "doi": "10.1145/3643833.3656133",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "I. Alla, H. B. Olou, V. Loscri, and M. Levorato, “From Sound to Sight: Audio-Visual Fusion and Deep Learning for Drone Detection,” in Proc. WiSec 2024 - Proceedings of the 17th ACM Conference on Security and Privacy in Wireless and Mobile Networks, 2024, pp. 123–133, doi: 10.1145/3643833.3656133."
+  },
+  {
+   "id": 183,
+   "title": "Drones Detection Using a Fusion of RF and Acoustic Features and Deep Neural Networks",
+   "year": 2024,
+   "doi": "10.3390/s24082427",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "A. Frid, Y. Ben-Shimol, E. Manor, and S. Greenberg, “Drones Detection Using a Fusion of RF and Acoustic Features and Deep Neural Networks,” Sensors, vol. 24, no. 8, Art. no. 2427, 2024, doi: 10.3390/s24082427."
+  },
+  {
+   "id": 184,
+   "title": "Attentional Event-RGB Sensor Fusion for Fast Drone Detection",
+   "year": 2026,
+   "doi": "10.1109/SII64115.2026.11404684",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "A. Zundel, C. Demonceaux, N. Hueber, G. Strub, and S. Changey, “Attentional Event-RGB Sensor Fusion for Fast Drone Detection,” in Proc. 2026 IEEE/SICE International Symposium on System Integration, SII 2026, 2026, pp. 964–969, doi: 10.1109/SII64115.2026.11404684."
+  },
+  {
+   "id": 185,
+   "title": "Infrared-Event UAV Target Detection via Multi-Level Frequency-Domain Feature Fusion",
+   "year": 2026,
+   "doi": "10.1109/TGRS.2026.3756685",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "X. Mou, Z. Zeng, C. Fan, and X. Li, “Infrared-Event UAV Target Detection via Multi-Level Frequency-Domain Feature Fusion,” IEEE Trans. Geosci. Remote Sens., early access, 2026, doi: 10.1109/TGRS.2026.3756685."
+  },
+  {
+   "id": 186,
+   "title": "Fusion of RADAR and Acoustic Arrays for Drone Detection in Restricted Air-Space",
+   "year": 2024,
+   "doi": "10.1109/APSCON60364.2024.10465875",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "G. Blankers, R. Kerstens, W. Jansen, and W. Daems, “Fusion of RADAR and Acoustic Arrays for Drone Detection in Restricted Air-Space,” in Proc. IEEE Applied Sensing Conference (APSCON), 2024, pp. 1–4, doi: 10.1109/APSCON60364.2024.10465875."
+  },
+  {
+   "id": 187,
+   "title": "WAVE-DETR Multi-Modal Visible and Acoustic Real-Life Drone Detector",
+   "year": 2025,
+   "doi": null,
+   "arxiv": "2509.09859",
+   "url": "https://arxiv.org/abs/2509.09859",
+   "type": null,
+   "sections": [
+    "IV-B"
+   ],
+   "citation": "R. Stefanescu, E. Oh, R. Vazquez, C. Mesterharm, C. Serban, and R. Chadha, “WAVE-DETR Multi-Modal Visible and Acoustic Real-Life Drone Detector,” arXiv preprint arXiv:2509.09859, 2025. [Online]. Available: https://arxiv.org/abs/2509.09859"
+  },
+  {
+   "id": 188,
+   "title": "A Gated Multi-Modal Fusion Framework via Mixture of Experts for Environment-Aware UAV Detection",
+   "year": 2026,
+   "doi": "10.1109/ISOIRS70157.2026.11545292",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-C",
+    "IV-E"
+   ],
+   "citation": "Y. Wang, J. Zou, R. An, and L. Jia, “A Gated Multi-Modal Fusion Framework via Mixture of Experts for Environment-Aware UAV Detection,” in Proc. 6th Int. Symp. Intell. Robot. Syst. (ISoIRS), 2026, doi: 10.1109/ISOIRS70157.2026.11545292."
+  },
+  {
+   "id": 189,
+   "title": "Lightweight multimodal fusion for UAV classification with explicit missing-modality modeling",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-C",
+    "IV-E",
+    "IX"
+   ],
+   "citation": "Y. Feng et al., “Lightweight multimodal fusion for UAV classification with explicit missing-modality modeling,” Sci. Rep., 2026. [TODO: complete authors, volume and DOI.]"
+  },
+  {
+   "id": 190,
+   "title": "A Multimodal Transformer Approach for UAV Detection and Aerial Object Recognition Using Radar, Audio, and Video Data",
+   "year": 2026,
+   "doi": "10.1145/3807778",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-C",
+    "IV-E"
+   ],
+   "citation": "M. Larrat and C. Sales, “A Multimodal Transformer Approach for UAV Detection and Aerial Object Recognition Using Radar, Audio, and Video Data,” ACM Trans. Cyber-Phys. Syst., vol. 10, no. 3, Art. no. 39, 2026, doi: 10.1145/3807778."
+  },
+  {
+   "id": 191,
+   "title": "Evidential deep learning for multi-modal anti-UAV detection",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-C"
+   ],
+   "citation": "D. Golovchits, S. S. Mohammadi Ziabari, and A. M. M. Alsahag, “Evidential deep learning for multi-modal anti-UAV detection,” arXiv preprint, 2026. [TODO: add arXiv ID.]"
+  },
+  {
+   "id": 192,
+   "title": "How Much Does Infrared Help? Quantifying Sensor Contributions and the Limits of Cross-Modal Distillation for Anti-UAV Semantic Segmentation",
+   "year": 2026,
+   "doi": "10.1109/JSEN.2026.3743129",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-C",
+    "V-B",
+    "IX"
+   ],
+   "citation": "Y. J. Kim and S.-C. Kim, “How Much Does Infrared Help? Quantifying Sensor Contributions and the Limits of Cross-Modal Distillation for Anti-UAV Semantic Segmentation,” IEEE Sens. J., early access, 2026, doi: 10.1109/JSEN.2026.3743129."
+  },
+  {
+   "id": 193,
+   "title": "Drone Detection and Tracking System Based on Fused Acoustical and Optical Approaches",
+   "year": 2023,
+   "doi": "10.1002/aisy.202300251",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D",
+    "IV-E",
+    "VII-C"
+   ],
+   "citation": "S. Ding, X. Guo, T. Peng, X. Huang, and X. Hong, “Drone Detection and Tracking System Based on Fused Acoustical and Optical Approaches,” Adv. Intell. Syst., vol. 5, no. 10, Art. no. 2300251, 2023, doi: 10.1002/aisy.202300251."
+  },
+  {
+   "id": 194,
+   "title": "Uncertainty-Aware Sensor Cueing and Correlation-Robust Fusion for Multi-Target Drone Detection",
+   "year": 2026,
+   "doi": "10.1109/DASC70579.2026.11787960",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D",
+    "IV-E"
+   ],
+   "citation": "V. Mehta, S. Sajjadi, I. Mantegh, and M. Bolic, “Uncertainty-Aware Sensor Cueing and Correlation-Robust Fusion for Multi-Target Drone Detection,” in Proc. AIAA DATC/IEEE 45th Digital Avionics Systems Conference (DASC), 2026, pp. 1–8, doi: 10.1109/DASC70579.2026.11787960."
+  },
+  {
+   "id": 195,
+   "title": "PRI-Net: A Lightweight Multimodal Framework for 3D UAV Localization",
+   "year": 2026,
+   "doi": "10.1109/PIMRC69400.2026.11711816",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D",
+    "V-B",
+    "V-C",
+    "VII-B"
+   ],
+   "citation": "Z. Chen, J. Lu, Z. Ye, Y. He, and G. Yu, “PRI-Net: A Lightweight Multimodal Framework for 3D UAV Localization,” in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communications, PIMRC, 2026, doi: 10.1109/PIMRC69400.2026.11711816."
+  },
+  {
+   "id": 196,
+   "title": "Edge-Assisted Multimodal UAV Localization with Resource-Efficient Compression and Robust Fusion",
+   "year": 2026,
+   "doi": "10.1109/TMC.2026.3742778",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D"
+   ],
+   "citation": "Z. Ye, Y. He, G. Yu, and P. Loskot, “Edge-Assisted Multimodal UAV Localization with Resource-Efficient Compression and Robust Fusion,” IEEE Transactions on Mobile Computing, early access, 2026, doi: 10.1109/TMC.2026.3742778."
+  },
+  {
+   "id": 197,
+   "title": "Audio Array-Based 3D UAV Trajectory Estimation with LiDAR Pseudo-Labeling",
+   "year": 2025,
+   "doi": "10.1109/ICASSP49660.2025.10887734",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D"
+   ],
+   "citation": "A. H.-X. Lei, T. Deng, H. Wang, J. Yang, and S. Yuan, “Audio Array-Based 3D UAV Trajectory Estimation with LiDAR Pseudo-Labeling,” in Proc. ICASSP, IEEE International Conference on Acoustics, Speech and Signal Processing, 2025, doi: 10.1109/ICASSP49660.2025.10887734."
+  },
+  {
+   "id": 198,
+   "title": "AI-Driven Distributed Multi-Sensor Fusion for Real-Time Drone Detection in Urban Airspace",
+   "year": 2026,
+   "doi": "10.1109/CoDIT70676.2026.11631121",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D"
+   ],
+   "citation": "N. Ruseno, E. Puertas, and A. A. A. Bechina, “AI-Driven Distributed Multi-Sensor Fusion for Real-Time Drone Detection in Urban Airspace,” in Proc. 12th 2026 International Conference on Control, Decision and Information Technologies, CoDIT 2026, 2026, pp. 3130–3135, doi: 10.1109/CoDIT70676.2026.11631121."
+  },
+  {
+   "id": 199,
+   "title": "From ROC to SOC: A Predictive Sensor Fusion Framework for Counter Uncrewed Aerial Vehicles",
+   "year": 2026,
+   "doi": "10.1109/TAES.2026.3666835",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-D"
+   ],
+   "citation": "K. C. Chang, A. K. Raz, M. R. Hieb, and R. Ganesan, “From ROC to SOC: A Predictive Sensor Fusion Framework for Counter Uncrewed Aerial Vehicles,” IEEE Trans. Aerosp. Electron. Syst., early access, 2026, doi: 10.1109/TAES.2026.3666835."
+  },
+  {
+   "id": 200,
+   "title": "Stochastic Latency Decomposition and Constrained Runtime Feasibility Analysis for Edge-Based UAV Surveillance Under Network-Denied Environments",
+   "year": 2026,
+   "doi": "10.3390/math14111905",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-E",
+    "V",
+    "V-C",
+    "V-E"
+   ],
+   "citation": "Y. H. Park, J. Kang, and K.-B. Lee, “Stochastic Latency Decomposition and Constrained Runtime Feasibility Analysis for Edge-Based UAV Surveillance Under Network-Denied Environments,” Mathematics, vol. 14, no. 11, Art. no. 1905, 2026, doi: 10.3390/math14111905."
+  },
+  {
+   "id": 201,
+   "title": "Development of a Solar-Powered Edge Processing Perimeter Alert System with AI and LoRa/LoRaWAN Integration for Drone Detection and Enhanced Security",
+   "year": 2025,
+   "doi": "10.3390/drones9010043",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-E",
+    "V-A",
+    "V-C"
+   ],
+   "citation": "M. Mejia-Herrera, J. Botero-Valencia, J. Ortega, and R. Hernández-García, “Development of a Solar-Powered Edge Processing Perimeter Alert System with AI and LoRa/LoRaWAN Integration for Drone Detection and Enhanced Security,” Drones, vol. 9, no. 1, Art. no. 43, 2025, doi: 10.3390/drones9010043."
+  },
+  {
+   "id": 202,
+   "title": "Autonomous real-time drone-to-drone visual detection by onboard hardware platform",
+   "year": 2026,
+   "doi": "10.1177/10692509261452776",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-E",
+    "V",
+    "V-C",
+    "V-E"
+   ],
+   "citation": "A. De Zan, D. Tavaris, G. L. Foresti, I. Scagnetto, N. Martinel, and A. Toma, “Autonomous real-time drone-to-drone visual detection by onboard hardware platform,” Integr. Comput.-Aided Eng., vol. 33, no. 3, pp. 368–381, 2026, doi: 10.1177/10692509261452776."
+  },
+  {
+   "id": 203,
+   "title": "UAVTrack-110k: A Benchmark and Alignment-Tolerant Framework for Misaligned RGB-T Anti-UAV Tracking",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2612.20001",
+   "url": "https://arxiv.org/abs/2612.20001",
+   "type": null,
+   "sections": [
+    "IV-E",
+    "VI",
+    "VII-A"
+   ],
+   "citation": "M. Hu et al., “UAVTrack-110k: A Benchmark and Alignment-Tolerant Framework for Misaligned RGB-T Anti-UAV Tracking,” arXiv preprint arXiv:2612.20001, 2026. [Online]. Available: https://arxiv.org/abs/2612.20001"
+  },
+  {
+   "id": 204,
+   "title": "AVID: A Weakly Aligned RGB-Infrared Dataset and Perturbation Benchmark for Tiny Aerial Targets",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2610.40949",
+   "url": "https://arxiv.org/abs/2610.40949",
+   "type": null,
+   "sections": [
+    "IV-E",
+    "VI",
+    "VII-A"
+   ],
+   "citation": "D. Raghavan, V. Rao, and S. S. S, “AVID: A Weakly Aligned RGB-Infrared Dataset and Perturbation Benchmark for Tiny Aerial Targets,” arXiv preprint arXiv:2610.40949, 2026. [Online]. Available: https://arxiv.org/abs/2610.40949"
+  },
+  {
+   "id": 205,
+   "title": "TMRGBT-D2D: A Temporal Misaligned RGB-Thermal Dataset for Drone-to-Drone Target Detection",
+   "year": 2025,
+   "doi": "10.3390/drones9100694",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "IV-E",
+    "VI"
+   ],
+   "citation": "H. Hao et al., “TMRGBT-D2D: A Temporal Misaligned RGB-Thermal Dataset for Drone-to-Drone Target Detection,” Drones, vol. 9, no. 10, Art. no. 694, 2025, doi: 10.3390/drones9100694."
+  },
+  {
+   "id": 206,
+   "title": "A Low-Cost, Lightweight, All-Weather Dual-Spectrum Unmanned Aerial Vehicle (UAV) Detection and Active Early Warning System",
+   "year": 2026,
+   "doi": "10.1109/PRMVAI70103.2026.11605501",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-B",
+    "V-E"
+   ],
+   "citation": "Y. Bing, J. Xu, and Y. Wang, “A Low-Cost, Lightweight, All-Weather Dual-Spectrum Unmanned Aerial Vehicle (UAV) Detection and Active Early Warning System,” in Proc. IEEE Int. Conf. Pattern Recognit., Mach. Vis. Artif. Intell. (PRMVAI), 2026, doi: 10.1109/PRMVAI70103.2026.11605501."
+  },
+  {
+   "id": 207,
+   "title": "An Edge-Deployable Lightweight UAV Detection and Net-Capture System Based on NCDet-YOLO",
+   "year": 2026,
+   "doi": "10.3390/drones10080626",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-A",
+    "V-B",
+    "V-E"
+   ],
+   "citation": "J. Ye et al., “An Edge-Deployable Lightweight UAV Detection and Net-Capture System Based on NCDet-YOLO,” Drones, vol. 10, no. 8, Art. no. 626, 2026, doi: 10.3390/drones10080626."
+  },
+  {
+   "id": 208,
+   "title": "FSA-Net: A Frequency-Enhanced Spatial Attention Network for Long-range UAV Detection",
+   "year": 2026,
+   "doi": "10.1109/CAIT70489.2026.11553843",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-E"
+   ],
+   "citation": "Y. Liu, J. Feng, P. Sang, X. Cao, J. Bi, and C. Sheng, “FSA-Net: A Frequency-Enhanced Spatial Attention Network for Long-range UAV Detection,” in Proc. China Aerosp. Inf. Technol. Conf. (CAIT), 2026, doi: 10.1109/CAIT70489.2026.11553843."
+  },
+  {
+   "id": 209,
+   "title": "Drone Detection and Tracking: An Edge-Deployable Efficient Algorithm Based on Vision Sensor",
+   "year": 2025,
+   "doi": "10.1109/JSEN.2025.3588414",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-B",
+    "V-E"
+   ],
+   "citation": "B. Wang, J. Li, M. Zhou, and Q. Lu, “Drone Detection and Tracking: An Edge-Deployable Efficient Algorithm Based on Vision Sensor,” IEEE Sens. J., vol. 25, no. 17, pp. 34126–34140, 2025, doi: 10.1109/JSEN.2025.3588414."
+  },
+  {
+   "id": 210,
+   "title": "A Ground-Based Visual System for UAV Detection and Altitude Measurement Deployment and Evaluation of Ghost-YOLOv11n on Edge Devices",
+   "year": 2026,
+   "doi": "10.3390/s26010205",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-E"
+   ],
+   "citation": "H. Wang et al., “A Ground-Based Visual System for UAV Detection and Altitude Measurement Deployment and Evaluation of Ghost-YOLOv11n on Edge Devices,” Sensors, vol. 26, no. 1, Art. no. 205, 2026, doi: 10.3390/s26010205."
+  },
+  {
+   "id": 211,
+   "title": "FPGA-Based Drone Detection and Classification System Using YOLO",
+   "year": 2026,
+   "doi": "10.1109/RAEEUCCI67649.2026.11504506",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-A",
+    "V-E"
+   ],
+   "citation": "M. S. Vardhan and R. Patel, “FPGA-Based Drone Detection and Classification System Using YOLO,” in Proc. Int. Conf. Recent Adv. Elect., Electron., Ubiquitous Commun., Comput. Intell. (RAEEUCCI), 2026, doi: 10.1109/RAEEUCCI67649.2026.11504506."
+  },
+  {
+   "id": 212,
+   "title": "A 96pJ/Frame/Pixel and 61pJ/Event Anti-UAV System with Hybrid Object Tracking Modes",
+   "year": 2025,
+   "doi": "10.1109/A-SSCC67472.2025.11349578",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V",
+    "V-A",
+    "V-E",
+    "VII-C"
+   ],
+   "citation": "Y. Lu et al., “A 96pJ/Frame/Pixel and 61pJ/Event Anti-UAV System with Hybrid Object Tracking Modes,” in Proc. IEEE Asian Solid-State Circuits Conference (A-SSCC), 2025, pp. 31–33, doi: 10.1109/A-SSCC67472.2025.11349578."
+  },
+  {
+   "id": 213,
+   "title": "UAV detection with YOLO on a standalone Raspberry Pi 5 system",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "Y. Kryvenchuk, R. Stupnytskyi, A. Shevchuk et al., “UAV detection with YOLO on a standalone Raspberry Pi 5 system,” in CEUR Workshop Proc., vol. 3970, 2025."
+  },
+  {
+   "id": 214,
+   "title": "Edge-Deployable Drone Detection: A Systematic Benchmark of Modern YOLO Variants",
+   "year": 2026,
+   "doi": "10.1109/SmartNets69662.2026.11604654",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "Y. Wang et al., “Edge-Deployable Drone Detection: A Systematic Benchmark of Modern YOLO Variants,” in Proc. Int. Conf. Smart Appl., Commun. Netw. (SmartNets), 2026, doi: 10.1109/SmartNets69662.2026.11604654."
+  },
+  {
+   "id": 215,
+   "title": "Edge Computing-Driven Real-Time Drone Detection Using YOLOv9 and NVIDIA Jetson Nano",
+   "year": 2024,
+   "doi": "10.3390/drones8110680",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "R. Hakani and A. Rawat, “Edge Computing-Driven Real-Time Drone Detection Using YOLOv9 and NVIDIA Jetson Nano,” Drones, vol. 8, no. 11, Art. no. 680, 2024, doi: 10.3390/drones8110680."
+  },
+  {
+   "id": 216,
+   "title": "Towards field-deployable, man-portable, infrared target detection of drones and vehicles using transformer-based computer vision models and embedded GPUs",
+   "year": 2026,
+   "doi": "10.1109/AIRC69745.2026.11631352",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "R. Joshi, V. Tambe, C. L. Lundberg, and S. Chelian, “Towards field-deployable, man-portable, infrared target detection of drones and vehicles using transformer-based computer vision models and embedded GPUs,” in Proc. 2026 7th International Conference on Artificial Intelligence, Robotics, and Control, AIRC 2026, 2026, pp. 58–64, doi: 10.1109/AIRC69745.2026.11631352."
+  },
+  {
+   "id": 217,
+   "title": "On-Device Acoustic Detection of DJI Drones on Android Smartphones with an Audible-Onset Timing Reference",
+   "year": 2026,
+   "doi": "10.3390/drones10110847",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "O. Leibovitch, E. Dahan, O. Joseph, I. Aviv, and O. Amosy, “On-Device Acoustic Detection of DJI Drones on Android Smartphones with an Audible-Onset Timing Reference,” Drones, vol. 10, no. 11, Art. no. 847, 2026, doi: 10.3390/drones10110847."
+  },
+  {
+   "id": 218,
+   "title": "Assessing Noise Effects on UAV Classification Accuracy With Deep Learning and FPGA Real-Time Processing: A Study Utilizing Radar Digital Twins",
+   "year": 2025,
+   "doi": "10.1109/JSEN.2025.3566651",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "T. S. Ahmed, A. N. Sayed, A. Youssef, G. Shaker, and M. Elbahnasawy, “Assessing Noise Effects on UAV Classification Accuracy With Deep Learning and FPGA Real-Time Processing: A Study Utilizing Radar Digital Twins,” IEEE Sens. J., vol. 25, no. 12, pp. 22850–22862, 2025, doi: 10.1109/JSEN.2025.3566651."
+  },
+  {
+   "id": 219,
+   "title": "Design and development of an SDR-based system for real-time detection and characterization of drone RF signatures",
+   "year": 2026,
+   "doi": "10.1038/s41598-026-48925-1",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "M. Saber et al., “Design and development of an SDR-based system for real-time detection and characterization of drone RF signatures,” Scientific Reports, vol. 16, no. 1, Art. no. 18311, 2026, doi: 10.1038/s41598-026-48925-1."
+  },
+  {
+   "id": 220,
+   "title": "Radio Frequency Fingerprinting and Ascend Deployment Based on Multi-Domain Characteristics of UAV Signals",
+   "year": 2026,
+   "doi": "10.3390/drones10080569",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "Y. Liu, S. Xie, X. Sun, and Q. Wu, “Radio Frequency Fingerprinting and Ascend Deployment Based on Multi-Domain Characteristics of UAV Signals,” Drones, vol. 10, no. 8, Art. no. 569, 2026, doi: 10.3390/drones10080569."
+  },
+  {
+   "id": 221,
+   "title": "RF Drone Detection System Based on a Distributed Sensor Grid With Remote Hardware-Accelerated Signal Processing",
+   "year": 2023,
+   "doi": "10.1109/ACCESS.2023.3340133",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "P. Flak and R. Czyba, “RF Drone Detection System Based on a Distributed Sensor Grid With Remote Hardware-Accelerated Signal Processing,” IEEE Access, vol. 11, pp. 138759–138772, 2023, doi: 10.1109/ACCESS.2023.3340133."
+  },
+  {
+   "id": 222,
+   "title": "KATANA: A Fast, Low-Power Mapping of Kalman Filters onto Edge NPUs for Real-Time Tracking",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2606.14992",
+   "url": "https://arxiv.org/abs/2606.14992",
+   "type": null,
+   "sections": [
+    "V-A"
+   ],
+   "citation": "B. Kundu et al., “KATANA: A Fast, Low-Power Mapping of Kalman Filters onto Edge NPUs for Real-Time Tracking,” arXiv preprint arXiv:2606.14992, 2026. [Online]. Available: https://arxiv.org/abs/2606.14992"
+  },
+  {
+   "id": 223,
+   "title": "Real-time small drones detection based on pruned yolov4",
+   "year": 2021,
+   "doi": "10.3390/s21103374",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-B"
+   ],
+   "citation": "H. Liu, K. Fan, Q. Ouyang, and N. Li, “Real-time small drones detection based on pruned yolov4,” Sensors, vol. 21, no. 10, Art. no. 3374, 2021, doi: 10.3390/s21103374."
+  },
+  {
+   "id": 224,
+   "title": "Enhanced Drone Detection Model for Edge Devices Using Knowledge Distillation and Bayesian Optimization",
+   "year": 2025,
+   "doi": "10.3390/engproc2025087071",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-B"
+   ],
+   "citation": "M. L. Salisu, F. L. Gambo, A. Musa, and A. A. Abdullahi, “Enhanced Drone Detection Model for Edge Devices Using Knowledge Distillation and Bayesian Optimization,” Engineering Proceedings, vol. 87, no. 1, Art. no. 71, 2025, doi: 10.3390/engproc2025087071."
+  },
+  {
+   "id": 225,
+   "title": "Lightweight Infrared Small UAV Detection with MobileNetV3-FPN in Complex Backgrounds",
+   "year": 2026,
+   "doi": "10.1109/ITOEC69754.2026.11732717",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-B"
+   ],
+   "citation": "Y. Luo, “Lightweight Infrared Small UAV Detection with MobileNetV3-FPN in Complex Backgrounds,” in Proc. IEEE Information Technology and Mechatronics Engineering Conference, ITOEC, 2026, pp. 658–662, doi: 10.1109/ITOEC69754.2026.11732717."
+  },
+  {
+   "id": 226,
+   "title": "SPAE-YOLOv8 for Onboard Real-Time Perception: Lightweight Small UAV Detection from Air-to-Air Perspectives",
+   "year": 2026,
+   "doi": "10.3390/s26113424",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-B"
+   ],
+   "citation": "R. Zhang and X. Fu, “SPAE-YOLOv8 for Onboard Real-Time Perception: Lightweight Small UAV Detection from Air-to-Air Perspectives,” Sensors, vol. 26, no. 11, Art. no. 3424, 2026, doi: 10.3390/s26113424."
+  },
+  {
+   "id": 227,
+   "title": "RF-STARNet: A Multi-Modal Lightweight Fusion Framework of UAV RF Fingerprinting Identification for Public Low-Altitude Safety",
+   "year": 2026,
+   "doi": "10.1109/TVT.2026.3721825",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-B"
+   ],
+   "citation": "Z. Liu, J. Mu, P. Hu, X. Fan, F. Xu, and Y. Wang, “RF-STARNet: A Multi-Modal Lightweight Fusion Framework of UAV RF Fingerprinting Identification for Public Low-Altitude Safety,” IEEE Trans. Veh. Technol., early access, 2026, doi: 10.1109/TVT.2026.3721825."
+  },
+  {
+   "id": 228,
+   "title": "An integrated lightweight vision-control framework for UAV-to-UAV following",
+   "year": 2026,
+   "doi": "10.1016/j.jestch.2026.102598",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-C"
+   ],
+   "citation": "Z. Liu et al., “An integrated lightweight vision-control framework for UAV-to-UAV following,” Eng. Sci. Technol. Int. J., vol. 85, Art. no. 102598, 2027, doi: 10.1016/j.jestch.2026.102598."
+  },
+  {
+   "id": 229,
+   "title": "A Hardware-Aware Edge-Constrained Region Verification Network for Two-Stage UAV Detection",
+   "year": 2026,
+   "doi": "10.1109/SIU71813.2026.11636375",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-C"
+   ],
+   "citation": "E. M. Aydın, O. Tokluoğlu, and E. Çavuş, “A Hardware-Aware Edge-Constrained Region Verification Network for Two-Stage UAV Detection,” in Proc. 34th Signal Processing and Communications Applications Conference (SIU), 2026, pp. 1–4, doi: 10.1109/SIU71813.2026.11636375."
+  },
+  {
+   "id": 230,
+   "title": "A Multimodal Embedded System for Real-Time UAV Detection using Vision and Acoustic Signals",
+   "year": 2026,
+   "doi": "10.1109/ICSEDIS68157.2026.11518131",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-C",
+    "VII-B"
+   ],
+   "citation": "S. Rohith, D. Hemanth Kumar, and L. J. A. Marcilin, “A Multimodal Embedded System for Real-Time UAV Detection using Vision and Acoustic Signals,” in Proc. International Conference on Smart Electronic Devices and Intelligent Systems, ICSEDIS 2026, 2026, pp. 493–498, doi: 10.1109/ICSEDIS68157.2026.11518131."
+  },
+  {
+   "id": 231,
+   "title": "An Edge-Deployable Multimodal Framework for Real-Time Drone Classification",
+   "year": 2025,
+   "doi": "10.1109/ICECER65523.2025.11401377",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-C",
+    "VII-B"
+   ],
+   "citation": "K. Rawat and S. Pal, “An Edge-Deployable Multimodal Framework for Real-Time Drone Classification,” in Proc. International Conference on Electrical and Computer Engineering Researches, ICECER 2025, 2025, doi: 10.1109/ICECER65523.2025.11401377."
+  },
+  {
+   "id": 232,
+   "title": "Edge AI and Cloud-Integrated Framework for Real-Time Harmful Drone Detection and Neutralization",
+   "year": 2025,
+   "doi": "10.1109/ICTC66702.2025.11388059",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-C",
+    "VII-B"
+   ],
+   "citation": "O. U. Nwankwo, H. L. Nakayiza, S. O. Ajakwe, D.-S. Kim, and J. M. Lee, “Edge AI and Cloud-Integrated Framework for Real-Time Harmful Drone Detection and Neutralization,” in Proc. International Conference on ICT Convergence, 2025, pp. 1197–1202, doi: 10.1109/ICTC66702.2025.11388059."
+  },
+  {
+   "id": 233,
+   "title": "TRIDENT: Tri-modal Real-time Intrusion Detection Engine for New Targets",
+   "year": 2025,
+   "doi": "10.1016/j.cose.2025.104676",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "V-E",
+    "VI",
+    "VII-C"
+   ],
+   "citation": "I. Alla, S. Yahia, and V. Loscri, “TRIDENT: Tri-modal Real-time Intrusion Detection Engine for New Targets,” Comput. Secur., vol. 159, Art. no. 104676, 2025, doi: 10.1016/j.cose.2025.104676."
+  },
+  {
+   "id": 234,
+   "title": "How Much Do RF Drone Benchmarks Overstate? A Controlled Study and Theory of Data Leakage in UAV Signal Identification",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2607.01025",
+   "url": "https://arxiv.org/abs/2607.01025",
+   "type": null,
+   "sections": [
+    "V-E"
+   ],
+   "citation": "D. Shulman, “How Much Do RF Drone Benchmarks Overstate? A Controlled Study and Theory of Data Leakage in UAV Signal Identification,” arXiv preprint arXiv:2607.01025, 2026. [Online]. Available: https://arxiv.org/abs/2607.01025"
+  },
+  {
+   "id": 235,
+   "title": "EchoHawk: A Reproducible Acoustic Pipeline for Drone Detection, Classification, and Direction-Finding, with a Cautionary Study of Session-Level Data Leakage",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2606.29589",
+   "url": "https://arxiv.org/abs/2606.29589",
+   "type": null,
+   "sections": [
+    "V-E"
+   ],
+   "citation": "D. Shulman, “EchoHawk: A Reproducible Acoustic Pipeline for Drone Detection, Classification, and Direction-Finding, with a Cautionary Study of Session-Level Data Leakage,” arXiv preprint arXiv:2606.29589, 2026. [Online]. Available: https://arxiv.org/abs/2606.29589"
+  },
+  {
+   "id": 236,
+   "title": "A dataset for multi-sensor drone detection",
+   "year": 2021,
+   "doi": "10.1016/j.dib.2021.107521",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "F. Svanström, F. Alonso-Fernandez, and C. Englund, “A dataset for multi-sensor drone detection,” Data Brief, vol. 39, Art. no. 107521, 2021, doi: 10.1016/j.dib.2021.107521."
+  },
+  {
+   "id": 237,
+   "title": "Ensemble Learning for UAV Detection: Developing a Multi-Class Multimodal Dataset",
+   "year": 2023,
+   "doi": "10.1109/IRI58017.2023.00025",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. McCoy, A. Rawal, and D. B. Rawat, “Ensemble Learning for UAV Detection: Developing a Multi-Class Multimodal Dataset,” in Proc. IEEE 24th Int. Conf. Inf. Reuse Integr. Data Sci. (IRI), 2023, pp. 101–106, doi: 10.1109/IRI58017.2023.00025."
+  },
+  {
+   "id": 238,
+   "title": "A Time-Synchronized Multi-Sensor drone dataset acquired from multiple radars and RF receiver",
+   "year": 2026,
+   "doi": "10.1038/s41597-026-06802-6",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "S.-K. Han and Y.-H. Jung, “A Time-Synchronized Multi-Sensor drone dataset acquired from multiple radars and RF receiver,” Sci. Data, vol. 13, no. 1, Art. no. 407, 2026, doi: 10.1038/s41597-026-06802-6."
+  },
+  {
+   "id": 239,
+   "title": "Multi-Perspective RGB and Infrared Dataset for UAV Detection",
+   "year": 2025,
+   "doi": "10.1109/ACCESS.2025.3614069",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "D. Tavaris, A. De Zan, A. Toma, G. L. Foresti, I. Scagnetto, and N. Martinel, “Multi-Perspective RGB and Infrared Dataset for UAV Detection,” IEEE Access, vol. 13, pp. 168792–168803, 2025, doi: 10.1109/ACCESS.2025.3614069."
+  },
+  {
+   "id": 240,
+   "title": "Dual-Modality UAV Detection and Classification under Low-Visibility: A Synth-Real RGB-IR Dataset and Benchmark for Aerial Surveillance",
+   "year": 2025,
+   "doi": "10.1145/3773276.3774297",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "H. Alshoail, S. Alruwais, J. Alqorashi, and N. Alsubaie, “Dual-Modality UAV Detection and Classification under Low-Visibility: A Synth-Real RGB-IR Dataset and Benchmark for Aerial Surveillance,” in Proc. IEEE/ACM Int. Conf. Big Data Comput., Appl. Technol. (BDCAT), 2025, doi: 10.1145/3773276.3774297."
+  },
+  {
+   "id": 241,
+   "title": "FRED: The Florence RGB-Event Drone Dataset",
+   "year": 2025,
+   "doi": "10.1145/3746027.3758271",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "G. Magrini et al., “FRED: The Florence RGB-Event Drone Dataset,” in Proc. 33rd ACM Int. Conf. Multimedia (MM), 2025, pp. 13170–13176, doi: 10.1145/3746027.3758271."
+  },
+  {
+   "id": 242,
+   "title": "VETD220: A Visible-Event Benchmark and Baseline for Tracking Drones",
+   "year": 2026,
+   "doi": "10.1109/TCSVT.2026.3678931",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. Qiu et al., “VETD220: A Visible-Event Benchmark and Baseline for Tracking Drones,” IEEE Trans. Circuits Syst. Video Technol., vol. 36, no. 8, pp. 11488–11502, 2026, doi: 10.1109/TCSVT.2026.3678931."
+  },
+  {
+   "id": 243,
+   "title": "Towards Robust UAV Tracking in GNSS-Denied Environments: A Multi-LiDAR Multi-UAV Dataset",
+   "year": 2023,
+   "doi": "10.1109/ROBIO58561.2023.10354788",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI",
+    "VII-D"
+   ],
+   "citation": "I. Catalano, X. Yu, and J. P. Queralta, “Towards Robust UAV Tracking in GNSS-Denied Environments: A Multi-LiDAR Multi-UAV Dataset,” in Proc. 2023 IEEE International Conference on Robotics and Biomimetics, ROBIO 2023, 2023, doi: 10.1109/ROBIO58561.2023.10354788."
+  },
+  {
+   "id": 244,
+   "title": "Multimodal dataset for indoor 3D drone tracking",
+   "year": 2025,
+   "doi": "10.1038/s41597-025-04521-y",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. Rosner et al., “Multimodal dataset for indoor 3D drone tracking,” Sci. Data, vol. 12, no. 1, Art. no. 257, 2025, doi: 10.1038/s41597-025-04521-y."
+  },
+  {
+   "id": 245,
+   "title": "Acoustic UAV Detection Database Using Distributed Sensor System",
+   "year": 2026,
+   "doi": "10.1109/RADIOELEKTRONIKA71189.2026.11726410",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "R. Szadkowski and Z. Piotrowski, “Acoustic UAV Detection Database Using Distributed Sensor System,” in Proc. Int. Conf. Radioelektronika, 2026, doi: 10.1109/RADIOELEKTRONIKA71189.2026.11726410."
+  },
+  {
+   "id": 246,
+   "title": "A Tri-Modal Dataset and a Baseline System for Tracking Unmanned Aerial Vehicles",
+   "year": 2025,
+   "doi": null,
+   "arxiv": "2511.18344",
+   "url": "https://arxiv.org/abs/2511.18344",
+   "type": null,
+   "sections": [
+    "VI",
+    "VII-D"
+   ],
+   "citation": "T. Xu, J. Gu, X. Zhu, X. Wu, and J. Kittler, “A Tri-Modal Dataset and a Baseline System for Tracking Unmanned Aerial Vehicles,” arXiv preprint arXiv:2511.18344, 2025. [Online]. Available: https://arxiv.org/abs/2511.18344"
+  },
+  {
+   "id": 247,
+   "title": "A2A-UAV: A Multimodal Air-to-Air Dataset for UAV Detection and Identification",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2611.21311",
+   "url": "https://arxiv.org/abs/2611.21311",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "H. Liang et al., “A2A-UAV: A Multimodal Air-to-Air Dataset for UAV Detection and Identification,” arXiv preprint arXiv:2611.21311, 2026. [Online]. Available: https://arxiv.org/abs/2611.21311"
+  },
+  {
+   "id": 248,
+   "title": "SkyEV: RGB-Event UAV detection and tracking dataset and baseline",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2607.18747",
+   "url": "https://arxiv.org/abs/2607.18747",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. Mandula, S. Heusinger, J. Moosmann, C. Vogt, and M. Magno, “SkyEV: RGB-Event UAV detection and tracking dataset and baseline,” arXiv preprint arXiv:2607.18747, 2026. [Online]. Available: https://arxiv.org/abs/2607.18747"
+  },
+  {
+   "id": 249,
+   "title": "UAV-CB: A Complex-Background RGB-T Dataset and Local Frequency Bridge Network for UAV Detection",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2603.17492",
+   "url": "https://arxiv.org/abs/2603.17492",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "S. Huang et al., “UAV-CB: A Complex-Background RGB-T Dataset and Local Frequency Bridge Network for UAV Detection,” arXiv preprint arXiv:2603.17492, 2026. [Online]. Available: https://arxiv.org/abs/2603.17492"
+  },
+  {
+   "id": 250,
+   "title": "Towards UAV Detection in the Real World: A New Multispectral Dataset UAVNet-MS and a New Method",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2605.20963",
+   "url": "https://arxiv.org/abs/2605.20963",
+   "type": null,
+   "sections": [
+    "VI",
+    "VII-D"
+   ],
+   "citation": "Y. Luo et al., “Towards UAV Detection in the Real World: A New Multispectral Dataset UAVNet-MS and a New Method,” arXiv preprint arXiv:2605.20963, 2026. [Online]. Available: https://arxiv.org/abs/2605.20963"
+  },
+  {
+   "id": 251,
+   "title": "UAV-MM3D: A Large-Scale Synthetic Benchmark for 3D Perception of Unmanned Aerial Vehicles with Multi-Modal Data",
+   "year": 2025,
+   "doi": null,
+   "arxiv": "2511.22404",
+   "url": "https://arxiv.org/abs/2511.22404",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "L. Zou, J. Wang, R. Liang, H. Wu, K. Chen, and Y. Wang, “UAV-MM3D: A Large-Scale Synthetic Benchmark for 3D Perception of Unmanned Aerial Vehicles with Multi-Modal Data,” arXiv preprint arXiv:2511.22404, 2025. [Online]. Available: https://arxiv.org/abs/2511.22404"
+  },
+  {
+   "id": 252,
+   "title": "AeroIntent: A Synchronized Multimodal Benchmark for UAV Mission Intent Recognition",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "2610.25869",
+   "url": "https://arxiv.org/abs/2610.25869",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "Y. Chen, J. Mao, Z. Wei, B. Li, J. Ni, and R. Zhang, “AeroIntent: A Synchronized Multimodal Benchmark for UAV Mission Intent Recognition,” arXiv preprint arXiv:2610.25869, 2026. [Online]. Available: https://arxiv.org/abs/2610.25869"
+  },
+  {
+   "id": 253,
+   "title": "Air-to-air visual detection of micro-UAVs: An experimental evaluation of deep learning",
+   "year": 2021,
+   "doi": "10.1109/LRA.2021.3056059",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "Y. Zheng, Z. Chen, D. Lv, Z. Li, Z. Lan, and S. Zhao, “Air-to-air visual detection of micro-UAVs: An experimental evaluation of deep learning,” IEEE Robot. Autom. Lett., vol. 6, no. 2, pp. 1020–1027, 2021, doi: 10.1109/LRA.2021.3056059."
+  },
+  {
+   "id": 254,
+   "title": "How Far are Modern Trackers from UAV-Anti-UAV? A Million-Scale Benchmark and New Baseline",
+   "year": 2025,
+   "doi": null,
+   "arxiv": "2512.07385",
+   "url": "https://arxiv.org/abs/2512.07385",
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "C. Zhang et al., “How Far are Modern Trackers from UAV-Anti-UAV? A Million-Scale Benchmark and New Baseline,” arXiv preprint arXiv:2512.07385, 2025. [Online]. Available: https://arxiv.org/abs/2512.07385"
+  },
+  {
+   "id": 255,
+   "title": "RF Signal Classification-based Drone Identification with Multimodal Database",
+   "year": 2023,
+   "doi": "10.1109/ICCT59356.2023.10419558",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "S. Mao, N. Yu, M. Li, C. Zhou, and Z. Shi, “RF Signal Classification-based Drone Identification with Multimodal Database,” in Proc. International Conference on Communication Technology, ICCT, 2023, pp. 1646–1650, doi: 10.1109/ICCT59356.2023.10419558."
+  },
+  {
+   "id": 256,
+   "title": "A Large-Scale UAV Audio Dataset and Audio-Based UAV Classification Using CNN",
+   "year": 2022,
+   "doi": "10.1109/IRC55401.2022.00039",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "Y. Wang, Z. Chu, I. Ku, E. C. Smith, and E. T. Matson, “A Large-Scale UAV Audio Dataset and Audio-Based UAV Classification Using CNN,” in Proc. 2022 6th IEEE International Conference on Robotic Computing, IRC 2022, 2022, pp. 186–189, doi: 10.1109/IRC55401.2022.00039."
+  },
+  {
+   "id": 257,
+   "title": "Towards low-altitude UAV detection in urban radar clutter: a benchmark and spatio-temporal channel transfer network",
+   "year": 2026,
+   "doi": "10.1007/s11432-026-5217-4",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. Zhou et al., “Towards low-altitude UAV detection in urban radar clutter: a benchmark and spatio-temporal channel transfer network,” Science China Information Sciences, vol. 69, no. 11, Art. no. 210307, 2026, doi: 10.1007/s11432-026-5217-4."
+  },
+  {
+   "id": 258,
+   "title": "SynthAirDrone: Synthetic Drone Detection Dataset for Airport-Runway Environments",
+   "year": 2026,
+   "doi": "10.3390/drones10040306",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "J. Guo, J. Chen, T. Zhang, and Q. Feng, “SynthAirDrone: Synthetic Drone Detection Dataset for Airport-Runway Environments,” Drones, vol. 10, no. 4, Art. no. 306, 2026, doi: 10.3390/drones10040306."
+  },
+  {
+   "id": 259,
+   "title": "Air-to-Air Simulated Drone Dataset for AI-powered problems",
+   "year": 2023,
+   "doi": "10.1109/DASC58513.2023.10311339",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VI"
+   ],
+   "citation": "H. Azad, V. Mehta, F. Dadboud, M. Bolic, and I. Mantegh, “Air-to-Air Simulated Drone Dataset for AI-powered problems,” in Proc. AIAA/IEEE Digital Avionics Systems Conference, 2023, doi: 10.1109/DASC58513.2023.10311339."
+  },
+  {
+   "id": 260,
+   "title": "Classification and Discrimination of Birds and Small Drones Using Radar Micro-Doppler Spectrogram Images",
+   "year": 2023,
+   "doi": "10.3390/signals4020018",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VII-D"
+   ],
+   "citation": "R. M. Narayanan, B. Tsang, and R. Bharadwaj, “Classification and Discrimination of Birds and Small Drones Using Radar Micro-Doppler Spectrogram Images,” Signals, vol. 4, no. 2, pp. 337–358, 2023, doi: 10.3390/signals4020018."
+  },
+  {
+   "id": 261,
+   "title": "Anti-swarm UAV radar system based on detection data fusion",
+   "year": 2023,
+   "doi": "10.23919/JSEE.2023.000077",
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VII-D"
+   ],
+   "citation": "P. Wang, J. Hu, W. Hu, W. Wang, and H. Dong, “Anti-swarm UAV radar system based on detection data fusion,” Journal of Systems Engineering and Electronics, vol. 35, no. 5, pp. 1167–1176, 2024, doi: 10.23919/JSEE.2023.000077."
+  },
+  {
+   "id": 262,
+   "title": "Tracking and Identification of Weakly Correlated Drones Swarm Based on Multimodal Information Fusion of Radar and Camera",
+   "year": 2024,
+   "doi": null,
+   "arxiv": null,
+   "url": null,
+   "type": null,
+   "sections": [
+    "VII-D"
+   ],
+   "citation": "Y. Li, Z. Peng, H. He, P. Shang, and X. Pei, “Tracking and Identification of Weakly Correlated Drones Swarm Based on Multimodal Information Fusion of Radar and Camera,” in Proc. 14th Asian Control Conference, ASCC 2024, 2024, pp. 81–87."
+  },
+  {
+   "id": 263,
+   "title": "A new and more deadly drone on Russia’s battlefields",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://cepa.org/article/a-new-and-more-deadly-drone-on-russias-battlefields/",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "D. Kirichenko, “A new and more deadly drone on Russia’s battlefields,” Center for European Policy Analysis (CEPA), Mar. 3, 2025. [Online]. Available: https://cepa.org/article/a-new-and-more-deadly-drone-on-russias-battlefields/"
+  },
+  {
+   "id": 264,
+   "title": "Russia’s fiber-optic FPV drones on rise: Ukraine’s strategy to fight back",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://newsukraine.rbc.ua/analytics/russia-s-fiber-optic-fpv-drones-on-rise-ukraine-1752818725.html",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "A. Rokytna and D. Dmytriieva, “Russia’s fiber-optic FPV drones on rise: Ukraine’s strategy to fight back,” RBC-Ukraine, Jul. 18, 2025. [Online]. Available: https://newsukraine.rbc.ua/analytics/russia-s-fiber-optic-fpv-drones-on-rise-ukraine-1752818725.html"
+  },
+  {
+   "id": 265,
+   "title": "Ukraine discloses new method to defeat Russian fiber-optic-controlled FPV drones",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://www.twz.com/news-features/ukraine-discloses-new-method-to-defeat-russian-fiber-optic-controlled-fpv-drones",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "H. Altman, “Ukraine discloses new method to defeat Russian fiber-optic-controlled FPV drones,” The War Zone, Jan. 29, 2025. [Online]. Available: https://www.twz.com/news-features/ukraine-discloses-new-method-to-defeat-russian-fiber-optic-controlled-fpv-drones"
+  },
+  {
+   "id": 266,
+   "title": "Russia’s fiber-optic drones dodge jamming, but Ukraine hunts them with infrared and sound",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://euromaidanpress.com/2025/02/03/russias-fiber-optic-drones-dodge-jamming-but-ukraine-hunts-them-with-infrared-and-sound/",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "B. Looijen, “Russia’s fiber-optic drones dodge jamming, but Ukraine hunts them with infrared and sound,” Euromaidan Press, Feb. 3, 2025. [Online]. Available: https://euromaidanpress.com/2025/02/03/russias-fiber-optic-drones-dodge-jamming-but-ukraine-hunts-them-with-infrared-and-sound/"
+  },
+  {
+   "id": 267,
+   "title": "Next-generation interceptors: Ukrainian drones already autonomously take down Shahed-type UAVs",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://mod.gov.ua/en/news/next-generation-interceptors-ukrainian-drones-already-autonomously-take-down-shahed-type-ua-vs",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "Ministry of Defence of Ukraine, “Next-generation interceptors: Ukrainian drones already autonomously take down Shahed-type UAVs,” Jun. 8, 2026. [Online]. Available: https://mod.gov.ua/en/news/next-generation-interceptors-ukrainian-drones-already-autonomously-take-down-shahed-type-ua-vs"
+  },
+  {
+   "id": 268,
+   "title": "Ukraine records first head-on Geran-5 shootdown by an AI-enabled interceptor drone",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://mod.gov.ua/en/news/shahed-jet-drone-shot-down-head-on-ai-interceptor",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "Ministry of Defence of Ukraine, “Ukraine records first head-on Geran-5 shootdown by an AI-enabled interceptor drone,” Dec. 8, 2026. [Online]. Available: https://mod.gov.ua/en/news/shahed-jet-drone-shot-down-head-on-ai-interceptor"
+  },
+  {
+   "id": 269,
+   "title": "Ukraine develops AI-powered drones to intercept Shaheds",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://newsukraine.rbc.ua/news/ukraine-develops-ai-powered-drones-to-intercept-1780658553.html",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "K. Danishevska, “Ukraine develops AI-powered drones to intercept Shaheds,” RBC-Ukraine, Jun. 5, 2026. [Online]. Available: https://newsukraine.rbc.ua/news/ukraine-develops-ai-powered-drones-to-intercept-1780658553.html"
+  },
+  {
+   "id": 270,
+   "title": "Sky Fortress—Ukraine’s acoustic detection system that tracks drones cheap and fast",
+   "year": 2025,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://united24media.com/war-in-ukraine/sky-fortress-ukraines-acoustic-detection-system-that-tracks-drones-cheap-and-fast-9451",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "L. Brizard, “Sky Fortress—Ukraine’s acoustic detection system that tracks drones cheap and fast,” United24 Media, Jul. 1, 2025. [Online]. Available: https://united24media.com/war-in-ukraine/sky-fortress-ukraines-acoustic-detection-system-that-tracks-drones-cheap-and-fast-9451"
+  },
+  {
+   "id": 271,
+   "title": "Ukraine conflict: Ukrainian air defence employs passive sensors for detection and tracking",
+   "year": 2023,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://www.janes.com/defence-news/news-detail/ukraine-conflict-ukrainian-air-defence-employs-passive-sensors-for-detection-and-tracking",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "C. Petrov, “Ukraine conflict: Ukrainian air defence employs passive sensors for detection and tracking,” Janes, Nov. 24, 2023. [Online]. Available: https://www.janes.com/defence-news/news-detail/ukraine-conflict-ukrainian-air-defence-employs-passive-sensors-for-detection-and-tracking"
+  },
+  {
+   "id": 272,
+   "title": "Listening to the sky: Acoustic drone detection systems – Ukraine & emerging technologies",
+   "year": 2026,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://www.army.mil/article/292099",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "J. J. Serowik, “Listening to the sky: Acoustic drone detection systems – Ukraine & emerging technologies,” U.S. Army, Apr. 30, 2026. [Online]. Available: https://www.army.mil/article/292099"
+  },
+  {
+   "id": 273,
+   "title": "How Ukraine is using mobile phones on 6ft poles to stop drones",
+   "year": 2024,
+   "doi": null,
+   "arxiv": null,
+   "url": "https://sg.news.yahoo.com/ukraine-using-mobile-phones-6ft-183615041.html",
+   "type": "news",
+   "sections": [
+    "VIII"
+   ],
+   "citation": "J. Barnes, “How Ukraine is using mobile phones on 6ft poles to stop drones,” The Telegraph (via Yahoo News), Mar. 26, 2024. [Online]. Available: https://sg.news.yahoo.com/ukraine-using-mobile-phones-6ft-183615041.html"
+  }
+ ]
+}
