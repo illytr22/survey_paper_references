@@ -81,7 +81,7 @@ The paper is not yet published. Until it is, please cite it as (placeholder — 
 ```bibtex
 @misc{counteruav_survey_draft,
   title  = {Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey},
-  author = {{Author names to be added}},
+  author = {Shiyu Yang},
   year   = {2026},
   note   = {Manuscript in preparation (draft v18)},
   url    = {https://github.com/illytr22/survey_paper_references}
