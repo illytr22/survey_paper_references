@@ -660,7 +660,17 @@ function flyToNode(n) {
   const offset = camera.position.clone().sub(controls.target);
   const dist = Math.min(offset.length(), 320);
   offset.setLength(dist);
-  flyTo(target.clone().add(offset), target, true);
+  const pos = target.clone().add(offset);
+  if (window.innerWidth > 760) {
+    // centre the star in the free area between the controls (left) and the details panel (right)
+    const dxPx = (300 - 400) / 2;
+    const worldPerPx = (2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / canvas.clientHeight;
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    const shift = right.multiplyScalar(-dxPx * worldPerPx);
+    flyTo(pos.add(shift), target.clone().add(shift), true);
+    return;
+  }
+  flyTo(pos, target, true);
 }
 
 function dolly(factor) {

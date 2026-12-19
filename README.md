@@ -4,11 +4,15 @@ An interactive 3D "star map" of the 273 references of the survey
 
 > **Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey** (draft v18, not yet published)
 
-Live site (after GitHub Pages is enabled): `https://illytr22.github.io/survey_paper_references/`
+**▶ Open the map: <https://illytr22.github.io/survey_paper_references/>**
 
-<!-- Screenshot placeholder: save a screenshot as docs/screenshot.png and replace this comment with
-![Star map screenshot](docs/screenshot.png) -->
-_Screenshot coming soon._
+![Overview of the 3D reference star map: coloured galaxies of references linked by citation edges](docs/screenshot.png)
+
+### Demo
+
+![Demo: rotating and zooming the map, searching for reference 140, flying to it, opening a neighbour and returning to the overview](docs/demo.gif)
+
+Higher-quality video (MP4, 23 s, 1280×720): [docs/demo.mp4](docs/demo.mp4)
 
 ## What the map shows
 
@@ -42,6 +46,7 @@ Citation counts are a snapshot from OpenAlex on the run date stored in `site/dat
 | `data/unresolved.csv` | References that could not be matched in OpenAlex |
 | `site/` | Static site (no build step): `index.html`, `style.css`, `app.js`, `data/graph.json`, `vendor/three.min.js` |
 | `scripts/vendor/` | How the vendored three.js bundle was made |
+| `docs/` | README screenshot and demo (GIF and MP4) |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages on every push to `main` |
 
 ## Rebuilding the data
