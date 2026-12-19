@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Star Map of References — Multi-Sensor Counter-UAV Detection Survey</title>
-<meta name="description" content="Interactive star map of the 273 references of the survey “Multi-Sensor Counter-UAV Detection Toward Edge Deployment”.">
+<meta name="description" content="Interactive 3D star map of the 273 references of the survey “Multi-Sensor Counter-UAV Detection Toward Edge Deployment”.">
 <link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
-<script src="app.js" defer></script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#controls">Skip to controls</a>
@@ -24,23 +23,31 @@
   </div>
 </header>
 
-<main id="map" aria-label="Star map of the paper's references">
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <svg id="graph" role="group" aria-label="Reference graph. Use Tab to move between stars, Enter to open details."></svg>
+<main id="map" aria-label="3D star map of the paper's references">
+  <canvas id="scene" tabindex="0" aria-label="3D star map. Drag to rotate, scroll or pinch to zoom, right-drag or arrow keys to pan. Use the search box to open a reference with the keyboard."></canvas>
+  <div id="labels" aria-hidden="true"></div>
   <div id="tooltip" role="tooltip" hidden></div>
+  <div class="view-tools" role="toolbar" aria-label="View">
+    <button type="button" class="btn icon" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+    <button type="button" class="btn icon" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+    <button type="button" class="btn" id="rotate" aria-pressed="false" title="Slowly rotate the map">Rotate</button>
+    <button type="button" class="btn" id="reset-camera" title="Back to the overview">Overview</button>
+  </div>
+  <p class="help" id="help">Drag to rotate · scroll to zoom · right-drag to pan · click a star</p>
   <div id="status" class="status" aria-live="polite"></div>
 </main>
 
 <aside id="controls" class="controls" aria-label="Map controls">
   <div class="ctl">
     <label for="search">Search</label>
-    <input id="search" type="search" placeholder="Title, author or [n]" autocomplete="off" spellcheck="false">
-    <p class="hint" id="search-count"></p>
+    <input id="search" type="search" placeholder="Title, author or [n]" autocomplete="off" spellcheck="false" aria-describedby="search-count" aria-controls="results">
+    <p class="hint" id="search-count" aria-live="polite"></p>
+    <ul id="results" class="results" aria-label="Search results"></ul>
   </div>
 
   <fieldset class="ctl">
     <legend>Edges</legend>
-    <div class="seg" role="radiogroup">
+    <div class="seg">
       <label><input type="radio" name="edges" value="cites" checked> cites</label>
       <label><input type="radio" name="edges" value="cosection"> co-section</label>
       <label><input type="radio" name="edges" value="both"> both</label>
@@ -77,8 +84,8 @@
     <ul class="legend-misc">
       <li><svg width="34" height="14" aria-hidden="true"><circle cx="5" cy="7" r="2.5" fill="#ddd"/><circle cx="22" cy="7" r="6" fill="#ddd"/></svg> size = OpenAlex citations (log)</li>
       <li><svg width="34" height="14" aria-hidden="true"><circle cx="17" cy="7" r="2" fill="#bbb" opacity=".4"/></svg> news item (dim)</li>
-      <li><svg width="34" height="14" aria-hidden="true"><defs><marker id="lg-arrow" viewBox="0 -4 8 8" refX="7" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,-4L8,0L0,4" fill="#9fb3d9"/></marker></defs><line x1="2" y1="7" x2="30" y2="7" stroke="#9fb3d9" marker-end="url(#lg-arrow)"/></svg> A cites B</li>
-      <li><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" stroke="#c9b8ff" stroke-opacity=".5" stroke-width="2"/></svg> cited in the same sections</li>
+      <li><svg width="34" height="14" aria-hidden="true"><defs><linearGradient id="lg-c"><stop offset="0" stop-color="#9fb3d9" stop-opacity=".2"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient></defs><line x1="2" y1="7" x2="25" y2="7" stroke="url(#lg-c)" stroke-width="1.5"/><path d="M24,3L32,7L24,11Z" fill="#cfe0ff"/></svg> A cites B (cone at B)</li>
+      <li><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" stroke="#c9b8ff" stroke-opacity=".55" stroke-width="2"/></svg> cited in the same sections</li>
     </ul>
   </section>
 </aside>
@@ -99,17 +106,17 @@
   <h3>Galaxies and colours</h3>
   <p>A reference belongs to the top-level section that cites it most often (ties go to the earlier section).
     Section III is split into its sensing modalities; Sections I, II and IX share the intro/method galaxy.
-    Modality tags come from every section that cites a reference.</p>
+    Modality tags come from every section that cites a reference. Colours follow the colour-blind-safe Okabe–Ito palette.</p>
   <h3>Edges</h3>
   <ul>
-    <li><strong>cites</strong> — an arrow from A to B means that, according to OpenAlex, paper A lists paper B in its own reference list. Only links between references of this survey are drawn.</li>
+    <li><strong>cites</strong> — a line from A that brightens towards B, ending in a small cone at B, means that, according to OpenAlex, paper A lists paper B in its own reference list. Only links between references of this survey are drawn.</li>
     <li><strong>co-section</strong> — A and B are cited in the same section(s) of the survey. Weight = number of shared section codes. To keep the map readable, only links of weight ≥ 2 and each reference’s 3 strongest links are kept.</li>
   </ul>
   <h3>Data</h3>
   <p>Metadata, citation counts and reference lists come from <a href="https://openalex.org" rel="noopener">OpenAlex</a> (CC0), retrieved on <strong id="about-date">—</strong>.
     Citation counts change over time and differ between databases; treat them as indicative.
     <span id="about-unresolved"></span> references (mostly news articles) could not be matched in OpenAlex and are shown without citation data; no match was guessed.</p>
-  <p>This page loads only D3 from cdn.jsdelivr.net. It has no tracking, no cookies and makes no other network calls.</p>
+  <p>The page is fully self-contained: the 3D engine (<a href="https://threejs.org" rel="noopener">three.js</a>, MIT) is served from this site. There is no tracking, no cookies and no call to any other server.</p>
 </dialog>
 
 <noscript><p class="noscript">This map needs JavaScript. The underlying data is in <a href="data/graph.json">data/graph.json</a>.</p></noscript>

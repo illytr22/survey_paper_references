@@ -1,613 +1,957 @@
-/* Reference star map — no build step, D3 v7 only. */
-(function () {
-  "use strict";
+/* Reference star map (3D). No build step: three.js is vendored in vendor/three.min.js. */
+import * as THREE from "./vendor/three.min.js";
 
-  // ---------------------------------------------------------------------
-  // Static configuration
-  // ---------------------------------------------------------------------
-  // Okabe–Ito palette (colour-blind safe); the blue is lifted for a dark sky.
-  const FAMILIES = [
-    { key: "intro", label: "Intro & method", codes: "I · II · IX", color: "#d9d9d9" },
-    { key: "III", label: "Single-modality sensing", codes: "III", color: "#56b4e9" },
-    { key: "IV", label: "Multi-sensor fusion", codes: "IV", color: "#e69f00" },
-    { key: "V", label: "Edge deployment", codes: "V", color: "#009e73" },
-    { key: "VI", label: "Datasets & benchmarks", codes: "VI", color: "#f0e442" },
-    { key: "VII", label: "Research gaps", codes: "VII", color: "#cc79a7" },
-    { key: "VIII", label: "Operational (Russia–Ukraine)", codes: "VIII", color: "#d55e00" },
-  ];
-  const FAMILY_OF_GROUP = { I: "intro", II: "intro", IX: "intro" };
-  const famOf = (n) => FAMILY_OF_GROUP[n.group] || n.group;
-  const famByKey = Object.fromEntries(FAMILIES.map((f) => [f.key, f]));
-  const colorOf = (n) => famByKey[famOf(n)].color;
+const { OrbitControls } = THREE;
 
-  // Galaxy layout centres (world units). Section III splits into its modalities.
-  const GALAXIES = {
-    "I/II/IX": { x: 0, y: 0, label: "Intro & method", sub: "I · II · IX" },
-    "III-A": { x: -945, y: -364, label: "Vision", sub: "III-A" },
-    "III-B": { x: -629, y: -182, label: "Acoustic", sub: "III-B" },
-    "III-C": { x: -629, y: 182, label: "RF", sub: "III-C" },
-    "III-D": { x: -945, y: 364, label: "Radar & LiDAR", sub: "III-D" },
-    "III-E": { x: -1261, y: 182, label: "ISAC", sub: "III-E" },
-    "III-F": { x: -1261, y: -182, label: "Tracking", sub: "III-F" },
-    "III": { x: -945, y: 0, label: "Sensing", sub: "III" },
-    IV: { x: 580, y: -392, label: "Fusion", sub: "IV" },
-    V: { x: 580, y: 405, label: "Edge", sub: "V" },
-    VI: { x: 1107, y: 0, label: "Datasets", sub: "VI" },
-    VII: { x: 27, y: -446, label: "Gaps", sub: "VII" },
-    VIII: { x: 40, y: 446, label: "Operational", sub: "VIII" },
+// ---------------------------------------------------------------------------
+// Static configuration
+// ---------------------------------------------------------------------------
+// Okabe–Ito palette (colour-blind safe).
+const FAMILIES = [
+  { key: "intro", label: "Intro & method", codes: "I · II · IX", color: "#d9d9d9" },
+  { key: "III", label: "Single-modality sensing", codes: "III", color: "#56b4e9" },
+  { key: "IV", label: "Multi-sensor fusion", codes: "IV", color: "#e69f00" },
+  { key: "V", label: "Edge deployment", codes: "V", color: "#009e73" },
+  { key: "VI", label: "Datasets & benchmarks", codes: "VI", color: "#f0e442" },
+  { key: "VII", label: "Research gaps", codes: "VII", color: "#cc79a7" },
+  { key: "VIII", label: "Operational (Russia–Ukraine)", codes: "VIII", color: "#d55e00" },
+];
+const FAMILY_OF_GROUP = { I: "intro", II: "intro", IX: "intro" };
+const famOf = (n) => FAMILY_OF_GROUP[n.group] || n.group;
+const famByKey = Object.fromEntries(FAMILIES.map((f) => [f.key, f]));
+const colorOf = (n) => famByKey[famOf(n)].color;
+
+// Galaxy centres in 3D world units. Section III's six modalities sit on a ring.
+const GALAXIES = {
+  "I/II/IX": { p: [0, 0, 0], label: "Intro & method", sub: "I · II · IX" },
+  "III-A": { p: [-640, 310, 90], label: "Vision", sub: "III-A" },
+  "III-B": { p: [-380, 160, -120], label: "Acoustic", sub: "III-B" },
+  "III-C": { p: [-380, -160, 120], label: "RF", sub: "III-C" },
+  "III-D": { p: [-640, -310, -90], label: "Radar & LiDAR", sub: "III-D" },
+  "III-E": { p: [-900, -160, 120], label: "ISAC", sub: "III-E" },
+  "III-F": { p: [-900, 160, -120], label: "Tracking", sub: "III-F" },
+  III: { p: [-640, 0, 0], label: "Sensing", sub: "III" },
+  IV: { p: [470, 330, -160], label: "Fusion", sub: "IV" },
+  V: { p: [470, -330, 160], label: "Edge", sub: "V" },
+  VI: { p: [880, 0, -60], label: "Datasets", sub: "VI" },
+  VII: { p: [40, 420, 200], label: "Gaps", sub: "VII" },
+  VIII: { p: [40, -420, -200], label: "Operational", sub: "VIII" },
+};
+
+const MODALITIES = ["vision", "acoustic", "RF", "radar/LiDAR", "ISAC", "fusion", "edge", "dataset", "operational"];
+const UNTAGGED = "(no tag)";
+const DIM = 0.12;
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status");
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+const state = {
+  edges: "cites",
+  yearMin: 0,
+  yearMax: 9999,
+  families: new Set(FAMILIES.map((f) => f.key)),
+  modalities: new Set([...MODALITIES, UNTAGGED]),
+  query: "",
+  selected: null,
+  hovered: null,
+};
+
+let graph, nodes, byId, links, adj, galaxies;
+let renderer, scene, camera, controls, canvas;
+let starPoints, starGeom, citeLines, citeCones, coLines, hlLines, halos = [], skyPoints;
+let home = null, flight = null, needsPick = false, lastPointer = null;
+const tmpV = new THREE.Vector3();
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function fold(s) {
+  return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+function radiusOf(n) {
+  return n.type === "news" ? 5 : 6 + 3.1 * n.size;
+}
 
-  const MODALITIES = ["vision", "acoustic", "RF", "radar/LiDAR", "ISAC", "fusion", "edge", "dataset", "operational"];
-  const UNTAGGED = "(no tag)";
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  // ---------------------------------------------------------------------
-  // State
-  // ---------------------------------------------------------------------
-  const state = {
-    edges: "cites",
-    yearMin: 0,
-    yearMax: 9999,
-    families: new Set(FAMILIES.map((f) => f.key)),
-    modalities: new Set([...MODALITIES, UNTAGGED]),
-    query: "",
-    selected: null,
-  };
-
-  let graph, nodes, byId, links, adj, svg, root, zoom, nodeSel, citeSel, cosSel, worldBounds;
-
-  const $ = (id) => document.getElementById(id);
-  const statusEl = $("status");
-
-  function rOf(n) {
-    if (n.type === "news") return 2.2;
-    return 2.4 + 1.55 * n.size;
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+async function boot() {
+  canvas = $("scene");
+  if (!webglAvailable()) {
+    statusEl.textContent = "This map needs WebGL, which is not available in this browser. The data is in data/graph.json.";
+    return;
   }
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  }
-
-  function fold(s) {
-    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  }
-
-  // ---------------------------------------------------------------------
-  // Boot
-  // ---------------------------------------------------------------------
-  function boot() {
-    startSky();
-    if (!window.d3) {
-      statusEl.textContent = "Could not load D3 from cdn.jsdelivr.net.";
-      return;
-    }
-    statusEl.textContent = "Loading…";
-    fetch("data/graph.json")
-      .then((r) => {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(init)
-      .catch((err) => {
-        statusEl.textContent = "Could not load data/graph.json (" + err.message + ").";
-        console.error(err);
-      });
-  }
-
-  function init(data) {
-    graph = data;
-    nodes = data.nodes.map((n) => Object.assign({}, n, {
-      r: rOf(n),
-      hay: fold([n.title, n.citation, (n.authors || []).join(" "), n.venue].join(" ")),
-    }));
-    byId = new Map(nodes.map((n) => [n.id, n]));
-    links = {
-      cites: data.links.cites.map((l) => ({ source: byId.get(l.source), target: byId.get(l.target) })),
-      cosection: data.links.cosection.map((l) => ({ source: byId.get(l.source), target: byId.get(l.target), weight: l.weight, shared: l.shared })),
-    };
-    adj = new Map(nodes.map((n) => [n.id, { out: [], in: [], co: [] }]));
-    links.cites.forEach((l) => { adj.get(l.source.id).out.push(l.target); adj.get(l.target.id).in.push(l.source); });
-    links.cosection.forEach((l) => {
-      adj.get(l.source.id).co.push({ node: l.target, weight: l.weight, shared: l.shared });
-      adj.get(l.target.id).co.push({ node: l.source, weight: l.weight, shared: l.shared });
-    });
-
-    layout();
-    buildControls();
-    buildAbout();
-    render();
-    applyFilters();
-    fitView(false);
+  statusEl.textContent = "Loading…";
+  try {
+    const r = await fetch("data/graph.json");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    init(await r.json());
     statusEl.textContent = "";
+  } catch (err) {
+    statusEl.textContent = "Could not start the map (" + err.message + ").";
+    console.error(err);
   }
+}
 
-  // ---------------------------------------------------------------------
-  // Layout: deterministic, computed once (no animated simulation)
-  // ---------------------------------------------------------------------
-  function layout() {
-    const rand = d3.randomLcg(42);
-    nodes.forEach((n) => {
-      const g = GALAXIES[n.galaxy] || GALAXIES["I/II/IX"];
-      const a = rand() * Math.PI * 2, d = rand() * 60;
-      n.x = g.x + Math.cos(a) * d;
-      n.y = g.y + Math.sin(a) * d;
-    });
-    const sim = d3.forceSimulation(nodes)
-      .randomSource(d3.randomLcg(7))
-      .force("x", d3.forceX((n) => (GALAXIES[n.galaxy] || GALAXIES["I/II/IX"]).x).strength(0.07))
-      .force("y", d3.forceY((n) => (GALAXIES[n.galaxy] || GALAXIES["I/II/IX"]).y).strength(0.07))
-      .force("charge", d3.forceManyBody().strength(-30).distanceMax(180))
-      .force("collide", d3.forceCollide((n) => n.r + 4).iterations(2))
-      .stop();
-    for (let i = 0; i < 400; i++) sim.tick();
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+  } catch (e) {
+    return false;
+  }
+}
 
-    // Galaxy extents for halos and labels.
-    const groups = d3.group(nodes, (n) => n.galaxy);
-    graph.galaxies = [];
-    for (const [key, members] of groups) {
-      const cx = d3.mean(members, (n) => n.x), cy = d3.mean(members, (n) => n.y);
-      const rad = Math.max(40, d3.max(members, (n) => Math.hypot(n.x - cx, n.y - cy) + n.r) + 18);
-      const fam = famOf(members[0]);
-      graph.galaxies.push(Object.assign({ key, cx, cy, rad, color: famByKey[fam].color, count: members.length }, GALAXIES[key]));
+function init(data) {
+  graph = data;
+  nodes = data.nodes.map((n, i) => Object.assign({}, n, {
+    idx: i,
+    r: radiusOf(n),
+    hay: fold([n.title, n.citation, (n.authors || []).join(" "), n.venue].join(" ")),
+    off: false,
+    match: false,
+  }));
+  byId = new Map(nodes.map((n) => [n.id, n]));
+  links = {
+    cites: data.links.cites.map((l) => ({ source: byId.get(l.source), target: byId.get(l.target) })),
+    cosection: data.links.cosection.map((l) => ({ source: byId.get(l.source), target: byId.get(l.target), weight: l.weight, shared: l.shared })),
+  };
+  adj = new Map(nodes.map((n) => [n.id, { out: [], in: [], co: [] }]));
+  links.cites.forEach((l) => { adj.get(l.source.id).out.push(l.target); adj.get(l.target.id).in.push(l.source); });
+  links.cosection.forEach((l) => {
+    adj.get(l.source.id).co.push({ node: l.target, weight: l.weight, shared: l.shared });
+    adj.get(l.target.id).co.push({ node: l.source, weight: l.weight, shared: l.shared });
+  });
+
+  layout();
+  setupScene();
+  buildStars();
+  buildHalos();
+  buildLabels();
+  buildControls();
+  buildAbout();
+  applyFilters();
+  goHome(false);
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------------------
+// Layout: deterministic 3D relaxation, computed once at start-up
+// ---------------------------------------------------------------------------
+function layout() {
+  const rand = mulberry32(42);
+  const centre = (n) => (GALAXIES[n.galaxy] || GALAXIES["I/II/IX"]).p;
+  nodes.forEach((n) => {
+    const c = centre(n);
+    // random point in a sphere
+    let x, y, z;
+    do { x = rand() * 2 - 1; y = rand() * 2 - 1; z = rand() * 2 - 1; } while (x * x + y * y + z * z > 1);
+    n.x = c[0] + x * 70; n.y = c[1] + y * 70; n.z = c[2] + z * 70;
+    n.vx = n.vy = n.vz = 0;
+  });
+  const N = nodes.length;
+  for (let it = 0; it < 260; it++) {
+    const alpha = 1 - it / 260;
+    for (let i = 0; i < N; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < N; j++) {
+        const b = nodes[j];
+        let dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+        let d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 > 160 * 160) continue;
+        if (d2 < 1e-4) { dx = rand() - 0.5; dy = rand() - 0.5; dz = rand() - 0.5; d2 = 0.1; }
+        const d = Math.sqrt(d2);
+        let f = (a.galaxy === b.galaxy ? 900 : 1600) / d2; // repulsion
+        const minD = a.r + b.r + 10;
+        if (d < minD) f += (minD - d) * 0.5; // collision
+        f *= alpha;
+        const fx = (dx / d) * f, fy = (dy / d) * f, fz = (dz / d) * f;
+        a.vx += fx; a.vy += fy; a.vz += fz;
+        b.vx -= fx; b.vy -= fy; b.vz -= fz;
+      }
     }
-    const pad = 80;
-    worldBounds = {
-      x0: d3.min(graph.galaxies, (g) => g.cx - g.rad) - pad,
-      x1: d3.max(graph.galaxies, (g) => g.cx + g.rad) + pad,
-      y0: d3.min(graph.galaxies, (g) => g.cy - g.rad) - pad,
-      y1: d3.max(graph.galaxies, (g) => g.cy + g.rad) + pad,
-    };
+    for (const n of nodes) {
+      const c = centre(n);
+      n.vx += (c[0] - n.x) * 0.02 * alpha; n.vy += (c[1] - n.y) * 0.02 * alpha; n.vz += (c[2] - n.z) * 0.02 * alpha;
+      n.vx *= 0.6; n.vy *= 0.6; n.vz *= 0.6;
+      n.x += n.vx; n.y += n.vy; n.z += n.vz;
+    }
   }
 
-  // ---------------------------------------------------------------------
-  // Rendering
-  // ---------------------------------------------------------------------
-  function render() {
-    svg = d3.select("#graph");
-    const defs = svg.append("defs");
-    FAMILIES.forEach((f) => {
-      const g = defs.append("radialGradient").attr("id", "glow-" + f.key);
-      g.append("stop").attr("offset", "0%").attr("stop-color", f.color).attr("stop-opacity", 0.85);
-      g.append("stop").attr("offset", "35%").attr("stop-color", f.color).attr("stop-opacity", 0.28);
-      g.append("stop").attr("offset", "100%").attr("stop-color", f.color).attr("stop-opacity", 0);
-      const h = defs.append("radialGradient").attr("id", "halo-" + f.key);
-      h.append("stop").attr("offset", "0%").attr("stop-color", f.color).attr("stop-opacity", 0.13);
-      h.append("stop").attr("offset", "60%").attr("stop-color", f.color).attr("stop-opacity", 0.05);
-      h.append("stop").attr("offset", "100%").attr("stop-color", f.color).attr("stop-opacity", 0);
-    });
-    defs.append("marker").attr("id", "arrow").attr("viewBox", "0 -4 8 8").attr("refX", 8).attr("refY", 0)
-      .attr("markerWidth", 5).attr("markerHeight", 5).attr("markerUnits", "userSpaceOnUse").attr("orient", "auto")
-      .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", "#9fb3d9");
-
-    root = svg.append("g").attr("class", "world");
-
-    const famKeyOfGalaxy = (g) => FAMILIES.find((f) => f.color === g.color).key;
-    const halos = root.append("g").attr("class", "halos");
-    halos.selectAll("circle").data(graph.galaxies).join("circle")
-      .attr("class", "galaxy-halo")
-      .attr("cx", (g) => g.cx).attr("cy", (g) => g.cy).attr("r", (g) => g.rad * 1.25)
-      .attr("fill", (g) => "url(#halo-" + famKeyOfGalaxy(g) + ")");
-
-    const linkLayer = root.append("g").attr("class", "links");
-    cosSel = linkLayer.append("g").selectAll("line").data(links.cosection).join("line")
-      .attr("class", "link cosection")
-      .attr("stroke-width", (l) => 0.4 + 0.45 * l.weight)
-      .attr("x1", (l) => l.source.x).attr("y1", (l) => l.source.y)
-      .attr("x2", (l) => l.target.x).attr("y2", (l) => l.target.y);
-    citeSel = linkLayer.append("g").selectAll("path").data(links.cites).join("path")
-      .attr("class", "link cites")
-      .attr("marker-end", "url(#arrow)")
-      .attr("d", citePath);
-
-    const labels = root.append("g").attr("class", "galaxy-labels");
-    const lab = labels.selectAll("text").data(graph.galaxies).join("text")
-      .attr("class", "galaxy-label").attr("text-anchor", "middle")
-      .attr("x", (g) => g.cx).attr("y", (g) => g.cy - g.rad - 8);
-    lab.append("tspan").text((g) => g.label);
-    lab.append("tspan").attr("class", "sub").attr("dx", 6).text((g) => g.sub + " · " + g.count);
-
-    const nodeLayer = root.append("g").attr("class", "nodes");
-    nodeSel = nodeLayer.selectAll("g").data(nodes, (n) => n.id).join("g")
-      .attr("class", (n) => "node" + (n.type === "news" ? " news" : ""))
-      .attr("transform", (n) => "translate(" + n.x + "," + n.y + ")")
-      .attr("tabindex", 0)
-      .attr("role", "button")
-      .attr("aria-label", (n) => "[" + n.id + "] " + n.title + ", " + n.year +
-        (n.cited_by_count != null ? ", " + n.cited_by_count + " citations" : ""));
-    nodeSel.append("circle").attr("class", "glow").attr("r", (n) => n.r * (n.type === "news" ? 2 : 3.2))
-      .attr("fill", (n) => "url(#glow-" + famOf(n) + ")");
-    nodeSel.append("circle").attr("class", "core").attr("r", (n) => n.r).attr("fill", colorOf);
-    nodeSel.append("circle").attr("r", (n) => Math.max(0.8, n.r * 0.38)).attr("fill", "#fff")
-      .attr("fill-opacity", 0.85).attr("pointer-events", "none");
-
-    nodeSel
-      .on("mouseenter", (ev, n) => { hover(n); showTip(n, ev.clientX, ev.clientY); })
-      .on("mousemove", (ev, n) => showTip(n, ev.clientX, ev.clientY))
-      .on("mouseleave", () => { hover(null); hideTip(); })
-      .on("focus", (ev, n) => {
-        hover(n);
-        const b = ev.currentTarget.getBoundingClientRect();
-        showTip(n, b.right, b.top);
-      })
-      .on("blur", () => { hover(null); hideTip(); })
-      .on("click", (ev, n) => { ev.stopPropagation(); select(n, false); })
-      .on("keydown", (ev, n) => {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(n, true); }
-      });
-
-    zoom = d3.zoom().scaleExtent([0.15, 8])
-      .on("zoom", (ev) => root.attr("transform", ev.transform));
-    svg.call(zoom).on("dblclick.zoom", null);
-    svg.on("click", () => { if (state.selected) closePanel(); });
-    window.addEventListener("resize", debounce(() => { resizeSky(); }, 150));
+  // Galaxy extents (halos, labels, framing).
+  const groups = new Map();
+  nodes.forEach((n) => { if (!groups.has(n.galaxy)) groups.set(n.galaxy, []); groups.get(n.galaxy).push(n); });
+  galaxies = [];
+  for (const [key, members] of groups) {
+    const cx = avg(members, "x"), cy = avg(members, "y"), cz = avg(members, "z");
+    let rad = 30;
+    members.forEach((n) => { rad = Math.max(rad, Math.hypot(n.x - cx, n.y - cy, n.z - cz) + n.r); });
+    galaxies.push(Object.assign({ key, cx, cy, cz, rad, fam: famOf(members[0]), members }, GALAXIES[key]));
   }
+}
+function avg(arr, k) { return arr.reduce((s, n) => s + n[k], 0) / arr.length; }
 
-  function citePath(l) {
+// ---------------------------------------------------------------------------
+// Scene
+// ---------------------------------------------------------------------------
+function setupScene() {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x04060f, 1);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(50, 1, 5, 20000);
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.09;
+  controls.rotateSpeed = 0.6;
+  controls.zoomSpeed = 0.9;
+  controls.minDistance = 60;
+  controls.maxDistance = 6000;
+  controls.autoRotateSpeed = 0.35;
+  controls.listenToKeyEvents(canvas);
+  controls.keyPanSpeed = 25;
+  controls.addEventListener("start", () => { flight = null; hideTip(); canvas.classList.add("dragging"); });
+  controls.addEventListener("end", () => canvas.classList.remove("dragging"));
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  resize();
+
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    statusEl.textContent = "The graphics context was lost. Restoring…";
+  });
+  canvas.addEventListener("webglcontextrestored", () => { statusEl.textContent = ""; });
+
+  buildSky();
+}
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const px = h * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  if (starPoints) {
+    starPoints.material.uniforms.uScale.value = px;
+    starPoints.material.uniforms.uMin.value = (w < 760 ? 11 : 22) * renderer.getPixelRatio();
+  }
+  if (skyPoints) skyPoints.material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
+}
+
+// Background: twinkling stars on a distant sphere (frozen under reduced motion).
+function buildSky() {
+  const rand = mulberry32(1234);
+  const count = 2600;
+  const pos = new Float32Array(count * 3), size = new Float32Array(count), phase = new Float32Array(count), base = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const u = rand() * 2 - 1, t = rand() * Math.PI * 2, s = Math.sqrt(1 - u * u), R = 7000 + rand() * 3000;
+    pos.set([Math.cos(t) * s * R, u * R, Math.sin(t) * s * R], i * 3);
+    size[i] = rand() < 0.07 ? 2.2 + rand() * 1.3 : 0.8 + rand() * 1.1;
+    phase[i] = rand() * Math.PI * 2;
+    base[i] = 0.2 + rand() * 0.5;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+  g.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+  g.setAttribute("aBase", new THREE.BufferAttribute(base, 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: renderer.getPixelRatio() } },
+    vertexShader: `
+      attribute float aSize; attribute float aPhase; attribute float aBase;
+      uniform float uTime; uniform float uPixelRatio;
+      varying float vA;
+      void main() {
+        vA = clamp(aBase + 0.28 * sin(uTime * (0.6 + fract(aPhase) * 1.4) + aPhase), 0.04, 1.0);
+        gl_PointSize = aSize * uPixelRatio;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      varying float vA;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        gl_FragColor = vec4(0.88, 0.91, 1.0, vA * (1.0 - d * d));
+      }`,
+    transparent: true, depthWrite: false,
+  });
+  skyPoints = new THREE.Points(g, m);
+  skyPoints.frustumCulled = false;
+  scene.add(skyPoints);
+}
+
+// Reference stars: one Points draw call with a glow shader.
+function buildStars() {
+  const N = nodes.length;
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N);
+  const alpha = new Float32Array(N), ring = new Float32Array(N);
+  const c = new THREE.Color();
+  nodes.forEach((n, i) => {
+    pos.set([n.x, n.y, n.z], i * 3);
+    c.set(colorOf(n));
+    col.set([c.r, c.g, c.b], i * 3);
+    size[i] = n.r;
+  });
+  starGeom = new THREE.BufferGeometry();
+  starGeom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  starGeom.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  starGeom.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+  starGeom.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
+  starGeom.setAttribute("aRing", new THREE.BufferAttribute(ring, 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uScale: { value: 500 }, uMin: { value: 22 } },
+    vertexShader: `
+      attribute float aSize; attribute float aAlpha; attribute float aRing;
+      uniform float uScale; uniform float uMin;
+      varying vec3 vColor; varying float vAlpha; varying float vRing;
+      void main() {
+        vColor = color; vAlpha = aAlpha; vRing = aRing;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        // sprite covers the glow (4x the core radius); never vanish when far away
+        gl_PointSize = max(aSize * 4.0 * uScale / -mv.z, aAlpha > 0.0 ? uMin : 0.0);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      varying vec3 vColor; varying float vAlpha; varying float vRing;
+      void main() {
+        if (vAlpha <= 0.0) discard;
+        float d = length(gl_PointCoord - 0.5) * 2.0;   // 0 centre .. 1 edge
+        if (d > 1.0) discard;
+        float core = 1.0 - smoothstep(0.17, 0.25, d);
+        float glow = exp(-d * d * 9.0) * 0.75;
+        float hot = 1.0 - smoothstep(0.0, 0.11, d);
+        vec3 col = mix(vColor, vec3(1.0), hot * 0.85);
+        float a = max(core, glow);
+        if (vRing > 0.0) {
+          float r = 1.0 - smoothstep(0.02, 0.05, abs(d - 0.34));
+          col = mix(col, vRing > 1.5 ? vec3(1.0, 0.82, 0.4) : vec3(1.0), r);
+          a = max(a, r);
+        }
+        gl_FragColor = vec4(col, a * vAlpha);
+      }`,
+    vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  starPoints = new THREE.Points(starGeom, m);
+  starPoints.frustumCulled = false;
+  starPoints.renderOrder = 3;
+  scene.add(starPoints);
+  resize();
+
+  // Edge objects; their geometry is (re)built by rebuildEdges().
+  // Normal (not additive) blending: hundreds of overlapping lines must not burn out to white.
+  citeLines = new THREE.LineSegments(new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 1, depthWrite: false }));
+  coLines = new THREE.LineSegments(new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 1, depthWrite: false }));
+  const cone = new THREE.ConeGeometry(1.6, 6, 8);
+  cone.translate(0, -3, 0); // tip at the origin
+  citeCones = new THREE.InstancedMesh(cone, new THREE.MeshBasicMaterial({ color: 0x8fa6d6, transparent: true, opacity: 0.35, depthWrite: false }), links.cites.length);
+  citeCones.frustumCulled = false;
+  hlLines = new THREE.LineSegments(new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending }));
+  [coLines, citeLines, citeCones, hlLines].forEach((o, i) => { o.renderOrder = i; o.frustumCulled = false; scene.add(o); });
+}
+
+function haloTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, "rgba(255,255,255,0.55)");
+  grd.addColorStop(0.45, "rgba(255,255,255,0.18)");
+  grd.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function buildHalos() {
+  const tex = haloTexture();
+  galaxies.forEach((g) => {
+    const m = new THREE.SpriteMaterial({ map: tex, color: famByKey[g.fam].color, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending });
+    const s = new THREE.Sprite(m);
+    s.position.set(g.cx, g.cy, g.cz);
+    s.scale.setScalar(g.rad * 3);
+    s.renderOrder = -1;
+    scene.add(s);
+    halos.push(s);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Edges
+// ---------------------------------------------------------------------------
+function rebuildEdges() {
+  const showCites = state.edges !== "cosection", showCo = state.edges !== "cites";
+  const vis = (l) => !l.source.off && !l.target.off;
+
+  // cites: gradient from dim (source) to bright (target) + cone at target
+  const cl = showCites ? links.cites.filter(vis) : [];
+  const cp = new Float32Array(cl.length * 6), cc = new Float32Array(cl.length * 8);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  cl.forEach((l, i) => {
     const s = l.source, t = l.target;
-    const dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy) || 1;
-    // gentle curve so that A→B and B→A do not overlap
-    const bend = Math.min(40, d * 0.12);
-    const cx = (s.x + t.x) / 2 - (dy / d) * bend, cy = (s.y + t.y) / 2 + (dx / d) * bend;
-    const ex = t.x - cx, ey = t.y - cy, ed = Math.hypot(ex, ey) || 1;
-    const k = (t.r + 1.5) / ed;
-    return "M" + s.x + "," + s.y + "Q" + cx + "," + cy + " " + (t.x - ex * k) + "," + (t.y - ey * k);
-  }
+    dir.set(t.x - s.x, t.y - s.y, t.z - s.z);
+    const len = dir.length() || 1;
+    dir.divideScalar(len);
+    const ex = t.x - dir.x * (t.r + 1), ey = t.y - dir.y * (t.r + 1), ez = t.z - dir.z * (t.r + 1);
+    cp.set([s.x, s.y, s.z, ex, ey, ez], i * 6);
+    cc.set([0.55, 0.65, 0.9, 0.03, 0.62, 0.74, 1.0, 0.3], i * 8);
+    q.setFromUnitVectors(up, dir);
+    m4.compose(new THREE.Vector3(ex, ey, ez), q, one);
+    citeCones.setMatrixAt(i, m4);
+  });
+  setLineGeom(citeLines, cp, cc);
+  citeCones.count = cl.length;
+  citeCones.instanceMatrix.needsUpdate = true;
 
-  // ---------------------------------------------------------------------
-  // Interaction
-  // ---------------------------------------------------------------------
-  function neighbours(n) {
-    const a = adj.get(n.id), set = new Set([n.id]);
-    if (state.edges !== "cosection") { a.out.forEach((m) => set.add(m.id)); a.in.forEach((m) => set.add(m.id)); }
-    if (state.edges !== "cites") a.co.forEach((c) => set.add(c.node.id));
-    return set;
-  }
+  const ol = showCo ? links.cosection.filter(vis) : [];
+  const op = new Float32Array(ol.length * 6), oc = new Float32Array(ol.length * 8);
+  ol.forEach((l, i) => {
+    const k = Math.min(0.5, 0.08 + 0.07 * l.weight);
+    op.set([l.source.x, l.source.y, l.source.z, l.target.x, l.target.y, l.target.z], i * 6);
+    oc.set([0.79, 0.72, 1.0, k, 0.79, 0.72, 1.0, k], i * 8);
+  });
+  setLineGeom(coLines, op, oc);
+}
 
-  function hover(n) {
-    const focusNode = n || state.selected;
-    svg.classed("hovering", !!focusNode);
-    if (!focusNode) {
-      nodeSel.classed("hl", false);
-      citeSel.classed("hl", false);
-      cosSel.classed("hl", false);
-      return;
+function setLineGeom(obj, pos, col) {
+  obj.geometry.dispose();
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, col.length === (pos.length / 3) * 4 ? 4 : 3));
+  obj.geometry = g;
+}
+
+// ---------------------------------------------------------------------------
+// Visual state (dimming, highlight). Only runs when something changes.
+// ---------------------------------------------------------------------------
+function focusNode() {
+  return state.hovered || state.selected;
+}
+
+function neighbours(n) {
+  const a = adj.get(n.id), set = new Set([n.id]);
+  if (state.edges !== "cosection") { a.out.forEach((m) => set.add(m.id)); a.in.forEach((m) => set.add(m.id)); }
+  if (state.edges !== "cites") a.co.forEach((c) => set.add(c.node.id));
+  return set;
+}
+
+function refreshVisuals() {
+  const f = focusNode();
+  const nb = f ? neighbours(f) : null;
+  const searching = !!fold(state.query).trim();
+  const alpha = starGeom.getAttribute("aAlpha"), ringA = starGeom.getAttribute("aRing");
+  nodes.forEach((n, i) => {
+    let a = n.off ? 0 : n.type === "news" ? 0.5 : 1;
+    if (a > 0 && nb && !nb.has(n.id)) a *= DIM;
+    else if (a > 0 && !nb && searching && !n.match) a *= DIM;
+    alpha.array[i] = a;
+    ringA.array[i] = n === state.selected ? 2 : (n === state.hovered || (searching && n.match && !n.off)) ? 1 : 0;
+  });
+  alpha.needsUpdate = true;
+  ringA.needsUpdate = true;
+
+  const dimEdges = !!f || searching;
+  citeLines.material.opacity = dimEdges ? 0.3 : 1;
+  coLines.material.opacity = dimEdges ? 0.3 : 1;
+  citeCones.material.opacity = dimEdges ? 0.08 : 0.35;
+
+  // highlighted edges of the focused node
+  const hp = [], hc = [];
+  if (f && !f.off) {
+    if (state.edges !== "cosection") {
+      links.cites.forEach((l) => {
+        if ((l.source === f || l.target === f) && !l.source.off && !l.target.off) {
+          hp.push(l.source.x, l.source.y, l.source.z, l.target.x, l.target.y, l.target.z);
+          // outgoing (f cites) in warm white, incoming (cited by) in blue
+          if (l.source === f) hc.push(1, 0.85, 0.55, 1, 0.85, 0.55); else hc.push(0.45, 0.7, 1, 0.45, 0.7, 1);
+        }
+      });
     }
-    const set = neighbours(focusNode);
-    nodeSel.classed("hl", (m) => set.has(m.id));
-    citeSel.classed("hl", (l) => l.source === focusNode || l.target === focusNode);
-    cosSel.classed("hl", (l) => l.source === focusNode || l.target === focusNode);
-  }
-
-  const tip = $("tooltip");
-  function showTip(n, x, y) {
-    tip.innerHTML = "<strong>[" + n.id + "]</strong> " + esc(n.title) + ' <span class="yr">(' + esc(n.year) + ")</span>";
-    tip.hidden = false;
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let left = x + 14, top = y + 14;
-    if (left + w > window.innerWidth - 8) left = x - w - 14;
-    if (top + h > window.innerHeight - 8) top = y - h - 14;
-    tip.style.left = Math.max(8, left) + "px";
-    tip.style.top = Math.max(8, top) + "px";
-  }
-  function hideTip() { tip.hidden = true; }
-
-  function select(n, fromKeyboard) {
-    state.selected = n;
-    nodeSel.classed("selected", (m) => m === n);
-    hover(null);
-    openPanel(n);
-    ensureVisible(n);
-    if (fromKeyboard) $("panel").focus();
-  }
-
-  function ensureVisible(n) {
-    const t = d3.zoomTransform(svg.node());
-    const [sx, sy] = t.apply([n.x, n.y]);
-    const box = svg.node().getBoundingClientRect();
-    const panelW = window.innerWidth > 760 ? 400 : 0;
-    const ctlW = window.innerWidth > 760 ? 300 : 0;
-    const inView = sx > ctlW + 30 && sx < box.width - panelW - 30 && sy > 30 && sy < box.height * (window.innerWidth > 760 ? 1 : 0.38) - 30;
-    if (inView) return;
-    const k = Math.max(t.k, 1.2);
-    const targetX = ctlW + (box.width - panelW - ctlW) / 2;
-    const targetY = window.innerWidth > 760 ? box.height / 2 : box.height * 0.2;
-    const next = d3.zoomIdentity.translate(targetX - n.x * k, targetY - n.y * k).scale(k);
-    (reduceMotion.matches ? svg : svg.transition().duration(500)).call(zoom.transform, next);
-  }
-
-  function fitView(animate) {
-    const box = svg.node().getBoundingClientRect();
-    const wide = window.innerWidth > 760;
-    const left = wide ? 300 : 0;
-    const right = wide && state.selected ? 400 : 0;
-    const w = Math.max(100, box.width - left - right), h = box.height;
-    const bw = worldBounds.x1 - worldBounds.x0, bh = worldBounds.y1 - worldBounds.y0;
-    const k = Math.min(w / bw, h / bh);
-    const t = d3.zoomIdentity
-      .translate(left + w / 2 - k * (worldBounds.x0 + bw / 2), h / 2 - k * (worldBounds.y0 + bh / 2))
-      .scale(k);
-    (animate && !reduceMotion.matches ? svg.transition().duration(600) : svg).call(zoom.transform, t);
-  }
-
-  // ---------------------------------------------------------------------
-  // Details panel
-  // ---------------------------------------------------------------------
-  const panel = $("panel");
-  function openPanel(n) {
-    const sec = graph.sections;
-    const rows = [
-      ["Year", esc(n.year)],
-      ["Venue", n.venue ? esc(n.venue) : '<span class="muted">' + (n.type === "news" ? "news article" : "—") + "</span>"],
-      ["Citations", n.cited_by_count != null ? esc(n.cited_by_count.toLocaleString("en")) + ' <span class="muted">(OpenAlex)</span>' : '<span class="muted">not in OpenAlex</span>'],
-      ["Galaxy", '<span class="chip" style="border-color:' + colorOf(n) + '">' + esc((GALAXIES[n.galaxy] || {}).label || n.galaxy) + "</span>"],
-    ];
-    if (n.modalities.length) rows.push(["Modality", n.modalities.map((m) => '<span class="chip">' + esc(m) + "</span>").join("")]);
-
-    const ext = [];
-    if (n.doi) ext.push('<a href="https://doi.org/' + encodeURI(n.doi) + '" target="_blank" rel="noopener noreferrer">DOI</a>');
-    if (n.arxiv) ext.push('<a href="https://arxiv.org/abs/' + encodeURIComponent(n.arxiv) + '" target="_blank" rel="noopener noreferrer">arXiv</a>');
-    if (n.oa_url) ext.push('<a href="' + esc(n.oa_url) + '" target="_blank" rel="noopener noreferrer">Open access</a>');
-    if (n.url) ext.push('<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Web</a>');
-    if (n.openalex) ext.push('<a href="https://openalex.org/' + encodeURIComponent(n.openalex) + '" target="_blank" rel="noopener noreferrer">OpenAlex</a>');
-
-    const a = adj.get(n.id);
-    const byNum = (x, y) => x.id - y.id;
-    const list = (arr, extra) => arr.length
-      ? '<ul class="nbrs">' + arr.map((m, i) => {
-        const node = m.node || m;
-        return '<li><button type="button" data-id="' + node.id + '"><span class="dot" style="background:' + colorOf(node) + '"></span>' +
-          '<span class="k">[' + node.id + "]</span><span>" + esc(node.title) + (extra ? extra(m) : "") + "</span></button></li>";
-      }).join("") + "</ul>"
-      : '<p class="muted">none</p>';
-
-    panel.querySelector("#panel-body").innerHTML =
-      '<div class="num">REFERENCE [' + n.id + "]" + (n.type === "news" ? " · NEWS" : "") + "</div>" +
-      "<h2>" + esc(n.title) + "</h2>" +
-      "<dl>" + rows.map((r) => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("") + "</dl>" +
-      (ext.length ? '<div class="links">' + ext.join("") + "</div>" : "") +
-      "<h3>Cited in sections</h3><ul>" + n.sections.map((c) => "<li><strong>" + esc(c) + "</strong> " + esc(sec[c] || "") + "</li>").join("") + "</ul>" +
-      "<h3>Cites (" + a.out.length + ")</h3>" + list(a.out.slice().sort(byNum)) +
-      "<h3>Cited by (" + a.in.length + ")</h3>" + list(a.in.slice().sort(byNum)) +
-      "<h3>Co-section (" + a.co.length + ")</h3>" +
-      list(a.co.slice().sort((x, y) => y.weight - x.weight || x.node.id - y.node.id),
-        (c) => ' <span class="muted">· ' + esc(c.shared.join(", ")) + "</span>") +
-      '<h3>Full reference</h3><p class="cite">' + esc(n.citation) + "</p>";
-    panel.hidden = false;
-    panel.scrollTop = 0;
-  }
-
-  function closePanel() {
-    const prev = state.selected;
-    state.selected = null;
-    panel.hidden = true;
-    nodeSel.classed("selected", false);
-    hover(null);
-    if (prev) {
-      const el = nodeSel.filter((m) => m === prev).node();
-      if (el && document.activeElement && panel.contains(document.activeElement)) el.focus({ preventScroll: true });
+    if (state.edges !== "cites") {
+      links.cosection.forEach((l) => {
+        if ((l.source === f || l.target === f) && !l.source.off && !l.target.off) {
+          hp.push(l.source.x, l.source.y, l.source.z, l.target.x, l.target.y, l.target.z);
+          hc.push(0.8, 0.7, 1, 0.8, 0.7, 1);
+        }
+      });
     }
   }
+  setLineGeom(hlLines, new Float32Array(hp), new Float32Array(hc));
+  galaxyLabels.forEach((el, i) => el.classList.toggle("off", galaxies[i].members.every((n) => n.off)));
+}
 
-  panel.addEventListener("click", (ev) => {
+// ---------------------------------------------------------------------------
+// Galaxy labels (HTML overlay)
+// ---------------------------------------------------------------------------
+let galaxyLabels = [];
+function buildLabels() {
+  const box = $("labels");
+  galaxyLabels = galaxies.map((g) => {
+    const el = document.createElement("div");
+    el.className = "gal-label";
+    el.innerHTML = esc(g.label) + '<span class="sub">' + esc(g.sub) + " · " + g.members.length + "</span>";
+    box.appendChild(el);
+    return el;
+  });
+}
+function placeLabels() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  galaxies.forEach((g, i) => {
+    const el = galaxyLabels[i];
+    tmpV.set(g.cx, g.cy + g.rad + 10, g.cz).project(camera);
+    const vis = tmpV.z < 1 && tmpV.z > -1;
+    el.style.visibility = vis ? "visible" : "hidden";
+    if (vis) {
+      const x = (tmpV.x * 0.5 + 0.5) * w, y = (-tmpV.y * 0.5 + 0.5) * h;
+      el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px) translate(-50%,-100%)";
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Picking (screen space; stable and independent of sprite size)
+// ---------------------------------------------------------------------------
+function pick(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left, y = clientY - rect.top;
+  const w = rect.width, h = rect.height;
+  const scale = h / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  let best = null, bestScore = Infinity;
+  for (const n of nodes) {
+    if (n.off) continue;
+    tmpV.set(n.x, n.y, n.z);
+    const depth = tmpV.clone().applyMatrix4(camera.matrixWorldInverse).z; // negative in front
+    if (depth > -1) continue;
+    tmpV.project(camera);
+    const sx = (tmpV.x * 0.5 + 0.5) * w, sy = (-tmpV.y * 0.5 + 0.5) * h;
+    const rpx = Math.max(7, (n.r * 1.3 * scale) / -depth);
+    const d = Math.hypot(sx - x, sy - y);
+    if (d <= rpx) {
+      const score = d / rpx - 0.0001 * (1 / -depth); // prefer centre, then nearer star
+      if (score < bestScore) { bestScore = score; best = n; }
+    }
+  }
+  return best;
+}
+
+function setHovered(n, clientX, clientY) {
+  if (n !== state.hovered) {
+    state.hovered = n;
+    canvas.classList.toggle("over-node", !!n);
+    refreshVisuals();
+  }
+  if (n) showTip(n, clientX, clientY); else hideTip();
+}
+
+function setupPointer() {
+  let down = null;
+  canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    lastPointer = { x: e.clientX, y: e.clientY };
+    if (e.buttons) return; // dragging: no hover changes
+    needsPick = true;
+  });
+  canvas.addEventListener("pointerleave", () => { lastPointer = null; setHovered(null); });
+  canvas.addEventListener("pointerup", (e) => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    down = null;
+    if (moved > 6) return; // that was a drag
+    const n = pick(e.clientX, e.clientY);
+    if (n) select(n, false);
+    else if (state.selected) closePanel();
+  });
+  canvas.addEventListener("keydown", (e) => {
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); dolly(0.8); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); dolly(1.25); }
+  });
+}
+
+const tip = $("tooltip");
+function showTip(n, x, y) {
+  const html = "<strong>[" + n.id + "]</strong> " + esc(n.title) + ' <span class="yr">(' + esc(n.year) + ")</span>";
+  if (tip.dataset.id !== String(n.id)) { tip.innerHTML = html; tip.dataset.id = n.id; }
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 16, top = y + 16;
+  if (left + w > window.innerWidth - 8) left = x - w - 16;
+  if (top + h > window.innerHeight - 8) top = y - h - 16;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.max(8, top) + "px";
+}
+function hideTip() { tip.hidden = true; tip.dataset.id = ""; }
+
+// ---------------------------------------------------------------------------
+// Camera
+// ---------------------------------------------------------------------------
+function computeHome() {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  galaxies.forEach((g) => {
+    minX = Math.min(minX, g.cx - g.rad); maxX = Math.max(maxX, g.cx + g.rad);
+    minY = Math.min(minY, g.cy - g.rad); maxY = Math.max(maxY, g.cy + g.rad);
+    minZ = Math.min(minZ, g.cz - g.rad); maxZ = Math.max(maxZ, g.cz + g.rad);
+  });
+  const target = new THREE.Vector3((minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2);
+  const halfW = (maxX - minX) / 2 + (canvas.clientWidth < 760 ? 220 : 40), halfH = (maxY - minY) / 2 + 60;
+  const vfov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const hfov = Math.atan(Math.tan(vfov) * camera.aspect);
+  const wide = window.innerWidth > 760;
+  // leave room for the side controls on wide screens
+  const usable = wide ? Math.max(0.4, (canvas.clientWidth - 300) / canvas.clientWidth) : 1;
+  const dist = Math.max(halfH / Math.tan(vfov), halfW / (Math.tan(hfov) * usable)) + (maxZ - minZ) / 2;
+  const dir = new THREE.Vector3(0.1, -0.18, 1).normalize();
+  const pos = target.clone().addScaledVector(dir, dist);
+  if (wide) {
+    // shift the view so the map is centred in the area right of the controls
+    const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize();
+    const shift = -(300 / 2) * (2 * dist * Math.tan(hfov)) / canvas.clientWidth;
+    target.addScaledVector(right, shift);
+    pos.addScaledVector(right, shift);
+  }
+  return { target, pos };
+}
+
+function goHome(animate) {
+  home = computeHome();
+  flyTo(home.pos, home.target, animate);
+}
+
+function flyTo(pos, target, animate) {
+  if (!animate || reduceMotion.matches) {
+    flight = null;
+    camera.position.copy(pos);
+    controls.target.copy(target);
+    controls.update();
+    return;
+  }
+  flight = {
+    t0: performance.now(), dur: 750,
+    p0: camera.position.clone(), p1: pos.clone(),
+    q0: controls.target.clone(), q1: target.clone(),
+  };
+}
+
+function flyToNode(n) {
+  const target = new THREE.Vector3(n.x, n.y, n.z);
+  const offset = camera.position.clone().sub(controls.target);
+  const dist = Math.min(offset.length(), 320);
+  offset.setLength(dist);
+  flyTo(target.clone().add(offset), target, true);
+}
+
+function dolly(factor) {
+  const offset = camera.position.clone().sub(controls.target);
+  const len = THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance);
+  offset.setLength(len);
+  flyTo(controls.target.clone().add(offset), controls.target.clone(), true);
+}
+
+// ---------------------------------------------------------------------------
+// Render loop
+// ---------------------------------------------------------------------------
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (flight) {
+    const k = Math.min(1, (t - flight.t0) / flight.dur);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    camera.position.lerpVectors(flight.p0, flight.p1, e);
+    controls.target.lerpVectors(flight.q0, flight.q1, e);
+    if (k >= 1) flight = null;
+  }
+  controls.autoRotate = rotateOn && !flight && !state.hovered;
+  controls.update();
+  if (!reduceMotion.matches) skyPoints.material.uniforms.uTime.value = t / 1000;
+  if (needsPick && lastPointer && !flight) {
+    needsPick = false;
+    setHovered(pick(lastPointer.x, lastPointer.y), lastPointer.x, lastPointer.y);
+  }
+  placeLabels();
+  renderer.render(scene, camera);
+}
+
+// ---------------------------------------------------------------------------
+// Selection and details panel
+// ---------------------------------------------------------------------------
+const panel = $("panel");
+
+function select(n, fromKeyboard) {
+  state.selected = n;
+  state.hovered = null;
+  hideTip();
+  refreshVisuals();
+  openPanel(n);
+  flyToNode(n);
+  if (fromKeyboard) panel.focus();
+}
+
+function openPanel(n) {
+  const sec = graph.sections;
+  const rows = [
+    ["Year", esc(n.year)],
+    ["Venue", n.venue ? esc(n.venue) : '<span class="muted">' + (n.type === "news" ? "news article" : "—") + "</span>"],
+    ["Citations", n.cited_by_count != null ? esc(n.cited_by_count.toLocaleString("en")) + ' <span class="muted">(OpenAlex)</span>' : '<span class="muted">not in OpenAlex</span>'],
+    ["Galaxy", '<span class="chip" style="border-color:' + colorOf(n) + '">' + esc((GALAXIES[n.galaxy] || {}).label || n.galaxy) + "</span>"],
+  ];
+  if (n.modalities.length) rows.push(["Modality", n.modalities.map((m) => '<span class="chip">' + esc(m) + "</span>").join("")]);
+
+  const ext = [];
+  const a = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+  if (n.doi) ext.push(a("https://doi.org/" + n.doi, "DOI"));
+  if (n.arxiv) ext.push(a("https://arxiv.org/abs/" + n.arxiv, "arXiv"));
+  if (n.oa_url) ext.push(a(n.oa_url, "Open access"));
+  if (n.url) ext.push(a(n.url, "Web"));
+  if (n.openalex) ext.push(a("https://openalex.org/" + n.openalex, "OpenAlex"));
+
+  const ad = adj.get(n.id);
+  const byNum = (x, y) => x.id - y.id;
+  const list = (arr, extra) => arr.length
+    ? '<ul class="nbrs">' + arr.map((m) => {
+      const node = m.node || m;
+      return '<li><button type="button" data-id="' + node.id + '"><span class="dot" style="background:' + colorOf(node) + '"></span>' +
+        '<span class="k">[' + node.id + "]</span><span>" + esc(node.title) + (extra ? extra(m) : "") + "</span></button></li>";
+    }).join("") + "</ul>"
+    : '<p class="muted">none</p>';
+
+  $("panel-body").innerHTML =
+    '<div class="num">REFERENCE [' + n.id + "]" + (n.type === "news" ? " · NEWS" : "") + "</div>" +
+    "<h2>" + esc(n.title) + "</h2>" +
+    "<dl>" + rows.map((r) => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("") + "</dl>" +
+    (ext.length ? '<div class="links">' + ext.join("") + "</div>" : "") +
+    "<h3>Cited in sections</h3><ul>" + n.sections.map((c) => "<li><strong>" + esc(c) + "</strong> " + esc(sec[c] || "") + "</li>").join("") + "</ul>" +
+    "<h3>Cites (" + ad.out.length + ")</h3>" + list(ad.out.slice().sort(byNum)) +
+    "<h3>Cited by (" + ad.in.length + ")</h3>" + list(ad.in.slice().sort(byNum)) +
+    "<h3>Co-section (" + ad.co.length + ")</h3>" +
+    list(ad.co.slice().sort((x, y) => y.weight - x.weight || x.node.id - y.node.id),
+      (c) => ' <span class="muted">· ' + esc(c.shared.join(", ")) + "</span>") +
+    '<h3>Full reference</h3><p class="cite">' + esc(n.citation) + "</p>";
+  panel.hidden = false;
+  panel.scrollTop = 0;
+}
+
+function closePanel() {
+  if (!state.selected) return;
+  state.selected = null;
+  panel.hidden = true;
+  refreshVisuals();
+  if (panel.contains(document.activeElement)) canvas.focus({ preventScroll: true });
+}
+
+panel.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-id]");
+  if (b) select(byId.get(+b.dataset.id), ev.detail === 0);
+});
+$("panel-close").addEventListener("click", closePanel);
+
+// ---------------------------------------------------------------------------
+// Controls
+// ---------------------------------------------------------------------------
+let rotateOn = false;
+
+function buildControls() {
+  setupPointer();
+
+  // year range
+  const years = nodes.map((n) => n.year).filter((y) => y != null);
+  const yMin = Math.min(...years), yMax = Math.max(...years);
+  const lo = $("year-min"), hi = $("year-max");
+  [lo, hi].forEach((el) => { el.min = yMin; el.max = yMax; el.step = 1; });
+  lo.value = yMin; hi.value = yMax;
+  state.yearMin = yMin; state.yearMax = yMax;
+  const yearOut = $("year-out");
+  const syncYear = (ev) => {
+    let a = +lo.value, b = +hi.value;
+    if (a > b) { if (ev && ev.target === lo) hi.value = b = a; else lo.value = a = b; }
+    state.yearMin = a; state.yearMax = b;
+    yearOut.textContent = a + "–" + b;
+    lo.setAttribute("aria-valuetext", "from " + a);
+    hi.setAttribute("aria-valuetext", "to " + b);
+    applyFilters();
+  };
+  lo.addEventListener("input", syncYear);
+  hi.addEventListener("input", syncYear);
+  yearOut.textContent = yMin + "–" + yMax;
+
+  // group filters + legend
+  const famCount = new Map();
+  nodes.forEach((n) => famCount.set(famOf(n), (famCount.get(famOf(n)) || 0) + 1));
+  const gf = $("group-filters"), lg = $("legend-groups");
+  FAMILIES.forEach((f) => {
+    gf.insertAdjacentHTML("beforeend",
+      '<label title="' + esc(f.label) + " (" + esc(f.codes) + ')"><input type="checkbox" data-fam="' + f.key + '" checked>' +
+      '<span class="sw" style="background:' + f.color + ";color:" + f.color + '"></span>' + esc(f.codes) +
+      '<span class="n">' + (famCount.get(f.key) || 0) + "</span></label>");
+    lg.insertAdjacentHTML("beforeend",
+      '<li><span class="sw" style="background:' + f.color + ";box-shadow:0 0 8px " + f.color + '"></span>' +
+      esc(f.label) + ' <span class="muted">' + esc(f.codes) + "</span></li>");
+  });
+  gf.addEventListener("change", (ev) => {
+    const k = ev.target.dataset.fam;
+    if (ev.target.checked) state.families.add(k); else state.families.delete(k);
+    applyFilters();
+  });
+
+  // modality filters
+  const mf = $("modality-filters");
+  const modCount = new Map();
+  nodes.forEach((n) => (n.modalities.length ? n.modalities : [UNTAGGED]).forEach((m) => modCount.set(m, (modCount.get(m) || 0) + 1)));
+  [...MODALITIES, UNTAGGED].forEach((m) => {
+    mf.insertAdjacentHTML("beforeend",
+      '<label><input type="checkbox" data-mod="' + esc(m) + '" checked>' + esc(m) +
+      '<span class="n">' + (modCount.get(m) || 0) + "</span></label>");
+  });
+  mf.addEventListener("change", (ev) => {
+    const k = ev.target.dataset.mod;
+    if (ev.target.checked) state.modalities.add(k); else state.modalities.delete(k);
+    applyFilters();
+  });
+
+  // edges
+  document.querySelectorAll('input[name="edges"]').forEach((el) =>
+    el.addEventListener("change", () => { state.edges = el.value; rebuildEdges(); refreshVisuals(); }));
+
+  // search
+  const search = $("search");
+  search.addEventListener("input", () => { state.query = search.value; applySearch(); });
+  search.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      const first = nodes.find((n) => n.match && !n.off);
+      if (first) select(first, false);
+    } else if (ev.key === "Escape") {
+      search.value = ""; state.query = ""; applySearch();
+    } else if (ev.key === "ArrowDown") {
+      const b = $("results").querySelector("button");
+      if (b) { ev.preventDefault(); b.focus(); }
+    }
+  });
+  $("results").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");
     if (b) select(byId.get(+b.dataset.id), ev.detail === 0);
   });
-  $("panel-close").addEventListener("click", closePanel);
+  $("results").addEventListener("keydown", (ev) => {
+    const items = [...$("results").querySelectorAll("button")];
+    const i = items.indexOf(document.activeElement);
+    if (ev.key === "ArrowDown" && i < items.length - 1) { ev.preventDefault(); items[i + 1].focus(); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); (i > 0 ? items[i - 1] : search).focus(); }
+  });
 
-  // ---------------------------------------------------------------------
-  // Controls
-  // ---------------------------------------------------------------------
-  function buildControls() {
-    // year range
-    const years = nodes.map((n) => n.year).filter((y) => y != null);
-    const yMin = d3.min(years), yMax = d3.max(years);
-    const lo = $("year-min"), hi = $("year-max");
-    [lo, hi].forEach((el) => { el.min = yMin; el.max = yMax; el.step = 1; });
-    lo.value = yMin; hi.value = yMax;
-    state.yearMin = yMin; state.yearMax = yMax;
-    const yearOut = $("year-out");
-    const syncYear = (ev) => {
-      let a = +lo.value, b = +hi.value;
-      if (a > b) { if (ev && ev.target === lo) hi.value = b = a; else lo.value = a = b; }
-      state.yearMin = a; state.yearMax = b;
-      yearOut.textContent = a + "–" + b;
-      lo.setAttribute("aria-valuetext", "from " + a);
-      hi.setAttribute("aria-valuetext", "to " + b);
-      applyFilters();
-    };
-    lo.addEventListener("input", syncYear);
-    hi.addEventListener("input", syncYear);
-    yearOut.textContent = yMin + "–" + yMax;
+  $("reset").addEventListener("click", resetAll);
+  $("reset-camera").addEventListener("click", () => goHome(true));
+  $("zoom-in").addEventListener("click", () => dolly(0.75));
+  $("zoom-out").addEventListener("click", () => dolly(1.33));
+  const rot = $("rotate");
+  rot.addEventListener("click", () => {
+    rotateOn = !rotateOn;
+    rot.setAttribute("aria-pressed", String(rotateOn));
+  });
 
-    // group filters + legend
-    const famCount = d3.rollup(nodes, (v) => v.length, famOf);
-    const gf = $("group-filters"), lg = $("legend-groups");
-    FAMILIES.forEach((f) => {
-      gf.insertAdjacentHTML("beforeend",
-        '<label title="' + esc(f.label) + " (" + esc(f.codes) + ')"><input type="checkbox" data-fam="' + f.key + '" checked>' +
-        '<span class="sw" style="background:' + f.color + ";color:" + f.color + '"></span>' + esc(f.codes) +
-        '<span class="n">' + (famCount.get(f.key) || 0) + "</span></label>");
-      lg.insertAdjacentHTML("beforeend",
-        '<li><span class="sw" style="background:' + f.color + ";box-shadow:0 0 8px " + f.color + '"></span>' +
-        esc(f.label) + ' <span class="muted">' + esc(f.codes) + "</span></li>");
-    });
-    gf.addEventListener("change", (ev) => {
-      const k = ev.target.dataset.fam;
-      if (ev.target.checked) state.families.add(k); else state.families.delete(k);
-      applyFilters();
-    });
+  // mobile drawer
+  const tc = $("toggle-controls"), ctl = $("controls");
+  tc.addEventListener("click", () => {
+    const open = !ctl.classList.contains("open");
+    ctl.classList.toggle("open", open);
+    tc.setAttribute("aria-expanded", String(open));
+  });
 
-    // modality filters
-    const mf = $("modality-filters");
-    const modCount = new Map();
-    nodes.forEach((n) => (n.modalities.length ? n.modalities : [UNTAGGED]).forEach((m) => modCount.set(m, (modCount.get(m) || 0) + 1)));
-    [...MODALITIES, UNTAGGED].forEach((m) => {
-      mf.insertAdjacentHTML("beforeend",
-        '<label><input type="checkbox" data-mod="' + esc(m) + '" checked>' + esc(m) +
-        '<span class="n">' + (modCount.get(m) || 0) + "</span></label>");
-    });
-    mf.addEventListener("change", (ev) => {
-      const k = ev.target.dataset.mod;
-      if (ev.target.checked) state.modalities.add(k); else state.modalities.delete(k);
-      applyFilters();
-    });
-
-    // edges
-    document.querySelectorAll('input[name="edges"]').forEach((el) =>
-      el.addEventListener("change", () => { state.edges = el.value; applyFilters(); hover(null); }));
-
-    // search
-    const search = $("search");
-    search.addEventListener("input", () => { state.query = search.value; applySearch(); });
-    search.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter") {
-        const first = nodes.find((n) => n.match && !n.off);
-        if (first) select(first, false);
-      } else if (ev.key === "Escape") {
-        search.value = ""; state.query = ""; applySearch();
-      }
-    });
-
-    $("reset").addEventListener("click", resetAll);
-
-    // mobile drawer
-    const tc = $("toggle-controls"), ctl = $("controls");
-    tc.addEventListener("click", () => {
-      const open = !ctl.classList.contains("open");
-      ctl.classList.toggle("open", open);
-      tc.setAttribute("aria-expanded", String(open));
-    });
-
-    document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && !$("about").open) {
-        if (state.selected) closePanel();
-        else if (ctl.classList.contains("open")) { ctl.classList.remove("open"); tc.setAttribute("aria-expanded", "false"); tc.focus(); }
-      }
-    });
-  }
-
-  function buildAbout() {
-    const dlg = $("about");
-    $("about-date").textContent = graph.meta.run_date;
-    $("about-n").textContent = graph.meta.counts.references;
-    $("about-unresolved").textContent = graph.meta.counts.unresolved;
-    $("open-about").addEventListener("click", () => dlg.showModal());
-    dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
-  }
-
-  function applyFilters() {
-    nodes.forEach((n) => {
-      const famOk = state.families.has(famOf(n));
-      const yearOk = n.year == null || (n.year >= state.yearMin && n.year <= state.yearMax);
-      const tags = n.modalities.length ? n.modalities : [UNTAGGED];
-      const modOk = tags.some((t) => state.modalities.has(t));
-      n.off = !(famOk && yearOk && modOk);
-    });
-    nodeSel.classed("off", (n) => n.off);
-    const showCites = state.edges !== "cosection", showCo = state.edges !== "cites";
-    citeSel.classed("off", (l) => !showCites || l.source.off || l.target.off);
-    cosSel.classed("off", (l) => !showCo || l.source.off || l.target.off);
-    if (state.selected && state.selected.off) closePanel();
-    applySearch();
-  }
-
-  function applySearch() {
-    const q = fold(state.query).trim();
-    const out = $("search-count");
-    if (!q) {
-      nodes.forEach((n) => { n.match = false; });
-      svg.classed("searching", false);
-      nodeSel.classed("match", false);
-      out.textContent = "";
-      return;
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !$("about").open) {
+      if (state.selected) closePanel();
+      else if (ctl.classList.contains("open")) { ctl.classList.remove("open"); tc.setAttribute("aria-expanded", "false"); tc.focus(); }
     }
-    const num = q.match(/^\[?\s*(\d{1,3})\s*\]?$/);
-    const terms = q.split(/\s+/);
-    nodes.forEach((n) => {
-      n.match = num ? n.id === +num[1] : terms.every((t) => n.hay.includes(t));
-    });
-    const visible = nodes.filter((n) => n.match && !n.off).length;
-    const hidden = nodes.filter((n) => n.match && n.off).length;
-    svg.classed("searching", true);
-    nodeSel.classed("match", (n) => n.match);
-    out.textContent = visible + " match" + (visible === 1 ? "" : "es") +
-      (hidden ? " (+" + hidden + " hidden by filters)" : "") + (visible ? " · Enter to open" : "");
-  }
+  });
 
-  function resetAll() {
-    state.edges = "cites";
-    document.querySelector('input[name="edges"][value="cites"]').checked = true;
-    state.families = new Set(FAMILIES.map((f) => f.key));
-    state.modalities = new Set([...MODALITIES, UNTAGGED]);
-    document.querySelectorAll("#group-filters input, #modality-filters input").forEach((el) => { el.checked = true; });
-    const lo = $("year-min"), hi = $("year-max");
-    lo.value = lo.min; hi.value = hi.max;
-    state.yearMin = +lo.min; state.yearMax = +hi.max;
-    $("year-out").textContent = lo.min + "–" + hi.max;
-    $("search").value = ""; state.query = "";
-    closePanel();
-    applyFilters();
-    fitView(true);
-  }
+}
 
-  // ---------------------------------------------------------------------
-  // Twinkling background sky (canvas). Static when reduced motion is set.
-  // ---------------------------------------------------------------------
-  let skyStars = [], skyCtx, skyRaf = null, skyLast = 0;
-  function resizeSky() {
-    const c = $("sky"), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = c.clientWidth, h = c.clientHeight;
-    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    skyCtx = c.getContext("2d");
-    skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const rand = (window.d3 && window.d3.randomLcg) ? window.d3.randomLcg(1234) : Math.random;
-    const count = Math.round((w * h) / 2600);
-    skyStars = Array.from({ length: count }, () => ({
-      x: rand() * w, y: rand() * h,
-      r: rand() < 0.08 ? 1.1 + rand() * 0.6 : 0.35 + rand() * 0.6,
-      a: 0.15 + rand() * 0.45,
-      amp: 0.1 + rand() * 0.3,
-      sp: 0.4 + rand() * 1.6,
-      ph: rand() * Math.PI * 2,
-    }));
-    drawSky(performance.now());
-  }
-  function drawSky(t) {
-    const c = $("sky");
-    skyCtx.clearRect(0, 0, c.width, c.height);
-    const still = reduceMotion.matches;
-    for (const s of skyStars) {
-      const a = still ? s.a : Math.max(0.03, s.a + s.amp * Math.sin(t / 1000 * s.sp + s.ph));
-      skyCtx.globalAlpha = a;
-      skyCtx.fillStyle = "#dfe8ff";
-      skyCtx.beginPath();
-      skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      skyCtx.fill();
-    }
-    skyCtx.globalAlpha = 1;
-  }
-  function loopSky(t) {
-    if (t - skyLast > 60) { drawSky(t); skyLast = t; }
-    skyRaf = requestAnimationFrame(loopSky);
-  }
-  function updateSkyMotion() {
-    if (skyRaf) { cancelAnimationFrame(skyRaf); skyRaf = null; }
-    if (!reduceMotion.matches && !document.hidden) skyRaf = requestAnimationFrame(loopSky);
-    else drawSky(performance.now());
-  }
-  function startSky() {
-    resizeSky();
-    updateSkyMotion();
-    reduceMotion.addEventListener("change", updateSkyMotion);
-    document.addEventListener("visibilitychange", updateSkyMotion);
-  }
+function buildAbout() {
+  const dlg = $("about");
+  $("about-date").textContent = graph.meta.run_date;
+  $("about-n").textContent = graph.meta.counts.references;
+  $("about-unresolved").textContent = graph.meta.counts.unresolved;
+  $("open-about").addEventListener("click", () => dlg.showModal());
+  dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+}
 
-  function debounce(fn, ms) {
-    let t;
-    return function () { clearTimeout(t); t = setTimeout(fn, ms); };
-  }
+function applyFilters() {
+  nodes.forEach((n) => {
+    const famOk = state.families.has(famOf(n));
+    const yearOk = n.year == null || (n.year >= state.yearMin && n.year <= state.yearMax);
+    const tags = n.modalities.length ? n.modalities : [UNTAGGED];
+    const modOk = tags.some((t) => state.modalities.has(t));
+    n.off = !(famOk && yearOk && modOk);
+  });
+  if (state.hovered && state.hovered.off) state.hovered = null;
+  if (state.selected && state.selected.off) { state.selected = null; panel.hidden = true; }
+  halos.forEach((s, i) => { s.visible = !galaxies[i].members.every((n) => n.off); });
+  rebuildEdges();
+  applySearch();
+}
 
-  boot();
-})();
+function applySearch() {
+  const q = fold(state.query).trim();
+  const out = $("search-count"), res = $("results");
+  if (!q) {
+    nodes.forEach((n) => { n.match = false; });
+    out.textContent = "";
+    res.innerHTML = "";
+    refreshVisuals();
+    return;
+  }
+  const num = q.match(/^\[?\s*(\d{1,3})\s*\]?$/);
+  const terms = q.split(/\s+/);
+  nodes.forEach((n) => {
+    n.match = num ? n.id === +num[1] : terms.every((t) => n.hay.includes(t));
+  });
+  const hits = nodes.filter((n) => n.match && !n.off);
+  const hidden = nodes.filter((n) => n.match && n.off).length;
+  out.textContent = hits.length + " match" + (hits.length === 1 ? "" : "es") +
+    (hidden ? " (+" + hidden + " hidden by filters)" : "") + (hits.length ? " · Enter opens the first" : "");
+  res.innerHTML = hits.slice(0, 40).map((n) =>
+    '<li><button type="button" data-id="' + n.id + '"><span class="dot" style="background:' + colorOf(n) + '"></span>' +
+    '<span class="k">[' + n.id + "]</span><span>" + esc(n.title) + "</span></button></li>").join("");
+  refreshVisuals();
+}
+
+function resetAll() {
+  state.edges = "cites";
+  document.querySelector('input[name="edges"][value="cites"]').checked = true;
+  state.families = new Set(FAMILIES.map((f) => f.key));
+  state.modalities = new Set([...MODALITIES, UNTAGGED]);
+  document.querySelectorAll("#group-filters input, #modality-filters input").forEach((el) => { el.checked = true; });
+  const lo = $("year-min"), hi = $("year-max");
+  lo.value = lo.min; hi.value = hi.max;
+  state.yearMin = +lo.min; state.yearMax = +hi.max;
+  $("year-out").textContent = lo.min + "–" + hi.max;
+  $("search").value = ""; state.query = "";
+  state.selected = null; state.hovered = null;
+  panel.hidden = true;
+  rotateOn = false;
+  $("rotate").setAttribute("aria-pressed", "false");
+  applyFilters();
+  goHome(true);
+}
+
+boot();

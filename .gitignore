@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 
 # data/cache/ is committed on purpose (~3.7 MB) so the build is reproducible offline.
+scripts/vendor/node_modules/
+scripts/vendor/package*.json

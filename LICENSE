@@ -24,7 +24,9 @@ SOFTWARE.
 Data notice
 
 The MIT license above covers the code (scripts/, site/*.html, site/*.css,
-site/*.js, .github/). Reference metadata in data/cache/ and site/data/graph.json
+site/app.js, .github/). site/vendor/three.min.js is a bundle of three.js
+(MIT, Copyright 2010-2026 three.js authors; see site/vendor/LICENSE-three.txt).
+Reference metadata in data/cache/ and site/data/graph.json
 (citation counts, reference lists, venues, open-access links, author names) comes
 from OpenAlex (https://openalex.org), which releases its data under CC0 1.0.
 The reference list in data/references.json is taken from the authors' survey

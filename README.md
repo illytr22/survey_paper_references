@@ -1,6 +1,6 @@
 # Reference Star Map
 
-An interactive "star map" of the 273 references of the survey
+An interactive 3D "star map" of the 273 references of the survey
 
 > **Multi-Sensor Counter-UAV Detection Toward Edge Deployment: A Survey** (draft v18, not yet published)
 
@@ -18,13 +18,17 @@ _Screenshot coming soon._
   fusion (IV), edge (V), datasets (VI), research gaps (VII) and the operational Russia–Ukraine case study (VIII) each form their own.
   Colours use the colour-blind-safe Okabe–Ito palette.
 - **Edges** (toggle *cites*, *co-section* or *both*):
-  - *cites* — an arrow A → B when OpenAlex lists B among A's referenced works. Only links between references of this survey are drawn.
+  - *cites* — a line from A that brightens towards B and ends in a small cone at B, when OpenAlex lists B among A's referenced works. Only links between references of this survey are drawn.
   - *co-section* — A and B are cited in the same section code(s). Weight = number of shared section codes. Only links with weight ≥ 2, plus each
     reference's 3 strongest links, are kept so that the map stays readable.
-- **Interaction**: hover a star to see its title and highlight its neighbours; click (or press Enter on) a star for a detail panel with venue,
-  citation count, the sections it is cited in, DOI / arXiv / open-access links and its neighbours in the paper.
-  Search by title, author or `[n]`; filter by year, galaxy and modality; zoom and pan; *Reset view* restores everything.
-- **Privacy**: the page loads D3 v7 from cdn.jsdelivr.net and nothing else. No tracking, no cookies, no other runtime calls.
+- **Interaction**: drag to rotate, scroll or pinch to zoom, right-drag (or arrow keys on the focused map) to pan.
+  Hover a star to see its title and highlight its neighbours; click a star (or pick it from the search results with the keyboard) to fly to it
+  and open a detail panel with venue, citation count, the sections it is cited in, DOI / arXiv / open-access links and its neighbours in the paper.
+  Search by title, author or `[n]`; filter by year, galaxy and modality; *Overview* re-centres the camera, *Rotate* turns on a slow spin,
+  *Reset view* restores everything.
+- **Rendering**: WebGL via [three.js](https://threejs.org) (MIT), vendored in `site/vendor/` (see `scripts/vendor/`). All stars are drawn in one
+  draw call and picking is done in screen space, so the view stays steady when you hover or click.
+- **Privacy**: the page is self-contained: no CDN, no tracking, no cookies, no calls to any other server.
 
 Citation counts are a snapshot from OpenAlex on the run date stored in `site/data/graph.json`; they change over time.
 
@@ -36,7 +40,8 @@ Citation counts are a snapshot from OpenAlex on the run date stored in `site/dat
 | `scripts/build_graph.py` | Data pipeline: OpenAlex lookup → `site/data/graph.json` |
 | `data/cache/` | Cached OpenAlex responses (committed, so rebuilds are reproducible and offline) |
 | `data/unresolved.csv` | References that could not be matched in OpenAlex |
-| `site/` | Static site (no build step): `index.html`, `style.css`, `app.js`, `data/graph.json` |
+| `site/` | Static site (no build step): `index.html`, `style.css`, `app.js`, `data/graph.json`, `vendor/three.min.js` |
+| `scripts/vendor/` | How the vendored three.js bundle was made |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages on every push to `main` |
 
 ## Rebuilding the data
@@ -85,4 +90,4 @@ The paper is not yet published. Until it is, please cite it as (placeholder — 
 
 ## License
 
-Code: MIT (see [LICENSE](LICENSE)). Reference metadata comes from [OpenAlex](https://openalex.org) and is CC0.
+Code: MIT (see [LICENSE](LICENSE)). Bundled three.js: MIT (`site/vendor/LICENSE-three.txt`). Reference metadata comes from [OpenAlex](https://openalex.org) and is CC0.
